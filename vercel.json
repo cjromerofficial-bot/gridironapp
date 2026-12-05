@@ -1,26 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "public",
-  "headers": [
-    {
-      "source": "/data.json",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/sw.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    }
-  ]
+  "buildCommand": "rm -rf .vercel/output && mkdir -p .vercel/output && cp -R public .vercel/output/static && cp vercel-output-config.json .vercel/output/config.json"
 }
