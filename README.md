@@ -9,9 +9,9 @@ NFL team and player dashboard: starters on the field, target/carry/opportunity s
 
 ## Deploys
 
-Vercel deploys every push to `main` automatically. Vercel only picks up verified
-(signed) commits here, so changes are committed by Claude and the weekly data
-refresh by the github-actions bot, both of which GitHub verifies.
+Vercel deploys every push to `main` of this repo automatically, including the
+weekly data refresh commits. Make sure the Vercel project's Git connection
+(Settings → Git) points at this repo.
 
 ## Run locally
 
