@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "routes": [
-    { "src": "^/(data\\.json|sw\\.js)$", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" }, "continue": true },
-    { "handle": "filesystem" }
-  ]
-}

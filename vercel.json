@@ -1,5 +1,8 @@
 {
   "framework": null,
-  "installCommand": "",
-  "buildCommand": "pwd; ls -la; ls -la ..; find .. -maxdepth 3 -name sw.js 2>/dev/null; exit 1"
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+  ]
 }
