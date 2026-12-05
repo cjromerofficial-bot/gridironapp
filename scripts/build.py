@@ -22,6 +22,7 @@ FILES = {
     "games": "schedules/games.csv",
     "pbp": f"pbp/play_by_play_{SEASON}.csv",
     "teams": "teams/teams_colors_logos.csv",
+    "ftn": f"ftn_charting/ftn_charting_{SEASON}.csv",
 }
 os.makedirs(RAW, exist_ok=True)
 def load(k, **kw):
@@ -41,11 +42,18 @@ roster = load("roster")
 snaps = load("snaps"); snaps = snaps[snaps.game_type == "REG"]
 inj = load("inj"); inj = inj[inj.season_type == "REG"]
 depth = load("depth")
-pbp = load("pbp", usecols=["game_id", "week", "posteam", "defteam", "yardline_100", "play_type", "rusher_player_id",
+pbp = load("pbp", usecols=["game_id", "play_id", "week", "posteam", "defteam", "yardline_100", "play_type", "rusher_player_id",
                            "receiver_player_id", "passer_player_id", "touchdown", "epa", "success", "fixed_drive",
-                           "fixed_drive_result", "drive_inside20", "season_type", "pass_touchdown", "rush_touchdown"])
+                           "fixed_drive_result", "drive_inside20", "season_type", "pass_touchdown", "rush_touchdown",
+                           "pass", "pass_attempt", "complete_pass", "qb_scramble", "sack", "interception", "fumble_lost",
+                           "shotgun", "air_yards", "pass_location", "run_location", "run_gap", "pass_oe", "down",
+                           "ydstogo", "wp", "half_seconds_remaining", "yards_gained", "first_down", "two_point_attempt"])
 pbp = pbp[pbp.season_type == "REG"]
 WEEK = int(stats.week.max())
+try:
+    ftn = load("ftn")
+except Exception as e:  # FTN charting can lag a new season; the playbook tab then shows play-by-play stats only
+    print("FTN charting unavailable:", e); ftn = None
 
 # ---------- teams ----------
 TEAMS = sorted(tst.team.unique())
@@ -214,6 +222,12 @@ for t, g in depth.groupby("team"):
                     players[gid] = dict(n=nm, pos=r.position, t=t, w=[],
                                         j=None if pd.isna(r.jersey_number) else int(r.jersey_number), st=r.status)
 
+# ---------- scheme tendencies and playoff picture ----------
+import playbook, playoffs
+pb, pblg = playbook.build(pbp, ftn, TEAMS)
+po = playoffs.run(games, {t: (teams[t]["conf"], teams[t]["div"]) for t in TEAMS},
+                  sims=int(os.environ.get("SIMS", 10000)))
+
 def clean(o):
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)): return [clean(v) for v in o]
@@ -222,7 +236,8 @@ def clean(o):
     return o
 
 out = dict(season=SEASON, week=WEEK, built=pd.Timestamp.now().strftime("%Y-%m-%d"),
-           depthAsOf=str(depth.dt.max().date()), teams=teams, players=players, inj=inj_latest, dc=dc)
+           depthAsOf=str(depth.dt.max().date()), teams=teams, players=players, inj=inj_latest, dc=dc,
+           pb=pb, pblg=pblg, po=po)
 OUT = os.environ.get("OUT", os.path.join("public", "data.json"))
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 with open(OUT, "w") as f:

@@ -113,7 +113,7 @@ select,.pick input{height:44px;border-radius:3px;border:1px solid var(--line);ba
 .vs .m i{display:block;height:100%}
 .win{color:var(--up)}
 .loading{padding:60px 20px;text-align:center;font:600 20px Oswald}
-@media(max-width:600px){.kpi .v{font-size:24px}.kpi{padding:8px 10px}table{font-size:13px}.top{gap:6px}.srch{order:3;flex-basis:100%;max-width:none}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.8em}}
+@media(max-width:600px){.kpi .v{font-size:24px}.kpi{padding:8px 10px}table{font-size:13px}.top{gap:6px}.srch{order:2;flex:1 1 140px;max-width:none}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.8em}}
 footer,footer.mute{background:var(--grit),#111;color:#c4c4c4;border-top:6px solid transparent;border-image:var(--hazard) 6}
 /* ? explanations */
 .qm{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:5px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;opacity:.6;font:700 11px/1 Sora;cursor:pointer;vertical-align:1px;position:relative;text-transform:none}
@@ -123,12 +123,38 @@ footer,footer.mute{background:var(--grit),#111;color:#c4c4c4;border-top:6px soli
 #tip b{display:block;font:600 16px Oswald;text-transform:uppercase;margin-bottom:4px;color:var(--yel)}
 #tip i{display:block;margin-top:6px;font-style:normal;color:#bdbdbd;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* playbook + playoffs */
+.stags{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.stag{background:var(--bg);border-left:4px solid var(--acc);border-radius:3px;padding:10px 12px}.stag b{display:block;font:600 18px Oswald;text-transform:uppercase}.stag span{font-size:14px;color:var(--mute)}
+.kpi .sm{font-size:12px}
+.ubar{display:flex;gap:8px;align-items:center}.ubar>div{position:relative;flex:1;height:16px;background:var(--line);border-radius:2px}.ubar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:2px}.ubar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.ubar span{font:600 15px Oswald;width:2.6em;text-align:right}
+.play{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,4.4em);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pv{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}.pv .cond{font-size:19px;font-weight:600}
+.zmap{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}
+.zh{text-align:center;font-size:13px;color:var(--mute)}
+.zl{display:flex;flex-direction:column;justify-content:center;font-size:12px;padding-right:4px;line-height:1.2}.zl b{font:600 15px Oswald}.zl span{color:var(--mute)}
+.zc{border-radius:3px;padding:8px 2px;text-align:center;border:1px solid var(--line);min-height:60px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}.zc b{font:700 21px Oswald}.zc span{font-size:12px}
+.los{border-top:3px solid var(--yel);text-align:center;font-size:12px;color:var(--mute);padding-top:2px}
+.lanes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end}
+.lane{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lane .lb{height:110px;width:72%;display:flex;align-items:flex-end;background:var(--line);border-radius:2px}.lane .lb i{display:block;width:100%;background:var(--acc);border-radius:2px}
+.lane .lv{font:600 15px Oswald}.lane .ly{font:600 15px Oswald}
+.lane .lo{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 11px Oswald}.lane .lo.oo{border-style:dashed;opacity:.4}
+.fguide{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.fg{display:flex;flex-direction:column;gap:3px;background:var(--bg);border-radius:3px;padding:10px}.fg .fd{color:var(--ink)}.fg svg{width:100%;height:auto;display:block}.fg>b{font:600 16px Oswald}
+.sd{font:700 22px Oswald;width:1.3em;text-align:center;flex:none}
+.odds{font:600 16px Oswald;min-width:4.3em;text-align:right;white-space:nowrap}.trow .rec+.odds{margin-left:10px}
+.mu{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.mu .sw{margin-left:auto;font-size:14px}.mu .sw b{font:700 20px Oswald}
+.oc{display:flex;gap:6px;align-items:center;justify-content:flex-end}.obar{width:60px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.obar i{display:block;height:100%;background:var(--up)}
+tr.cut td{border-bottom:3px solid var(--ink)}
+.sdist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end;height:130px}.sdist>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}.sdist i{display:block;width:70%;background:var(--acc);border-radius:2px 2px 0 0;min-height:1px}.sdist b{font:600 13px Oswald}.sdist .sm{font-size:11px}
+.learn{margin:0;padding-left:1.2em;display:grid;gap:6px}
+@media(max-width:600px){.brand svg{width:46px}.nav{order:3;flex-basis:100%;justify-content:space-between}.nav a{padding:8px 6px;font-size:15px;min-height:40px}.instb{padding:0 10px;font-size:14px;min-height:40px}.play{grid-template-columns:minmax(0,1fr) repeat(3,3.9em)}.pv .cond{font-size:17px}.zc b{font-size:18px}.lane .lo{width:26px;height:26px;font-size:10px}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#league" aria-label="Gridiron Lens home"><svg viewBox="0 0 64 56" role="img" aria-label="Gridiron Lens"><defs><clipPath id="glhx"><path d="M11 2H53L63 28L53 54H11L1 28Z"/></clipPath><filter id="glwear" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .067 0 0 0 0 .067 0 0 0 0 .067 0 0 0 7 -4.6"/></filter></defs><path d="M11 2H53L63 28L53 54H11L1 28Z" fill="#FFD100"/><g fill="none" stroke="#111" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M30 21.5V15.5H16.5V40.5H30V30H23.5"/><path d="M37.5 15.5V40.5H48.5"/></g><path d="M1 28H8M56 28H63" stroke="#111" stroke-width="3"/><path d="M44 2L36 54" stroke="#111" stroke-width="1.6" opacity=".55"/><rect width="64" height="56" clip-path="url(#glhx)" filter="url(#glwear)"/></svg></a>
-  <nav class="nav" id="nav"><a href="#league">League</a><a href="#risers">Risers</a><a href="#compare">Compare</a><button id="inst" class="instb" hidden>Install app</button></nav>
+  <nav class="nav" id="nav"><a href="#league">League</a><a href="#playoffs">Playoffs</a><a href="#risers">Risers</a><a href="#compare">Compare</a><button id="inst" class="instb" hidden>Install app</button></nav>
   <div class="srch"><input id="q" type="search" placeholder="Search any player or team" autocomplete="off" aria-label="Search players and teams"><div class="res" id="qres"></div></div>
 </header>
 <main id="app"><div class="loading" id="load">Loading the 2026 season…</div></main>
@@ -139,7 +165,7 @@ footer,footer.mute{background:var(--grit),#111;color:#c4c4c4;border-top:6px soli
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.05-7';
+const APPV='2026.12.05-8';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -204,7 +230,7 @@ function league(){
   const rkT=(k,lbl,fmt)=>{const L=[...TEAMS].sort((a,b)=>rank(k,a)-rank(k,b));return`<div class="card"><h3>${lbl}</h3>${L.slice(0,6).map((t,i)=>`<a class="trow" href="#t-${t}-field"><span class="cond mute">${i+1}</span><span class="chip" style="background:${esc(T[t].c1)};color:${onC(T[t].c1)}">${t}</span>${esc(T[t].nick)}<span class="rec">${fmt(TK[k][1](t))}</span></a>`).join('')}</div>`};
   return`<section class="band"><div class="wrap">
     <h1>The 2026 season through Week ${D.week}</h1>
-    <p class="mute">Every team, every role, every share. Pick a team to see its starters on the field, who gets the ball, and who's next up when someone goes down.</p>
+    <p class="mute">Every team, every role, every share. Pick a team to see its starters on the field, its playbook tendencies, who gets the ball, and who's next up when someone goes down. <a href="#playoffs">See the playoff picture →</a></p>
     <div class="div">${divHtml}</div></div></section>
     <section class="band" style="padding-top:0"><div class="wrap"><h2>League leaders</h2><div class="grid g3">
     ${lead('Opportunity share (targets + carries)','oS',v=>f1(v)+'%',x=>minG(x.a)&&x.a.tgt+x.a.car>40)}
@@ -220,16 +246,17 @@ function league(){
 function bar(id,w,val,t){const c=T[t]?.c1||'var(--acc)';return`<div class="bar"><button data-p="${esc(id)}">${esc(P[id].n)}</button><div class="tr"><div class="fl" style="width:${Math.max(1,Math.min(100,w))}%;background:${esc(c)}"></div></div><span class="v">${val}</span></div>`}
 
 // ---------- team ----------
-const TABS=[['field','Field'],['shares','Shares'],['depth','Depth & next up'],['redzone','Red zone'],['defense','Defense'],['games','Games']];
+const TABS=[['field','Field'],['playbook','Playbook'],['shares','Shares'],['depth','Depth & next up'],['redzone','Red zone'],['defense','Defense'],['games','Games & playoffs']];
 let side='off';
 function team(t,tab){const x=T[t],s=x.s;document.documentElement.style.setProperty('--acc',x.c1);document.documentElement.style.setProperty('--acc2',onC(x.c1));
   const k=(v,l,r)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${r?`<div class="r ${rkCls(r)}">${ord(r)} in NFL</div>`:''}</div>`;
-  const head=`<section class="band thead"><div class="wrap"><div class="meta sm">${esc(x.div)} · through Week ${D.week}</div><h1>${esc(x.n)} <span class="cond" style="opacity:.8">${x.rec.join('-').replace(/-0$/,'')}</span></h1></div></section>
+  const head=`<section class="band thead"><div class="wrap"><div class="meta sm">${esc(x.div)} · through Week ${D.week}${poLine(t)}</div><h1>${esc(x.n)} <span class="cond" style="opacity:.8">${x.rec.join('-').replace(/-0$/,'')}</span></h1></div></section>
   <nav class="tabs">${TABS.map(([k,l])=>`<a href="#t-${t}-${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</nav>
   <section class="band"><div class="wrap"><div class="kpis">${k(f1(x.pf/s.gp),'Points / game',rank('pfg',t))}${k(f1(x.pa/s.gp),'Allowed / game',rank('pag',t))}${k(f1(s.oepa),'Off. EPA / 100 plays',rank('oepa',t))}${k(f1(s.depa),'Def. EPA / 100 allowed',rank('depa',t))}${k(f0(s.passr)+'%','Pass rate',0)}${k(f0(pct(s.rztd,s.rzd))+'%','Red-zone TD rate',rank('rztd',t))}</div></div></section>`;
-  const body={field:tField,shares:tShares,depth:tDepth,redzone:tRZ,defense:tDef,games:tGames}[tab]||tField;
+  const body={field:tField,playbook:tPlay,shares:tShares,depth:tDepth,redzone:tRZ,defense:tDef,games:t=>tPO(t)+tGames(t)}[tab]||tField;
   return head+`<section class="band" style="padding-top:0"><div class="wrap">${body(t)}</div></section>`}
 
+const poLine=t=>{const p=D.po?.t?.[t];if(!p)return'';const c=T[t].conf;return` · <a href="#playoffs" data-pc="${c}" style="color:inherit">${p.cl==='y'?'Won division':p.cl==='x'?'Clinched playoff spot':p.cl==='e'?'Eliminated':(p.seed?`#${p.seed} ${c} seed`:`Outside the ${c} top 7`)+` · ${oddsTxt(p.p,'')} playoff odds`}</a>`};
 const lastN=n=>{const w=n.split(' ');let l=w.pop();if(/^(Jr\.?|Sr\.?|II|III|IV|V)$/.test(l)&&w.length>1)l=w.pop();return l};
 const OPOS={LT:[30,47],LG:[40,47],C:[50,47],RG:[60,47],RT:[70,47],TE:[80,49],QB:[50,63],RB:[50,79]};
 const DPOS={LDE:[30,36],LDT:[42,36],NT:[50,36],RDT:[58,36],RDE:[70,36],WLB:[30,55],LILB:[42,55],MLB:[50,55],RILB:[58,55],SLB:[70,55],LCB:[8,38],RCB:[92,38],NB:[20,48],SS:[38,76],FS:[62,76]};
@@ -308,6 +335,152 @@ function tGames(t){const x=T[t];const wk=Object.fromEntries(x.wk.map(w=>[w[0],w]
   return`<div class="card"><h3>Game log</h3><div class="scroll"><table><thead><tr><th>Week</th><th>Opponent</th><th>Result</th><th>Off yds</th><th>Def yds</th><th>Off EPA/100</th><th>Def EPA/100</th><th>Pass/Run</th></tr></thead><tbody>
   ${x.g.map(([w,o,h,pf,pa])=>{const r=wk[w];const res=pf==null?'<span class="mute">upcoming</span>':`<b class="${pf>pa?'up':pf<pa?'dn':''}">${pf>pa?'W':pf<pa?'L':'T'} ${pf}-${pa}</b>`;
     return`<tr><td>${w}</td><td style="text-align:left"><a href="#t-${o}-field">${h?'vs':'@'} ${o}</a></td><td>${res}</td><td>${r?r[1]:''}</td><td>${r?r[2]:''}</td><td class="${r&&r[3]>0?'up':'dn'}">${r&&r[3]!=null?f1(r[3]):''}</td><td class="${r&&r[4]<0?'up':'dn'}">${r&&r[4]!=null?f1(r[4]):''}</td><td>${r?r[5]+'/'+r[6]:''}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">EPA = expected points added per play ×100. Positive is good for an offense, negative is good for a defense.</p></div>`}
+
+// ---------- playbook (scheme tendencies) ----------
+const pc=v=>f0(v)+'%',p1=v=>f1(v)+'%',sgn=v=>(v>0?'+':'')+f1(v),sgn0=v=>{const r=Math.round(v);return r>0?'+'+r:r<0?String(r):'0'};
+const PBM={o:[['proe','Pass rate over expected',v=>sgn(v)+'%','s'],['edp','Early-down pass rate',pc,'s'],['sg','Shotgun snaps',pc,'s'],['uc','Under-center snaps',pc,'s'],
+  ['motion','Pre-snap motion',pc,'s'],['pa','Play-action rate',pc,'s'],['rpo','RPO rate',pc,'s'],['scr','Screen rate',pc,'s'],['adot','Avg depth of target (yds)',f1,'s'],
+  ['deep','Deep-throw rate',pc,'s'],['nohud','No-huddle rate',pc,'s'],['go4','4th-and-short go rate',pc,'s'],
+  ['c3','3rd-down conversion rate',pc,'g'],['expl','Explosive-play rate',p1,'g'],['ypc','Yards per designed run',f1,'g'],['sack','Sack rate',p1,'b']],
+ d:[['blitz','Blitz rate',pc,'s'],['rush','Avg pass rushers',f1,'s'],['r5','5+ rusher rate',pc,'s'],['stack','Stacked-box rate',pc,'s'],['light','Light-box rate',pc,'s'],['box','Avg defenders in the box',f1,'s'],
+  ['sack','Sack rate',p1,'g'],['to','Takeaway rate',p1,'g'],['pepa','Pass EPA allowed / 100',f1,'b'],['repa','Run EPA allowed / 100',f1,'b'],['expl','Explosive plays allowed',p1,'b'],
+  ['c3','3rd-down conversions allowed',pc,'b'],['ypc','Yards per carry allowed',f1,'b']]};
+const pbv=(t,s,k)=>{const x=D.pb?.[t]?.[s];if(!x)return null;if(k.startsWith('f:'))return x.form?.[k.slice(2)]?.[0]??null;return x[k]??null};
+function pbRk(t,s,k,asc){const v=pbv(t,s,k);if(v==null)return null;return 1+TEAMS.filter(o=>{const w=pbv(o,s,k);return w!=null&&(asc?w<v:w>v)}).length}
+const pbAvg=(s,k)=>{const a=TEAMS.map(t=>pbv(t,s,k)).filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+function pbKpi(t,s,[k,l,fmt,kind]){const v=pbv(t,s,k);if(v==null)return'';const av=pbAvg(s,k);let line;
+  if(kind==='s'){const hi=pbRk(t,s,k),lo=pbRk(t,s,k,true);line=`<div class="r mute">${hi<=lo?(hi===1?'Highest':ord(hi)+'-highest'):(lo===1?'Lowest':ord(lo)+'-lowest')} in NFL</div>`}
+  else{const r=pbRk(t,s,k,kind==='b');line=`<div class="r ${rkCls(r)}">${ord(r)} in NFL</div>`}
+  return`<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${l}</div>${line}<div class="sm mute">NFL avg ${fmt(av)}</div></div>`}
+function pbTags(t,s){const R=(k,asc)=>pbRk(t,s,k,asc)??99,v=k=>pbv(t,s,k),out=[],add=(n,w)=>out.push([n,w]);
+  if(s==='o'){const pr=v('proe');
+    if(pr!=null){if(R('proe')<=8)add('Pass-first',`Throws ${f1(pr)} points more often than an average team would in the same down, distance and score (${ord(R('proe'))}-most in the NFL).`);
+      else if(R('proe',1)<=8)add('Run-first',`Runs more than an average team would in the same situations: pass rate ${f1(pr)} points vs expected (${ord(R('proe',1))}-lowest).`);
+      else add('Balanced',`Passes about as often as an average team would in the same situations (${sgn(pr)} points vs expected).`)}
+    if(R('sg')<=6)add('Shotgun spread',`In the shotgun on ${pc(v('sg'))} of snaps, ${ord(R('sg'))}-most in the NFL.`);
+    if(R('uc')<=6)add('Under center, pro-style',`QB under center on ${pc(v('uc'))} of snaps (${ord(R('uc'))}-most). Sets up downhill runs and play action.`);
+    if(R('motion')<=8)add('Motion-heavy',`Someone moves before the snap on ${pc(v('motion'))} of plays (${ord(R('motion'))}-most). Motion helps the QB tell man coverage from zone.`);
+    if(R('pa')<=8)add('Play-action heavy',`Fakes a handoff on ${pc(v('pa'))} of dropbacks (${ord(R('pa'))}-most).`);
+    if(R('rpo')<=6)add('RPO offense',`Run-pass options on ${pc(v('rpo'))} of plays (${ord(R('rpo'))}-most): the QB decides after the snap whether to hand off or throw.`);
+    if(R('scr')<=6)add('Screen game',`${pc(v('scr'))} of passes are screens (${ord(R('scr'))}-most).`);
+    if(R('adot')<=6)add('Vertical passing',`The average throw travels ${f1(v('adot'))} yards past the line, ${ord(R('adot'))}-deepest in the NFL.`);
+    else if(R('adot',1)<=6)add('Quick, short passing',`The average throw travels only ${f1(v('adot'))} yards past the line (${ord(R('adot',1))}-shortest): get it out fast.`);
+    if(R('f:uc2')<=6)add('Two-back power',`Two or more backs behind an under-center QB (I-formation, offset or split backs) on ${pc(v('f:uc2'))} of snaps, ${ord(R('f:uc2'))}-most.`);
+    if(R('f:empty')<=5)add('Empties the backfield',`No running back behind the QB on ${pc(v('f:empty'))} of snaps, spreading five receivers out.`);
+    if(R('nohud')<=4)add('Up-tempo',`Snaps the ball without a huddle on ${pc(v('nohud'))} of plays.`);
+    if(R('go4')<=6)add('Aggressive on 4th down',`Goes for it on ${pc(v('go4'))} of 4th-and-short chances near or past midfield.`);
+    else if(R('go4',1)<=5)add('Conservative on 4th down',`Goes for it on only ${pc(v('go4'))} of 4th-and-short chances near or past midfield.`);
+    if(R('scrm')<=5)add('Mobile QB',`The quarterback scrambles on ${f1(v('scrm'))}% of dropbacks.`);
+    if(R('expl')<=5)add('Big-play offense',`${f1(v('expl'))}% of plays gain 20+ yards through the air or 10+ on the ground (${ord(R('expl'))}-most).`);
+    if(R('sack')<=4)add('Sack-prone',`Takes a sack on ${f1(v('sack'))}% of dropbacks (${ord(R('sack'))}-most).`)}
+  else{
+    if(R('blitz')<=6)add('Blitz-heavy',`Sends extra rushers on ${pc(v('blitz'))} of dropbacks (${ord(R('blitz'))}-most).`);
+    else if(R('blitz',1)<=6)add('Rush four, drop seven',`Blitzes on only ${pc(v('blitz'))} of dropbacks, trusting the front and keeping more players in coverage.`);
+    if(R('stack')<=6)add('Loads the box',`8 or more defenders near the line on ${pc(v('stack'))} of snaps to stop the run.`);
+    if(R('light')<=6)add('Light boxes',`6 or fewer in the box on ${pc(v('light'))} of snaps, keeping safeties deep to take away big passes.`);
+    if(R('sack')<=6)add('Pass rush wins',`Sacks the QB on ${f1(v('sack'))}% of dropbacks (${ord(R('sack'))}-best).`);
+    if(R('to')<=6)add('Takeaway machine',`Forces a turnover on ${f1(v('to'))}% of plays (${ord(R('to'))}-best).`);
+    if(R('expl',1)<=6)add('Limits big plays',`Allows explosive plays on only ${f1(v('expl'))}% of snaps (${ord(R('expl',1))}-fewest).`);
+    if(R('pepa',1)<=6)add('Lockdown pass defense',`Allows ${f1(v('pepa'))} EPA per 100 dropbacks, ${ord(R('pepa',1))}-best.`);
+    else if(R('pepa')<=5)add('Beatable through the air',`Allows ${sgn(v('pepa'))} EPA per 100 dropbacks, ${ord(33-R('pepa'))} of 32.`);
+    if(R('repa',1)<=6)add('Run wall',`Allows ${f1(v('repa'))} EPA per 100 runs, ${ord(R('repa',1))}-best.`);
+    else if(R('repa')<=5)add('Soft against the run',`Allows ${sgn(v('repa'))} EPA per 100 runs, ${ord(33-R('repa'))} of 32.`);
+    if(rank('yapg',t)>=17&&rank('drztd',t)<=8)add("Bend, don't break",`Gives up yards (${ord(rank('yapg',t))} in yards allowed) but tightens in the red zone (${ord(rank('drztd',t))} in red-zone TD rate allowed).`)}
+  return out}
+function zmap(z,def){if(!z)return'';const rows=[['deep','Deep','20+ yds'],['mid','Intermediate','10–19 yds'],['short','Short','under 10']];
+  return`<div class="zmap"><div></div>${['Left','Middle','Right'].map(c=>`<div class="zh">${c}</div>`).join('')}
+  ${rows.map(([k,l,s])=>`<div class="zl"><b>${l}</b><span>${s}</span></div>${['left','middle','right'].map(d=>{const c=z[k+'-'+d]||[],e=c[1],good=e==null?0:(def?-e:e),a=Math.min(60,Math.abs(good))/60*50+8;
+    return`<div class="zc" style="background:color-mix(in srgb,${good>=0?'var(--up)':'var(--dn)'} ${e==null?0:a}%,var(--bg))"><b>${c[0]!=null?f0(c[0])+'%':'–'}</b><span>${e!=null?sgn0(e)+' EPA':''}</span></div>`}).join('')}`).join('')}
+  <div></div><div class="los" style="grid-column:2/5">line of scrimmage</div></div>
+  <p class="sm mute">Big number: share of ${def?'opponent ':''}throws to each area (left and right from the QB's view). EPA per 100 throws: green ${def?'means the area is well defended':'means it works'}.</p>`}
+function lanes(L,def){if(!L)return'';const K=['left end','left tackle','left guard','middle','right guard','right tackle','right end'],lbl=['out','LT','LG','C','RG','RT','out'];
+  const mx=Math.max(...K.map(k=>L[k]?.[0]||0),1),lg=D.pblg.lanes;
+  return`<div class="lanes">${K.map((k,i)=>{const x=L[k]||[],y=x[1],ly=lg[k]?.[1],good=y==null||ly==null?0:(def?ly-y:y-ly);
+    return`<div class="lane"><div class="lv">${x[0]!=null?f0(x[0])+'%':'–'}</div><div class="lb"><i style="height:${(x[0]||0)/mx*100}%"></i></div><div class="ly ${good>.4?'up':good<-.4?'dn':''}">${y!=null?f1(y):'–'}</div><div class="lo ${lbl[i]==='out'?'oo':''}">${lbl[i]==='out'?'':lbl[i]}</div></div>`}).join('')}</div>
+  <p class="sm mute">Bars: share of designed runs aimed at each gap, from outside the left tackle to outside the right tackle (scrambles excluded). Number under each bar: yards per carry${def?' allowed':''}, green when better than the NFL average for that gap.</p>`}
+// little formation diagrams for the guide
+function fdia(k){const O=[34,42,50,58,66].map(x=>`<circle cx="${x}" cy="14" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>`).join('');
+  const dot=(x,y,c='var(--acc)')=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${c}" stroke="var(--ink)" stroke-width=".8"/>`;
+  const qb={uc1:[50,21],uc2:[50,21],sg:[50,32],sg2:[50,32],empty:[50,32],pistol:[50,27]}[k];
+  const backs={uc1:[[50,38]],uc2:[[50,30],[50,40]],sg:[[58,32]],sg2:[[41,32],[59,32]],empty:[],pistol:[[50,37]]}[k];
+  const wr=k==='empty'?[[6,14],[16,15],[84,15],[94,14],[74,15]]:[[8,14],[92,14],[18,15]];
+  return`<svg viewBox="0 0 100 46" aria-hidden="true"><line x1="0" x2="100" y1="9" y2="9" stroke="#FFD100" stroke-width="1.2"/>${O}${wr.map(([x,y])=>dot(x,y,'var(--mute)')).join('')}${dot(...qb,'var(--ink)')}<text x="${qb[0]+5}" y="${qb[1]+1.5}" font-size="5" fill="currentColor">QB</text>${backs.map(([x,y])=>dot(x,y)).join('')}</svg>`}
+const FDESC={sg:'QB 5–7 yards back, one back beside him. The modern default.',sg2:'Shotgun with a back on each side: extra protection, options and misdirection.',
+  empty:'No back at all: five receivers spread out.',uc1:'Singleback ("ace"): QB under center, one back deep. Zone runs and play action.',
+  uc2:'I-formation, offset I, split backs or jumbo: a fullback or extra back leads the way.',pistol:'Short shotgun with the back directly behind the QB: run either way.'};
+function tPlay(t){const pb=D.pb?.[t];if(!pb)return'<p class="mute">Scheme data isn’t available yet this season.</p>';
+  const s=side==='off'?'o':'d',x=pb[s],F=D.pblg.forms,tags=pbTags(t,s);
+  const seg=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><div class="seg"><button data-side="off" class="${s==='o'?'on':''}">Offense</button><button data-side="def" class="${s==='d'?'on':''}">Defense</button></div><span class="mute sm">${f0(x.n)} plays through Week ${D.week} · FTN charting + nflverse play-by-play</span></div>`;
+  const id=`<div class="card"><h3>${s==='o'?'Offensive':'Defensive'} identity</h3>${tags.length?`<div class="stags">${tags.map(([n,w])=>`<div class="stag"><b>${esc(n)}</b><span>${esc(w)}</span></div>`).join('')}</div>`:'<p class="mute">No tendency stands out: this unit sits near the league average across the board.</p>'}</div>`;
+  const kp=`<div class="kpis" style="margin-top:14px">${PBM[s].map(m=>pbKpi(t,s,m)).join('')}</div>`;
+  const few=sh=>sh*x.n/100<15;
+  if(s==='o'){const fo=x.form,lg=D.pblg.form,ks=Object.keys(F).sort((a,b)=>(fo[b]?.[0]||0)-(fo[a]?.[0]||0)),mx=Math.max(...ks.map(k=>Math.max(fo[k]?.[0]||0,lg[k]?.[0]||0)),1);
+    const ftab=`<div class="scroll"><table><thead><tr><th>Formation</th><th style="text-align:left;min-width:130px">How often <span class="mute" style="font-weight:400">(| = NFL avg)</span></th><th>Pass %</th><th>EPA/100</th><th>Success</th></tr></thead><tbody>${ks.map(k=>{const r=fo[k]||[],thin=few(r[0]||0);
+      return`<tr><td><span class="qlbl">${esc(F[k])}</span></td><td style="text-align:left"><div class="ubar"><div><i style="width:${(r[0]||0)/mx*100}%"></i><u style="left:${(lg[k]?.[0]||0)/mx*100}%"></u></div><span>${r[0]!=null?f0(r[0])+'%':'–'}</span></div></td><td>${r[1]!=null&&!thin?f0(r[1])+'%':'–'}</td><td class="${thin?'':(r[2]||0)>0?'up':'dn'}">${r[2]!=null&&!thin?sgn0(r[2]):'–'}</td><td>${r[3]!=null&&!thin?f0(r[3])+'%':'–'}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">Formation = where the QB stands and how many backs are behind him. Dashes mark formations used fewer than 15 times.</p>`;
+    const tops=(x.top||[]).map(([f,c,d,sh,e,sr,y])=>`<div class="play"><div><b>${esc(F[f])}</b><div class="sm mute">${esc(c)}${d?' · '+esc(d):''}</div></div><div class="pv"><span class="cond">${f1(sh)}%</span><span class="sm mute">of plays</span></div><div class="pv"><span class="cond ${e>0?'up':'dn'}">${sgn0(e)}</span><span class="sm mute">EPA/100</span></div><div class="pv"><span class="cond">${f0(sr)}%</span><span class="sm mute">success</span></div></div>`).join('');
+    const downs=[['1st down','p1'],['2nd down','p2'],['3rd down','p3']].map(([l,k])=>`<tr><td>${l}</td><td>${x[k]!=null?f0(x[k])+'%':'–'}</td><td class="mute">${f0(pbAvg('o',k))}%</td></tr>`).join('');
+    const guide=`<div class="card" style="margin-top:14px"><h3>Formation guide</h3><div class="fguide">${Object.keys(F).map(k=>`<div class="fg"><div class="fd">${fdia(k)}</div><b class="qlbl">${esc(F[k])}</b><span class="sm mute">${FDESC[k]}</span><span class="sm"><b>${fo[k]?.[0]!=null?f0(fo[k][0])+'%':'–'}</b> of ${esc(T[t].nick)} snaps · NFL ${f0(lg[k]?.[0]||0)}%</span></div>`).join('')}</div></div>`;
+    return seg+id+kp+`<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Formations</h3>${ftab}</div><div class="card"><h3>Most-run plays</h3>${tops||'<p class="mute">Not enough charted plays yet.</p>'}<p class="sm mute">Formation + play type, ranked by how often they're called. EPA/100 and success rate show which ones actually work.</p></div></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Where they throw</h3>${zmap(x.zones,false)}</div><div class="card"><h3>Where they run</h3>${lanes(x.lanes,false)}</div></div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Pass rate by down</h3><table><thead><tr><th>Down</th><th>${esc(T[t].nick)}</th><th>NFL avg</th></tr></thead><tbody>${downs}</tbody></table></div>
+    <div class="card"><h3>Play-action effect</h3><div class="kpis" style="grid-template-columns:1fr 1fr">${[[x.paepa,'With a play fake'],[x.npaepa,'Without']].map(([v,l])=>`<div class="kpi"><div class="v ${(v||0)>0?'up':'dn'}">${v!=null?sgn0(v):'–'}</div><div class="l">${l}</div></div>`).join('')}</div><p class="sm mute">EPA per 100 dropbacks. Across the NFL, play action usually adds efficiency because linebackers step up to stop the run.</p></div></div>`+guide}
+  const vf=x.vsform||{},ks=Object.keys(F).sort((a,b)=>(vf[b]?.[0]||0)-(vf[a]?.[0]||0));
+  const vtab=`<div class="scroll"><table><thead><tr><th>Opponent formation</th><th>Faced</th><th>EPA/100 allowed</th></tr></thead><tbody>${ks.map(k=>{const r=vf[k]||[],thin=few(r[0]||0);return`<tr><td><span class="qlbl">${esc(F[k])}</span></td><td>${r[0]!=null?f0(r[0])+'%':'–'}</td><td class="${thin?'':(r[1]||0)<0?'up':'dn'}">${r[1]!=null&&!thin?sgn0(r[1]):'–'}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">Lower (more negative) EPA allowed is better for the defense.</p>`;
+  const bl=`<div class="kpis" style="grid-template-columns:1fr 1fr">${[[x.bepa,'When blitzing'],[x.nbepa,'Rushing 4 or fewer']].map(([v,l])=>`<div class="kpi"><div class="v ${(v||0)<0?'up':'dn'}">${v!=null?sgn0(v):'–'}</div><div class="l">${l}</div></div>`).join('')}</div>
+    <div class="stackbar" role="img" aria-label="Pass rushers: ${f0(x.r4||0)}% four or fewer, ${f0(x.r5||0)}% five or more"><div style="width:${x.r4||0}%;background:#666">${f0(x.r4||0)}% rush ≤4</div><div style="width:${x.r5||0}%;background:var(--acc);color:var(--acc2)">${f0(x.r5||0)}% rush 5+</div></div>
+    <p class="sm mute">EPA allowed per 100 dropbacks. If the blitz number is lower, the extra pressure is paying off; if it's higher, offenses are beating it.</p>`;
+  return seg+id+kp+`<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Blitz vs no blitz</h3>${bl}</div><div class="card"><h3>Formations faced</h3>${vtab}</div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Where opponents throw</h3>${zmap(x.zones,true)}</div><div class="card"><h3>Where opponents run</h3>${lanes(x.lanes,true)}</div></div>`}
+
+// ---------- playoffs ----------
+const Phi=x=>{const k=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*k*(.3193815+k*(-.3565638+k*(1.781478+k*(-1.821256+k*1.330274))));return x>0?1-p:p};
+const oddsTxt=(p,cl)=>cl==='y'||cl==='x'?'Clinched':cl==='e'?'Out':p==null?'–':p>=99.95?'>99.9%':p<.05?'<0.1%':(p>=10&&p<99.5?f0(p):f1(p))+'%';
+const recTxt=t=>{const r=T[t].rec;return r[0]+'-'+r[1]+(r[2]?'-'+r[2]:'')};
+const wl=(w,g)=>{const W=Math.floor(w+1e-9),X=Math.round((w-W)*2);return W+'-'+(g-W-X)+(X?'-'+X:'')};
+const tchip=t=>`<span class="chip" style="background:${esc(T[t].c1)};color:${onC(T[t].c1)}">${t}</span>`;
+const clTag=t=>{const v=D.po?.t?.[t]?.cl;return v?`<span class="tag ${v==='e'?'o':'n'}">${v==='y'?'Won division':v==='x'?'Clinched':'Eliminated'}</span>`:''};
+const winP=(h,a)=>{const r=D.po?.rating||{};return Phi(((r[h]||0)-(r[a]||0)+1.5)/13.5)*100};
+const gb=(t,u)=>{const a=T[t].rec,b=T[u].rec;return((b[0]-a[0])+(a[1]-b[1]))/2};
+let poConf='AFC';
+function playoffs(){const po=D.po;if(!po)return'<section class="band"><div class="wrap"><p class="mute">Playoff data isn’t available yet.</p></div></section>';
+  const c=poConf,O=po.order[c],S=po.t;
+  const seeds=O.slice(0,7).map((t,i)=>`<a class="trow" href="#t-${t}-games"><span class="sd">${i+1}</span>${tchip(t)}<span>${esc(T[t].nick)} ${clTag(t)}<span class="sm mute" style="display:block">${i<4?'Division leader':'Wild card'}${i===0?' · first-round bye':''}</span></span><span class="rec">${recTxt(t)}</span><span class="odds">${oddsTxt(S[t].p,S[t].cl)}</span></a>`).join('');
+  const mu=(a,b)=>`<div class="mu"><span><b>(${a+1})</b> ${tchip(O[a])} ${esc(T[O[a]].nick)}</span><span class="mute">at</span><span><b>(${b+1})</b> ${tchip(O[b])} ${esc(T[O[b]].nick)}</span></div>`;
+  const bracket=`<div class="mu"><span><b>(1)</b> ${tchip(O[0])} ${esc(T[O[0]].nick)}</span><span class="mute">bye to the Divisional round</span></div>${mu(6,1)}${mu(5,2)}${mu(4,3)}`;
+  const hunt=O.slice(7).filter(t=>S[t].cl!=='e').slice(0,5).map(t=>`<a class="trow" href="#t-${t}-games">${tchip(t)}<span>${esc(T[t].nick)}<span class="sm mute" style="display:block">${gb(t,O[6])>0?f1(gb(t,O[6]))+' games back of':'tied with'} the 7th seed</span></span><span class="rec">${recTxt(t)}</span><span class="odds">${oddsTxt(S[t].p,S[t].cl)}</span></a>`).join('');
+  const bar=v=>`<div class="obar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
+  const nxt=t=>{const n=S[t].nx;return n?`${n[1]?'vs':'@'} ${n[0]} <span class="mute">${n[2]}%</span>`:'–'};
+  const table=`<div class="scroll"><table><thead><tr><th>Seed</th><th style="text-align:left">Team</th><th>W-L</th><th>Div</th><th>Conf</th><th>Diff</th><th>Playoffs</th><th>Win division</th><th>#1 seed</th><th>Next (win chance)</th></tr></thead><tbody>${O.map((t,i)=>{const x=S[t],df=T[t].pf-T[t].pa;
+    return`<tr class="${i===6?'cut':''}"><td>${i<7?i+1:''}</td><td style="text-align:left"><a href="#t-${t}-games">${tchip(t)} ${esc(T[t].nick)}</a> ${clTag(t)}</td><td>${recTxt(t)}</td><td>${wl(x.dw,x.dg)}</td><td>${wl(x.cw,x.cg)}</td><td class="${df>0?'up':df<0?'dn':''}">${df>0?'+':''}${df}</td><td><div class="oc">${bar(x.p)}<span>${oddsTxt(x.p,x.cl)}</span></div></td><td>${oddsTxt(x.d,x.cl==='y'?'y':x.cl==='e'?'e':'')}</td><td>${oddsTxt(x.b,x.cl==='e'?'e':'')}</td><td style="text-align:left">${nxt(t)}</td></tr>`}).join('')}</tbody></table></div>`;
+  const divs=Object.entries(po.divs).filter(([d])=>d.startsWith(c)).sort().map(([d,L])=>`<div class="card"><h3>${esc(d)}</h3>${L.map((t,i)=>`<a class="trow" href="#t-${t}-games"><span class="cond mute">${i+1}</span>${tchip(t)}<span style="flex:1">${esc(T[t].nick)}<span class="sm mute" style="display:block">Div ${wl(S[t].dw,S[t].dg)}</span></span><span class="rec">${recTxt(t)}</span><span class="odds">${oddsTxt(S[t].p,S[t].cl)}</span></a>`).join('')}</div>`).join('');
+  const big=(po.big||[]).map(([w,a,h,ph,sw])=>`<div class="mu"><span>${tchip(a)} ${esc(T[a].nick)} <span class="mute">${100-ph}%</span></span><span class="mute">at</span><span>${tchip(h)} ${esc(T[h].nick)} <span class="mute">${ph}%</span></span><span class="sw"><b>${f0(sw)}</b> pts</span></div>`).join('');
+  return`<section class="band"><div class="wrap"><h1>Playoff picture</h1>
+  <p class="mute">Where every team stands through Week ${D.week}, with tiebreakers applied, and each team's chances from ${f0(po.sims)} simulations of the rest of the season.</p>
+  <div class="seg" style="margin-bottom:14px">${['AFC','NFC'].map(k=>`<button data-pconf="${k}" class="${k===c?'on':''}">${k}</button>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h3>If the season ended today</h3>${seeds}</div><div class="card"><h3>Wild Card round matchups</h3>${bracket}<h3 style="margin-top:18px">In the hunt</h3>${hunt||'<p class="mute">Nobody else is still alive.</p>'}</div></div>
+  <div class="card" style="margin-top:14px"><h3>${c} standings and playoff odds</h3>${table}<p class="sm mute">The line under the 7th team is the playoff cut. Div and Conf are division and conference records, two key tiebreakers. "Clinched" and "Eliminated" appear only when they're mathematically certain; the percentages come from the simulations.</p></div>
+  ${big?`<div class="card" style="margin-top:14px"><h3>Biggest games of Week ${po.week}</h3>${big}<p class="sm mute">Ranked by playoff swing: how many points of playoff odds move between the two results, added up for both teams. Percentages are each team's chance to win.</p></div>`:''}
+  <h2 style="margin-top:28px">${c} divisions</h2><div class="div">${divs}</div>
+  <div class="card" style="margin-top:14px"><h3>How the NFL playoffs work</h3><ul class="learn">
+   <li><b>14 teams make it</b>: 7 from the AFC and 7 from the NFC.</li>
+   <li><b>Seeds 1–4</b> go to the four division winners, ordered by record, even if a wild card has a better record.</li>
+   <li><b>Seeds 5–7 are wild cards</b>: the three best records among teams that didn't win their division.</li>
+   <li><b>Only the #1 seed gets a bye.</b> Wild Card round: 7 at 2, 6 at 3, 5 at 4. The higher seed always hosts.</li>
+   <li><b>After each round the teams are re-seeded</b>, so the #1 seed always plays the lowest seed left.</li>
+   <li><b>Tiebreakers</b>, in order: head-to-head, division record (within a division), conference record, record against common opponents, strength of victory, strength of schedule.</li>
+   <li><b>Playoff odds</b> come from simulating the remaining games ${f0(po.sims)} times, using betting spreads where they're posted and a rating built from point margin and schedule strength otherwise.</li></ul></div>
+  </div></section>`}
+function tPO(t){const po=D.po?.t?.[t];if(!po)return'';const x=T[t];
+  const k=(v,l,sub)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${sub?`<div class="r mute">${sub}</div>`:''}</div>`;
+  const out=Math.max(0,100-po.sd.reduce((a,b)=>a+b,0)),bars=[...po.sd.map((v,i)=>[`#${i+1}`,v]),['Out',out]],mx=Math.max(...bars.map(b=>b[1]),1);
+  const dist=`<div class="sdist">${bars.map(([l,v])=>`<div><span class="sm">${v>=.5?f0(v)+'%':v>0?'<1%':''}</span><i style="height:${v/mx*100}%;${l==='Out'?'background:var(--mute)':''}"></i><b>${l}</b></div>`).join('')}</div>`;
+  const n=po.nx;const stake=n?`<p style="margin:12px 0 6px"><b>What's at stake in Week ${n[3]}</b>: ${n[1]?'vs':'@'} <a href="#t-${n[0]}-games">${esc(T[n[0]].n)}</a> (${n[2]}% win chance)</p><div class="kpis" style="grid-template-columns:1fr 1fr">${k(oddsTxt(n[4],po.cl),'Playoff odds with a win')}${k(oddsTxt(n[5],po.cl),'Playoff odds with a loss')}</div>`:'';
+  const left=x.g.filter(g=>g[3]==null),pctOf=o=>{const r=T[o].rec;return(r[0]+r[2]/2)/Math.max(1,r[0]+r[1]+r[2])};
+  const sos=left.length?left.reduce((a,g)=>a+pctOf(g[1]),0)/left.length:null;
+  const rem=left.map(([w,o,h])=>{const p=h?winP(t,o):100-winP(o,t);return`<tr><td>${w}</td><td style="text-align:left"><a href="#t-${o}-games">${h?'vs':'@'} ${esc(T[o].nick)}</a></td><td>${recTxt(o)}</td><td>${f0(n&&n[3]===w?n[2]:p)}%</td></tr>`}).join('');
+  return`<div class="grid g2" style="margin-bottom:14px"><div class="card"><h3>Playoff odds</h3><div class="kpis">${k(po.seed?'#'+po.seed:'–','Current seed',po.seed?(po.seed<=4?'Division leader':'Wild card'):'Outside the top 7')}${k(oddsTxt(po.p,po.cl),'Make playoffs')}${k(oddsTxt(po.d,po.cl==='y'?'y':po.cl==='e'?'e':''),'Win division')}${k(oddsTxt(po.b,po.cl==='e'?'e':''),'#1 seed')}</div>
+  <p class="sm mute" style="margin:12px 0 4px">Final seed across ${f0(D.po.sims)} simulated seasons</p>${dist}${stake}</div>
+  <div class="card"><h3>Remaining schedule</h3>${left.length?`<p class="sm mute" style="margin-top:0">Opponents' combined win rate: <b>${f0(sos*100)}%</b> (${sos>.55?'tough':sos<.45?'soft':'about average'})</p><div class="scroll"><table><thead><tr><th>Week</th><th>Opponent</th><th>Their record</th><th>Win chance</th></tr></thead><tbody>${rem}</tbody></table></div>`:'<p class="mute">Regular season complete.</p>'}</div></div>`}
 
 // ---------- player sheet ----------
 const MET={ppr:['PPR points',r=>r[F.ppr]],oS:['Opportunity share %',r=>pct(r[F.tgt]+r[F.car],r[F.tPA]+r[F.tCar])],tS:['Target share %',r=>pct(r[F.tgt],r[F.tPA])],yds:['Scrimmage yds',r=>r[F.ryd]+r[F.recyd]],pyd:['Pass yds',r=>r[F.pyd]],snap:['Snap %',r=>r[F.snap]||0],tkl:['Tackles',r=>r[F.tkl]]};
@@ -402,12 +575,15 @@ function render(){const h=location.hash.slice(1)||'league';const app=$('#app');l
   const same=lastV===h,y=scrollY;
   if((m=h.match(/^t-([A-Z]{2,3})-?(\w*)$/))&&T[m[1]]){app.innerHTML=team(m[1],m[2]||'field');app.dataset.v=h}
   else if(h==='risers'){app.innerHTML=risers();app.dataset.v=h}
+  else if(h==='playoffs'){app.innerHTML=playoffs();app.dataset.v=h}
   else if(h==='compare'){app.innerHTML=compare();app.dataset.v=h;bindCompare()}
   else{app.innerHTML=league();app.dataset.v='league'}
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   lastV=app.dataset.v;window.scrollTo(0,same?y:0)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){e.preventDefault();location.hash='p-'+p.dataset.p;return}
   const sd=e.target.closest('[data-side]');if(sd){side=sd.dataset.side;render();return}
+  const pcl=e.target.closest('[data-pc]');if(pcl)poConf=pcl.dataset.pc;
+  const pcf=e.target.closest('[data-pconf]');if(pcf){poConf=pcf.dataset.pconf;$('#app').innerHTML=playoffs();return}
   const rp=e.target.closest('[data-rpos]');if(rp){rpos=rp.dataset.rpos;$('#app').innerHTML=risers();return}
   const ck=e.target.closest('[data-ck]');if(ck){if(cmp.kind!==ck.dataset.ck){cmp.kind=ck.dataset.ck;cmp.a=cmp.b=null}render();return}
   if(e.target.id==='sheet')closeSheet()});
@@ -432,8 +608,60 @@ const GLOSS={
  pd:['Passes defended','Passes the defender broke up or intercepted.',''],
  scrim:['Scrimmage yards','Rushing yards + receiving yards.',''],
  trend:['Last 3 vs before','Compares the player’s last 3 games with the rest of his season, so you can see who is trending up or down right now.',''],
- dc:['Likely fill-in','When a starter is listed Out, Doubtful or on IR, the first healthy player below him on the official depth chart.','']};
-const QPAT=[[/PPR/i,'ppr'],[/opp(ortunity)? share|^opp%$|who gets the ball|opportunity share/i,'opp'],[/target share|tgt share/i,'tgt'],[/carry share/i,'car'],
+ dc:['Likely fill-in','When a starter is listed Out, Doubtful or on IR, the first healthy player below him on the official depth chart.',''],
+ proe:['Pass rate over expected (PROE)','How much more (or less) often a team passes than an average NFL team would in the same spot: down, distance, field position, score and time left. It strips out "they were losing, so they had to throw."','+5 or more is pass-happy; −5 or lower leans on the run.'],
+ edp:['Early-down pass rate','Pass rate on 1st and 2nd down while the game is still competitive (win probability 20–80%, outside the last two minutes of a half). The cleanest read on a play-caller’s preference.',''],
+ sg:['Shotgun','The QB lines up 5–7 yards behind the center and takes a direct snap. More time to read the defense; the default on most passing downs.',''],
+ uc:['Under center','The QB takes the snap straight from the center’s hands. Common for downhill runs, play action and short yardage.',''],
+ sg1:['Shotgun, 1 back','Shotgun with one running back beside the QB, usually with three wide receivers. The most common look in the modern NFL.',''],
+ sg2:['Shotgun, 2 backs','Shotgun with a back on each side of the QB: extra protection, option plays and misdirection.',''],
+ empty:['Empty backfield','No running back behind the QB, with five receivers spread out. Forces the defense to show its coverage, but leaves no extra blocker.',''],
+ uc1:['Under center, 1 back','Also called singleback or "ace": QB under center with one running back about 7 yards deep. The base set for zone-running and play-action teams.',''],
+ uc2:['Under center, 2+ backs','The QB is under center with a fullback or extra back behind him: I-formation, offset I, split backs and goal-line "jumbo" sets. Power football.',''],
+ pistol:['Pistol','A short shotgun (about 4 yards) with the running back lined up directly behind the QB, so the offense can run either way.',''],
+ form:['Formation','How the offense lines up before the snap: where the QB stands (under center, shotgun or pistol) and how many running backs are behind him.','Personnel groupings (how many receivers and tight ends) aren’t published for this season yet.'],
+ top:['Most-run plays','The offense’s most common combinations of formation and play type. EPA per 100 plays and success rate show which ones actually work.',''],
+ motion:['Pre-snap motion','A player moves or shifts before the snap. If a defender follows him, that hints at man coverage; motion also creates blocking angles and confusion.',''],
+ pa:['Play action','The QB fakes a handoff before throwing. It freezes linebackers and opens throwing windows behind them, and is usually one of the most efficient play types.',''],
+ rpo:['RPO (run-pass option)','The QB reads one defender after the snap and either hands off or throws, depending on what that defender does.',''],
+ scr:['Screen','A short pass to a receiver or back with blockers set up in front of him, designed to punish an aggressive pass rush.',''],
+ adot:['Average depth of target (aDOT)','How far past the line of scrimmage the average pass travels, caught or not. High means a vertical attack, low means a quick, short game.','League average is about 7–8 yards.'],
+ deep:['Deep-throw rate','Share of pass attempts thrown 20+ yards past the line of scrimmage.',''],
+ nohud:['No-huddle','Plays run without a huddle, to speed up the tempo and stop the defense from substituting.',''],
+ go4:['4th-and-short go rate','How often the team goes for it instead of punting or kicking on 4th-and-2 or less, from its own 40 or closer to the end zone, in a competitive game.','Analytics say going for it is usually the right call here.'],
+ c3:['3rd-down conversion rate','Share of 3rd downs that become a first down or touchdown. For a defense, lower is better.',''],
+ expl:['Explosive plays','Passes that gain 20+ yards and runs that gain 10+, as a share of all plays.',''],
+ ypc:['Yards per designed run','Yards per carry on called runs, leaving out QB scrambles.',''],
+ sackr:['Sack rate','Sacks per dropback. For an offense, lower is better; for a defense, higher is better.',''],
+ blitz:['Blitz','Sending a linebacker or defensive back after the QB on top of the usual pass rushers. More pressure, but fewer players in coverage.',''],
+ rush:['Pass rushers','How many defenders go after the QB on a dropback. Four is standard; five or more usually means a blitz.',''],
+ box:['The box','The area near the line of scrimmage between the offensive tackles. More defenders there makes running harder but thins out the pass coverage.','8+ is a "stacked" box; 6 or fewer is "light".'],
+ to:['Takeaway rate','Interceptions plus fumbles recovered, per defensive play.',''],
+ zones:['Passing map','Where the passes went: depth past the line of scrimmage (up the page) and left, middle or right from the QB’s view. The big number is the share of throws; EPA shows how well they worked.','Green is good for this team. For a defense, green means the area is well covered.'],
+ lanes:['Run gaps','Where designed runs were aimed along the offensive line, from outside the left tackle (LT) to outside the right tackle (RT).',''],
+ ident:['Identity tags','Labels a team earns by ranking near the top or bottom of the league in a tendency. They describe style (how a team plays), not just quality.',''],
+ seed:['Playoff seed','Each conference sends 7 teams. Seeds 1–4 go to the four division winners, ordered by record; seeds 5–7 are the best three other teams (wild cards). Higher seeds host.',''],
+ wc:['Wild card','A playoff spot for a team that didn’t win its division: the three best records among the rest of the conference (seeds 5–7).',''],
+ bye:['First-round bye','Only the #1 seed in each conference skips the Wild Card round and goes straight to the Divisional round at home.',''],
+ odds:['Playoff odds','The share of simulated finishes to the season in which the team makes the playoffs. Each remaining game uses the betting spread when one is posted, otherwise a rating from point margin and schedule strength, plus home field.','A simulation, not a promise. "Clinched" and "Eliminated" only appear when they’re mathematically certain.'],
+ tieb:['Tiebreakers','When teams finish with the same record: head-to-head first, then division record (for division ties), conference record, record against common opponents, strength of victory, then strength of schedule.',''],
+ stake:['What’s at stake','The team’s playoff odds in the simulations where it won its next game, compared with the ones where it lost.',''],
+ gb:['Games back','How far behind the 7th (last) playoff seed: (difference in wins + difference in losses) ÷ 2.',''],
+ sos:['Remaining schedule','The current combined win rate of the opponents still left on the schedule. Above 55% is a tough road; below 45% is a soft one.',''],
+ divrec:['Division record','Record against the other three teams in the division. The second tiebreaker for a division title.',''],
+ confrec:['Conference record','Record against teams in the same conference (AFC or NFC). A key wild-card tiebreaker.',''],
+ swing:['Playoff swing','How many percentage points of playoff odds change between the two possible results, added up for both teams.',''],
+ bvn:['Blitz vs no blitz','EPA allowed per 100 dropbacks when sending a blitz and when rushing four or fewer. Shows whether the extra pressure pays off.',''],
+ paeff:['Play-action effect','EPA per 100 dropbacks with a play fake and without one.',''],
+ dist:['Final seed','How often the team finished at each seed (or outside the playoffs) across the simulated seasons.','']};
+const QPAT=[[/^pass rate over expected/i,'proe'],[/early-down pass/i,'edp'],[/^shotgun snaps/i,'sg'],[/^under-center snaps/i,'uc'],[/^shotgun, 1 back/i,'sg1'],[/^shotgun, 2 backs/i,'sg2'],
+ [/^empty backfield/i,'empty'],[/^under center, 1 back/i,'uc1'],[/^under center, 2\+ backs/i,'uc2'],[/^pistol/i,'pistol'],[/^formations?$|formations faced|^formation guide|^opponent formation/i,'form'],
+ [/most-run plays/i,'top'],[/pre-snap motion/i,'motion'],[/^play-action rate/i,'pa'],[/play-action effect/i,'paeff'],[/^rpo rate/i,'rpo'],[/^screen rate/i,'scr'],[/depth of target/i,'adot'],[/deep-throw/i,'deep'],
+ [/no-huddle/i,'nohud'],[/4th-and-short/i,'go4'],[/3rd-down conv/i,'c3'],[/explosive/i,'expl'],[/yards per (designed run|carry allowed)/i,'ypc'],[/^sack rate/i,'sackr'],[/blitz vs no blitz/i,'bvn'],
+ [/^blitz rate/i,'blitz'],[/pass rushers|5\+ rusher/i,'rush'],[/box/i,'box'],[/^takeaway rate/i,'to'],[/where (they|opponents) throw/i,'zones'],[/where (they|opponents) run/i,'lanes'],[/identity$/i,'ident'],
+ [/^make playoffs|^playoffs$|^playoff odds|playoff odds with/i,'odds'],[/^current seed|^seed$|if the season ended/i,'seed'],[/wild card/i,'wc'],[/^#1 seed/i,'bye'],[/how the nfl playoffs/i,'tieb'],
+ [/^remaining schedule/i,'sos'],[/^in the hunt/i,'gb'],[/^div$/i,'divrec'],[/^conf$/i,'confrec'],[/^biggest games/i,'swing'],[/^win division/i,'seed'],
+ [/PPR/i,'ppr'],[/opp(ortunity)? share|^opp%$|who gets the ball|opportunity share/i,'opp'],[/target share|tgt share/i,'tgt'],[/carry share/i,'car'],
  [/red-zone share|red-zone opportunity|^rz opp$|^rz$/i,'rz'],[/red-zone td|trips ending|opponent rz td/i,'rztd'],[/EPA/,'epa'],[/snap/i,'snap'],[/pass rate|play-calling/i,'passr'],
  [/air yds|air yards/i,'air'],[/success rate/i,'sr'],[/impact/i,'imp'],[/^pts\/g before$/i,'dst'],[/takeaway|sacks\+to/i,'tk'],[/^pd$|passes defended|int\/pd|int\+pd/i,'pd'],
  [/scrimmage yds/i,'scrim'],[/last 3|share change/i,'trend'],[/depth & next up|likely fill-in/i,'dc']];

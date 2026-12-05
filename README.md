@@ -1,17 +1,19 @@
 # Gridiron Lens
 
-NFL team and player dashboard: starters on the field, target/carry/opportunity shares, depth charts with likely fill-ins, red-zone usage, risers and fallers, and head-to-head comparisons. Works on phone and desktop.
+NFL team and player dashboard: starters on the field, target/carry/opportunity shares, depth charts with likely fill-ins, red-zone usage, each team's playbook tendencies (formations, play action, RPOs, where they throw and run, blitz and box rates), the playoff picture with simulated odds, risers and fallers, and head-to-head comparisons. Works on phone and desktop.
 
 - `public/index.html` — the whole app (static, no build step). Loads `public/data.json`.
 - `public/manifest.webmanifest`, `public/sw.js`, `public/icons/` — make it an installable app (Add to Home Screen / Install) that also opens offline with the last data it loaded.
 - `scripts/build.py` — downloads the season's data from [nflverse](https://github.com/nflverse/nflverse-data) and writes `public/data.json`.
+- `scripts/playbook.py` — team scheme tendencies from play-by-play joined to FTN snap charting.
+- `scripts/playoffs.py` — standings with NFL tiebreakers, current seeds, and playoff odds from simulating the rest of the season (`SIMS=` sets how many; default 10,000).
 - `.github/workflows/refresh-data.yml` — runs `build.py` every Tuesday and commits the new `public/data.json`; Vercel redeploys on that commit. Run it any time from the Actions tab ("Run workflow").
 
 ## Deploys
 
 Vercel deploys every push to `main` of this repo automatically, including the
 weekly data refresh commits. Make sure the Vercel project's Git connection
-(Settings → Git) points at this repo.
+(Settings → Git) points at this repo and its Root Directory is left empty.
 
 ## Run locally
 
