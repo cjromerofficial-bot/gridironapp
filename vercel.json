@@ -1,5 +1,5 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "rm -rf .vercel/output && mkdir -p .vercel/output && cp -R public .vercel/output/static && cp vercel-output-config.json .vercel/output/config.json"
+  "buildCommand": "pwd; ls -la; ls -la ..; find .. -maxdepth 3 -name sw.js 2>/dev/null; exit 1"
 }
