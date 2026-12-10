@@ -4,6 +4,10 @@ on:
   schedule:
     # Tuesdays 14:23 UTC: after Monday Night Football, once nflverse has updated.
     - cron: "23 14 * * 2"
+    # Fridays 23:23 UTC: final injury reports (out/doubtful/questionable) and Thursday night's game.
+    - cron: "23 23 * * 5"
+    # Sundays 14:53 UTC: latest lines and inactives news before the 1 PM ET kickoffs.
+    - cron: "53 14 * * 0"
   workflow_dispatch: {}
 
 permissions:
@@ -23,11 +27,11 @@ jobs:
       - name: Commit data.json if it changed
         id: commit
         run: |
-          if git diff --quiet public/data.json; then echo "No changes"; exit 0; fi
+          if git diff --quiet public/data.json public/wp.json && [ -z "$(git ls-files --others --exclude-standard public/wp.json)" ]; then echo "No changes"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add public/data.json
+          git add public/data.json public/wp.json
           git commit -m "Refresh season data ($(date -u +%Y-%m-%d))"
           git push
       # Pushes made with the workflow token don't start other workflows,

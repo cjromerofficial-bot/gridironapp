@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 10, 2026 · Win probability lives in its own file, `wp.json` (about 450 KB), loaded only when a finished game is opened.** Why: keeps the first load at roughly 1.6 MB.
+- **Dec 10, 2026 · Win probability uses nflfastR's Vegas-adjusted model (`vegas_home_wp`).** Why: it's already in the play-by-play and starts from the pregame line, as TV broadcasts do.
+- **Dec 10, 2026 · Fantasy matchup grades come from rank in PPR points allowed per position: A is 1st–4th most allowed, B 5th–10th, C 11th–22nd, D 23rd–28th, F 29th–32nd.** Why: simple, and readers can check it. Not adjusted for the opponents each defense has faced.
+- **Dec 10, 2026 · "Through week N" means the last fully played week.** Why: a Thursday game alone used to make the app claim the next week.
+- **Dec 10, 2026 · Data refreshes Tuesday, Friday night and Sunday morning.** Why: Friday brings the final injury reports; Sunday brings the latest lines. Tuesday's bot commit was confirmed to deploy on Vercel.
+- **Dec 10, 2026 · "Predict the call" uses competitive situations only (win probability 5–95%).** Why: garbage time distorts run/pass rates.
+- **Dec 10, 2026 · My team is stored in localStorage, with no account.** Why: no backend. Syncing across devices would need something like Cloudflare D1.
+- **Dec 10, 2026 · The League page no longer shows point differential next to records.** Why: the user asked to remove it.
+
 - **Dec 5, 2026 · Playoff odds come from simulation.**
   - 10,000 simulated seasons.
   - Each game uses the betting spread when nflverse has one. Otherwise it uses an opponent-adjusted point-margin rating plus 1.5 points for home field, with rating noise in each simulated season.

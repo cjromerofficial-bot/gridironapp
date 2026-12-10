@@ -1,6 +1,6 @@
 // Gridiron Lens service worker: the app opens offline with the last data it loaded,
-// but pages and data.json always come from the network first when you're online.
-const VERSION = 'gl-v8';
+// but pages, data.json and wp.json always come from the network first when you're online.
+const VERSION = 'gl-v9';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     if (req.mode === 'navigate') e.respondWith(networkFirst(req, '/'));
-    else if (url.pathname === '/data.json' || url.pathname === '/index.html') e.respondWith(networkFirst(req, url.pathname));
+    else if (url.pathname === '/data.json' || url.pathname === '/wp.json' || url.pathname === '/index.html') e.respondWith(networkFirst(req, url.pathname));
     else e.respondWith(staleWhileRevalidate(req));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(staleWhileRevalidate(req));

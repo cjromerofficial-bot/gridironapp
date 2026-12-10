@@ -149,12 +149,43 @@ tr.cut td{border-bottom:3px solid var(--ink)}
 .sdist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end;height:130px}.sdist>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}.sdist i{display:block;width:70%;background:var(--acc);border-radius:2px 2px 0 0;min-height:1px}.sdist b{font:600 13px Oswald}.sdist .sm{font-size:11px}
 .learn{margin:0;padding-left:1.2em;display:grid;gap:6px}
 @media(max-width:600px){.brand svg{width:46px}.nav{order:3;flex-basis:100%;justify-content:space-between}.nav a{padding:8px 6px;font-size:15px;min-height:40px}.instb{padding:0 10px;font-size:14px;min-height:40px}.play{grid-template-columns:minmax(0,1fr) repeat(3,3.9em)}.pv .cond{font-size:17px}.zc b{font-size:18px}.lane .lo{width:26px;height:26px;font-size:10px}}
+/* games, fantasy, glossary, my team */
+.nav a.mine{gap:6px;padding:6px 10px}.nav a.mine .mn{font-size:14px}
+.star{border:2px solid currentColor;background:none;color:inherit;border-radius:3px;padding:6px 12px;font:600 14px Sora;cursor:pointer;min-height:40px;white-space:nowrap}.star[aria-pressed=true]{background:var(--acc2);color:var(--acc);border-color:var(--acc2)}
+.thh{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.nxl{display:inline-block;margin-top:8px;font-weight:600;color:inherit}
+.trow.mine{box-shadow:inset 4px 0 0 var(--yel);background:color-mix(in srgb,var(--yel) 12%,transparent)}
+.wk{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--card);border-radius:4px;padding:3px}
+.wk a{flex:none;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:3px;text-decoration:none;font:600 16px Oswald}.wk a.on{background:var(--yel);color:#111}
+.gc{display:block;text-decoration:none;padding:12px 14px}.gc:hover{outline:2px solid var(--yel)}.gc.mine{box-shadow:inset 0 0 0 2px var(--yel)}
+.gt{display:flex;align-items:center;gap:10px;padding:4px 0}.gt .sc{margin-left:auto;font:700 24px Oswald}.gt.lose{opacity:.55}
+.gm{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute);margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.ghead{padding-bottom:10px}.gsides{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);border-radius:4px;overflow:hidden}
+.gs{padding:14px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:96px}.gs:last-child{flex-direction:row-reverse}
+.gsn{display:flex;gap:10px;align-items:center}.gs:last-child .gsn{flex-direction:row-reverse}.gsn b{font:600 22px/1.1 Oswald;text-transform:uppercase}.gsc{font:700 48px/1 Oswald}
+.gat{display:grid;place-items:center;padding:0 12px;background:#111;color:var(--yel);font:600 16px Oswald;text-transform:uppercase;text-align:center}
+@media(max-width:600px){.gs{flex-direction:column;align-items:flex-start;padding:10px;min-height:0}.gs:last-child{flex-direction:column;align-items:flex-end}.gsn b{font-size:17px}.gsc{font-size:38px}.gsn svg{display:none}.gat{padding:0 6px;font-size:13px}}
+.tpc{border-top-color:var(--yel)}.tp li{line-height:1.45}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.mx .ml{text-align:center;font-size:13px;color:var(--mute);line-height:1.3}.mx .mo,.mx .md{font:600 19px Oswald}.mx .md{text-align:right}.mx small{display:block;font:500 12px Sora}
+.mxh .mo,.mxh .md{font:600 14px Sora;display:flex;gap:6px;align-items:center}.mxh .md{justify-content:flex-end}
+.edge{font:600 11px Sora;padding:1px 6px;border-radius:2px;display:inline-block;margin-top:3px}
+.cl{font:600 16px Oswald;text-transform:uppercase}.cl.Pass{color:var(--up)}.cl.Run{color:var(--dn)}
+table.sit td{vertical-align:top}
+.f5{display:flex;gap:2px;flex-wrap:wrap}.vs .b .f5{justify-content:flex-end}.fm{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:2px;font:700 11px Sora;background:var(--line);color:var(--ink)}.fm.w{background:var(--up);color:var(--bg)}.fm.l{background:var(--dn);color:var(--bg)}
+.gr{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:3px;font:700 16px Oswald;color:#fff;flex:none;vertical-align:middle}
+.fl{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wpfig{min-height:280px;touch-action:pan-y}@media(max-width:600px){.wpfig{min-height:220px}}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.kn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--yel);color:#111;font:700 13px Oswald;flex:none}
+.glc h2{margin-top:22px}.gli{padding:10px 12px;border-left:4px solid var(--line);background:var(--card);border-radius:3px;margin-bottom:8px;scroll-margin-top:120px}.gli .gt{font:600 18px Oswald;text-transform:uppercase;display:block;padding:0}.gli.hl{border-left-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+#tip .tipl{display:block;margin-top:8px;color:var(--yel);font-size:13px}
+@media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}.mx .mo,.mx .md{font-size:16px}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#league" aria-label="Gridiron Lens home"><svg viewBox="0 0 64 56" role="img" aria-label="Gridiron Lens"><defs><clipPath id="glhx"><path d="M11 2H53L63 28L53 54H11L1 28Z"/></clipPath><filter id="glwear" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .067 0 0 0 0 .067 0 0 0 0 .067 0 0 0 7 -4.6"/></filter></defs><path d="M11 2H53L63 28L53 54H11L1 28Z" fill="#FFD100"/><g fill="none" stroke="#111" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M30 21.5V15.5H16.5V40.5H30V30H23.5"/><path d="M37.5 15.5V40.5H48.5"/></g><path d="M1 28H8M56 28H63" stroke="#111" stroke-width="3"/><path d="M44 2L36 54" stroke="#111" stroke-width="1.6" opacity=".55"/><rect width="64" height="56" clip-path="url(#glhx)" filter="url(#glwear)"/></svg></a>
-  <nav class="nav" id="nav"><a href="#league">League</a><a href="#playoffs">Playoffs</a><a href="#risers">Risers</a><a href="#compare">Compare</a><button id="inst" class="instb" hidden>Install app</button></nav>
+  <nav class="nav" id="nav"><a href="#" id="mine" class="mine" hidden></a><a href="#league">League</a><a href="#games">Games</a><a href="#playoffs">Playoffs</a><a href="#fantasy">Fantasy</a><a href="#risers">Risers</a><a href="#compare">Compare</a><a href="#glossary">Glossary</a><button id="inst" class="instb" hidden>Install app</button></nav>
   <div class="srch"><input id="q" type="search" placeholder="Search any player or team" autocomplete="off" aria-label="Search players and teams"><div class="res" id="qres"></div></div>
 </header>
 <main id="app"><div class="loading" id="load">Loading the 2026 season…</div></main>
@@ -165,7 +196,7 @@ tr.cut td{border-bottom:3px solid var(--ink)}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.05-8';
+const APPV='2026.12.10-9';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -222,7 +253,7 @@ function league(){
   const order=Object.keys(divs).sort();
   const pctw=t=>{const[w,l,x]=T[t].rec;return(w+x/2)/Math.max(1,w+l+x)};
   const divHtml=order.map(d=>`<div class="card"><h3>${esc(d)}</h3>${divs[d].sort((a,b)=>pctw(b)-pctw(a)||(T[b].pf-T[b].pa)-(T[a].pf-T[a].pa)).map(t=>{const x=T[t],df=x.pf-x.pa;
-    return`<a class="trow" href="#t-${t}-field"><span class="chip" style="background:${esc(x.c1)};color:${onC(x.c1)}">${t}</span><span>${esc(x.nick)}</span><span class="rec">${x.rec[0]}-${x.rec[1]}${x.rec[2]?'-'+x.rec[2]:''}</span><span class="pd ${df>0?'up':df<0?'dn':''}">${df>0?'+':''}${df}</span></a>`}).join('')}</div>`).join('');
+    return`<a class="trow ${t===myTeam()?'mine':''}" href="#t-${t}-field"><span class="chip" style="background:${esc(x.c1)};color:${onC(x.c1)}">${t}</span><span>${esc(x.nick)}</span><span class="rec">${x.rec[0]}-${x.rec[1]}${x.rec[2]?'-'+x.rec[2]:''}</span></a>`}).join('')}</div>`).join('');
   const all=Object.keys(P).map(id=>({id,a:sea(id)}));
   const lead=(title,key,fmt,filt,n=8)=>{const L=all.filter(filt).sort((x,y)=>y.a[key]-x.a[key]).slice(0,n);const mx=L[0]?.a[key]||1;
     return`<div class="card"><h3>${title}</h3>${L.map(x=>bar(x.id,x.a[key]/mx*100,fmt(x.a[key]),P[x.id].t)).join('')}</div>`};
@@ -231,7 +262,7 @@ function league(){
   return`<section class="band"><div class="wrap">
     <h1>The 2026 season through Week ${D.week}</h1>
     <p class="mute">Every team, every role, every share. Pick a team to see its starters on the field, its playbook tendencies, who gets the ball, and who's next up when someone goes down. <a href="#playoffs">See the playoff picture →</a></p>
-    <div class="div">${divHtml}</div></div></section>
+    ${homeTop()}<div class="div">${divHtml}</div></div></section>
     <section class="band" style="padding-top:0"><div class="wrap"><h2>League leaders</h2><div class="grid g3">
     ${lead('Opportunity share (targets + carries)','oS',v=>f1(v)+'%',x=>minG(x.a)&&x.a.tgt+x.a.car>40)}
     ${lead('Target share','tS',v=>f1(v)+'%',x=>minG(x.a)&&x.a.tgt>30)}
@@ -243,6 +274,15 @@ function league(){
     ${rkT('depa','Best defenses (EPA allowed per 100)',v=>f1(v))}
     ${rkT('rztd','Red-zone TD rate',v=>f0(v)+'%')}
     </div></div></section>`}
+function homeTop(){const w=curWeek(),L=(GBY[w]||[]).filter(g=>!gDone(g)),me=myTeam();
+  const big=(D.po?.big||[]).map(b=>gameOf(b[1],b[0])).filter(g=>g&&!gDone(g)).slice(0,3);
+  const mg=me?nextGame(me):null,po=me?D.po?.t?.[me]:null;
+  const mine=me?`<div class="card myc" style="border-top-color:${esc(T[me].c1)}"><h3>My team</h3><a class="trow" href="#t-${me}-field">${tchip(me)}<span><b>${esc(T[me].n)}</b><span class="sm mute" style="display:block">${po?(po.cl?clTag(me):(po.seed?`#${po.seed} ${T[me].conf} seed · `:'')+oddsTxt(po.p,'')+' playoff odds'):''}</span></span><span class="rec">${recTxt(me)}</span></a>
+    ${mg?`<a class="trow" href="#g-${mg.id}"><span class="sm">Next: <b>${mg.h===me?'vs':'@'} ${esc(T[mg.h===me?mg.a:mg.h].nick)}</b> · ${esc(kick(mg))}</span><span class="rec sm" style="font-family:Sora">Preview →</span></a>`:''}</div>`
+    :`<div class="card myc"><h3>Pick your team</h3><p class="sm mute" style="margin-top:0">Open any team and tap <b>☆ Make this my team</b>. The app will open straight to them, with their next game one tap away.</p></div>`;
+  const wk=`<div class="card"><h3>Week ${w}: games to watch</h3>${big.length?big.map(g=>`<a class="trow" href="#g-${g.id}">${tchip(g.a)}<span class="mute sm">at</span>${tchip(g.h)}<span class="sm">${esc(kick(g))}</span><span class="rec sm" style="font-family:Sora">${esc(favTxt(g))}</span></a>`).join(''):L.slice(0,3).map(g=>`<a class="trow" href="#g-${g.id}">${tchip(g.a)}<span class="mute sm">at</span>${tchip(g.h)}<span class="sm">${esc(kick(g))}</span></a>`).join('')}
+    <p class="sm" style="margin:8px 0 0"><a href="#games">All ${L.length||(GBY[w]||[]).length} Week ${w} matchups →</a> · <a href="#fantasy">Fantasy grades →</a></p></div>`;
+  return`<div class="grid g2" style="margin-bottom:14px">${mine}${wk}</div>`}
 function bar(id,w,val,t){const c=T[t]?.c1||'var(--acc)';return`<div class="bar"><button data-p="${esc(id)}">${esc(P[id].n)}</button><div class="tr"><div class="fl" style="width:${Math.max(1,Math.min(100,w))}%;background:${esc(c)}"></div></div><span class="v">${val}</span></div>`}
 
 // ---------- team ----------
@@ -250,7 +290,7 @@ const TABS=[['field','Field'],['playbook','Playbook'],['shares','Shares'],['dept
 let side='off';
 function team(t,tab){const x=T[t],s=x.s;document.documentElement.style.setProperty('--acc',x.c1);document.documentElement.style.setProperty('--acc2',onC(x.c1));
   const k=(v,l,r)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${r?`<div class="r ${rkCls(r)}">${ord(r)} in NFL</div>`:''}</div>`;
-  const head=`<section class="band thead"><div class="wrap"><div class="meta sm">${esc(x.div)} · through Week ${D.week}${poLine(t)}</div><h1>${esc(x.n)} <span class="cond" style="opacity:.8">${x.rec.join('-').replace(/-0$/,'')}</span></h1></div></section>
+  const head=`<section class="band thead"><div class="wrap"><div class="meta sm">${esc(x.div)} · through Week ${D.week}${poLine(t)}</div><div class="thh"><h1>${esc(x.n)} <span class="cond" style="opacity:.8">${x.rec.join('-').replace(/-0$/,'')}</span></h1>${starBtn(t)}</div>${(()=>{const n=nextGame(t);return n?`<a class="nxl" href="#g-${n.id}">Next: ${n.h===t?'vs':'@'} ${esc(T[n.h===t?n.a:n.h].nick)} · ${esc(kick(n))} · matchup preview →</a>`:''})()}</div></section>
   <nav class="tabs">${TABS.map(([k,l])=>`<a href="#t-${t}-${k}" class="${k===tab?'on':''}">${l}</a>`).join('')}</nav>
   <section class="band"><div class="wrap"><div class="kpis">${k(f1(x.pf/s.gp),'Points / game',rank('pfg',t))}${k(f1(x.pa/s.gp),'Allowed / game',rank('pag',t))}${k(f1(s.oepa),'Off. EPA / 100 plays',rank('oepa',t))}${k(f1(s.depa),'Def. EPA / 100 allowed',rank('depa',t))}${k(f0(s.passr)+'%','Pass rate',0)}${k(f0(pct(s.rztd,s.rzd))+'%','Red-zone TD rate',rank('rztd',t))}</div></div></section>`;
   const body={field:tField,playbook:tPlay,shares:tShares,depth:tDepth,redzone:tRZ,defense:tDef,games:t=>tPO(t)+tGames(t)}[tab]||tField;
@@ -333,8 +373,8 @@ function tDef(t){const s=T[t].s,tp=tps(t);
 
 function tGames(t){const x=T[t];const wk=Object.fromEntries(x.wk.map(w=>[w[0],w]));
   return`<div class="card"><h3>Game log</h3><div class="scroll"><table><thead><tr><th>Week</th><th>Opponent</th><th>Result</th><th>Off yds</th><th>Def yds</th><th>Off EPA/100</th><th>Def EPA/100</th><th>Pass/Run</th></tr></thead><tbody>
-  ${x.g.map(([w,o,h,pf,pa])=>{const r=wk[w];const res=pf==null?'<span class="mute">upcoming</span>':`<b class="${pf>pa?'up':pf<pa?'dn':''}">${pf>pa?'W':pf<pa?'L':'T'} ${pf}-${pa}</b>`;
-    return`<tr><td>${w}</td><td style="text-align:left"><a href="#t-${o}-field">${h?'vs':'@'} ${o}</a></td><td>${res}</td><td>${r?r[1]:''}</td><td>${r?r[2]:''}</td><td class="${r&&r[3]>0?'up':'dn'}">${r&&r[3]!=null?f1(r[3]):''}</td><td class="${r&&r[4]<0?'up':'dn'}">${r&&r[4]!=null?f1(r[4]):''}</td><td>${r?r[5]+'/'+r[6]:''}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">EPA = expected points added per play ×100. Positive is good for an offense, negative is good for a defense.</p></div>`}
+  ${x.g.map(([w,o,h,pf,pa])=>{const r=wk[w],gi=gameOf(t,w);const res=pf==null?`<a href="#g-${gi?.id}">Preview</a>`:`<a href="#g-${gi?.id}" style="text-decoration:none"><b class="${pf>pa?'up':pf<pa?'dn':''}">${pf>pa?'W':pf<pa?'L':'T'} ${pf}-${pa}</b></a>`;
+    return`<tr><td>${w}</td><td style="text-align:left"><a href="#t-${o}-field">${h?'vs':'@'} ${o}</a></td><td>${res}</td><td>${r?r[1]:''}</td><td>${r?r[2]:''}</td><td class="${r&&r[3]>0?'up':'dn'}">${r&&r[3]!=null?f1(r[3]):''}</td><td class="${r&&r[4]<0?'up':'dn'}">${r&&r[4]!=null?f1(r[4]):''}</td><td>${r?r[5]+'/'+r[6]:''}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">EPA = expected points added per play ×100. Positive is good for an offense, negative is good for a defense. Tap a result for the win-probability chart, or Preview for the matchup.</p></div>`}
 
 // ---------- playbook (scheme tendencies) ----------
 const pc=v=>f0(v)+'%',p1=v=>f1(v)+'%',sgn=v=>(v>0?'+':'')+f1(v),sgn0=v=>{const r=Math.round(v);return r>0?'+'+r:r<0?String(r):'0'};
@@ -423,7 +463,8 @@ function tPlay(t){const pb=D.pb?.[t];if(!pb)return'<p class="mute">Scheme data i
     return seg+id+kp+`<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Formations</h3>${ftab}</div><div class="card"><h3>Most-run plays</h3>${tops||'<p class="mute">Not enough charted plays yet.</p>'}<p class="sm mute">Formation + play type, ranked by how often they're called. EPA/100 and success rate show which ones actually work.</p></div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Where they throw</h3>${zmap(x.zones,false)}</div><div class="card"><h3>Where they run</h3>${lanes(x.lanes,false)}</div></div>
     <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Pass rate by down</h3><table><thead><tr><th>Down</th><th>${esc(T[t].nick)}</th><th>NFL avg</th></tr></thead><tbody>${downs}</tbody></table></div>
-    <div class="card"><h3>Play-action effect</h3><div class="kpis" style="grid-template-columns:1fr 1fr">${[[x.paepa,'With a play fake'],[x.npaepa,'Without']].map(([v,l])=>`<div class="kpi"><div class="v ${(v||0)>0?'up':'dn'}">${v!=null?sgn0(v):'–'}</div><div class="l">${l}</div></div>`).join('')}</div><p class="sm mute">EPA per 100 dropbacks. Across the NFL, play action usually adds efficiency because linebackers step up to stop the run.</p></div></div>`+guide}
+    <div class="card"><h3>Play-action effect</h3><div class="kpis" style="grid-template-columns:1fr 1fr">${[[x.paepa,'With a play fake'],[x.npaepa,'Without']].map(([v,l])=>`<div class="kpi"><div class="v ${(v||0)>0?'up':'dn'}">${v!=null?sgn0(v):'–'}</div><div class="l">${l}</div></div>`).join('')}</div><p class="sm mute">EPA per 100 dropbacks. Across the NFL, play action usually adds efficiency because linebackers step up to stop the run.</p></div></div>
+    <div class="card" style="margin-top:14px"><h3>Predict the call</h3><p class="sm mute" style="margin-top:0">What ${esc(T[t].nick)} do in each down and distance. Use it while you watch: call run or pass before the snap and see how often you're right.</p>${sitTable(t)}${tellsHtml(t)}</div>`+guide}
   const vf=x.vsform||{},ks=Object.keys(F).sort((a,b)=>(vf[b]?.[0]||0)-(vf[a]?.[0]||0));
   const vtab=`<div class="scroll"><table><thead><tr><th>Opponent formation</th><th>Faced</th><th>EPA/100 allowed</th></tr></thead><tbody>${ks.map(k=>{const r=vf[k]||[],thin=few(r[0]||0);return`<tr><td><span class="qlbl">${esc(F[k])}</span></td><td>${r[0]!=null?f0(r[0])+'%':'–'}</td><td class="${thin?'':(r[1]||0)<0?'up':'dn'}">${r[1]!=null&&!thin?sgn0(r[1]):'–'}</td></tr>`}).join('')}</tbody></table></div><p class="sm mute">Lower (more negative) EPA allowed is better for the defense.</p>`;
   const bl=`<div class="kpis" style="grid-template-columns:1fr 1fr">${[[x.bepa,'When blitzing'],[x.nbepa,'Rushing 4 or fewer']].map(([v,l])=>`<div class="kpi"><div class="v ${(v||0)<0?'up':'dn'}">${v!=null?sgn0(v):'–'}</div><div class="l">${l}</div></div>`).join('')}</div>
@@ -453,7 +494,7 @@ function playoffs(){const po=D.po;if(!po)return'<section class="band"><div class
   const table=`<div class="scroll"><table><thead><tr><th>Seed</th><th style="text-align:left">Team</th><th>W-L</th><th>Div</th><th>Conf</th><th>Diff</th><th>Playoffs</th><th>Win division</th><th>#1 seed</th><th>Next (win chance)</th></tr></thead><tbody>${O.map((t,i)=>{const x=S[t],df=T[t].pf-T[t].pa;
     return`<tr class="${i===6?'cut':''}"><td>${i<7?i+1:''}</td><td style="text-align:left"><a href="#t-${t}-games">${tchip(t)} ${esc(T[t].nick)}</a> ${clTag(t)}</td><td>${recTxt(t)}</td><td>${wl(x.dw,x.dg)}</td><td>${wl(x.cw,x.cg)}</td><td class="${df>0?'up':df<0?'dn':''}">${df>0?'+':''}${df}</td><td><div class="oc">${bar(x.p)}<span>${oddsTxt(x.p,x.cl)}</span></div></td><td>${oddsTxt(x.d,x.cl==='y'?'y':x.cl==='e'?'e':'')}</td><td>${oddsTxt(x.b,x.cl==='e'?'e':'')}</td><td style="text-align:left">${nxt(t)}</td></tr>`}).join('')}</tbody></table></div>`;
   const divs=Object.entries(po.divs).filter(([d])=>d.startsWith(c)).sort().map(([d,L])=>`<div class="card"><h3>${esc(d)}</h3>${L.map((t,i)=>`<a class="trow" href="#t-${t}-games"><span class="cond mute">${i+1}</span>${tchip(t)}<span style="flex:1">${esc(T[t].nick)}<span class="sm mute" style="display:block">Div ${wl(S[t].dw,S[t].dg)}</span></span><span class="rec">${recTxt(t)}</span><span class="odds">${oddsTxt(S[t].p,S[t].cl)}</span></a>`).join('')}</div>`).join('');
-  const big=(po.big||[]).map(([w,a,h,ph,sw])=>`<div class="mu"><span>${tchip(a)} ${esc(T[a].nick)} <span class="mute">${100-ph}%</span></span><span class="mute">at</span><span>${tchip(h)} ${esc(T[h].nick)} <span class="mute">${ph}%</span></span><span class="sw"><b>${f0(sw)}</b> pts</span></div>`).join('');
+  const big=(po.big||[]).map(([w,a,h,ph,sw])=>`<a class="mu" style="text-decoration:none" href="#g-${gameOf(a,w)?.id}"><span>${tchip(a)} ${esc(T[a].nick)} <span class="mute">${100-ph}%</span></span><span class="mute">at</span><span>${tchip(h)} ${esc(T[h].nick)} <span class="mute">${ph}%</span></span><span class="sw"><b>${f0(sw)}</b> pts</span></a>`).join('');
   return`<section class="band"><div class="wrap"><h1>Playoff picture</h1>
   <p class="mute">Where every team stands through Week ${D.week}, with tiebreakers applied, and each team's chances from ${f0(po.sims)} simulations of the rest of the season.</p>
   <div class="seg" style="margin-bottom:14px">${['AFC','NFC'].map(k=>`<button data-pconf="${k}" class="${k===c?'on':''}">${k}</button>`).join('')}</div>
@@ -566,10 +607,266 @@ function compare(){const isP=cmp.kind==='p';
   <div class="card" style="margin-top:14px">${rows||'<p class="mute">Pick two to compare.</p>'}</div></div></section>`}
 function bindCompare(){['a','b'].forEach(s=>picker($('#pk'+s),$('#pr'+s),cmp.kind,h=>{cmp[s]=h.id;render()}))}
 
+// ---------- my team ----------
+const MYK='gl-team';
+const myTeam=()=>{try{const t=localStorage.getItem(MYK);return t&&T[t]?t:null}catch(e){return null}};
+function setMyTeam(t){try{if(t)localStorage.setItem(MYK,t);else localStorage.removeItem(MYK)}catch(e){}navMine()}
+function navMine(){const m=myTeam(),el=$('#mine');if(!el)return;el.hidden=!m;if(m){el.href=`#t-${m}-field`;el.innerHTML=`${tchip(m)}<span class="mn">My team</span>`;el.setAttribute('aria-label','My team: '+T[m].n)}}
+const starBtn=t=>{const on=myTeam()===t;return`<button class="star" data-myteam="${t}" aria-pressed="${on}">${on?'★ My team':'☆ Make this my team'}</button>`};
+
+// ---------- games: schedule, previews, recaps ----------
+const GM={},GBY={};
+function gIdx(){(D.games||[]).forEach(g=>{GM[g.id]=g;(GBY[g.w]=GBY[g.w]||[]).push(g)})}
+const gDone=g=>g.hs!=null;
+const curWeek=()=>{const o=(D.games||[]).find(g=>!gDone(g));return o?o.w:Math.max(1,...(D.games||[]).map(g=>g.w))};
+const gameOf=(t,w)=>(GBY[w]||[]).find(g=>g.a===t||g.h===t);
+const nextGame=t=>(D.games||[]).find(g=>!gDone(g)&&(g.a===t||g.h===t));
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function kick(g){if(!g.d)return'';const[y,m,d]=g.d.split('-').map(Number);let s=`${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} ${MONS[m-1]} ${d}`;
+  if(g.t){let[h,mi]=g.t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;s+=` · ${h}:${String(mi).padStart(2,'0')} ${ap} ET`}return s}
+const mlP=ml=>ml==null?null:ml<0?-ml/(-ml+100):100/(ml+100);
+function market(g){const a=mlP(g.aml),h=mlP(g.hml);if(a!=null&&h!=null)return h/(a+h)*100;if(g.sp!=null)return Phi(g.sp/13.5)*100;return null}
+const favTxt=g=>g.sp==null?'No line yet':g.sp===0?'Pick ’em':`${g.sp>0?g.h:g.a} −${Math.abs(g.sp)}`;
+const implied=g=>g.sp==null||g.tot==null?null:{h:(g.tot+g.sp)/2,a:(g.tot-g.sp)/2};
+const rateSpread=g=>{const r=D.po?.rating||{};return(r[g.h]||0)-(r[g.a]||0)+(g.neu?0:1.5)};
+const roofTxt=g=>({dome:'Dome',closed:'Roof closed',open:'Roof open',outdoors:'Outdoors'}[g.roof]||'')+(g.temp!=null?` · ${g.temp}°F`:'')+(g.wind?` · wind ${g.wind} mph`:'');
+function ats(g){if(!gDone(g))return null;const m=g.hs-g.as,tot=g.hs+g.as;
+  return{cov:g.sp==null?null:m>g.sp?g.h:m<g.sp?g.a:'push',ou:g.tot==null?null:tot>g.tot?'Over':tot<g.tot?'Under':'Push'}}
+function colPair(a,h){const ca=T[a].c1,ch=T[h].c1,dist=(x,y)=>{const p=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16));const A=p(x),B=p(y);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])};
+  return[dist(ca,ch)<90&&T[a].c2?T[a].c2:ca,ch]}
+function streak(t){const R=T[t].g.filter(x=>x[3]!=null).map(x=>x[3]>x[4]?'W':x[3]<x[4]?'L':'T');if(!R.length)return null;const r=R[R.length-1];let n=0;for(let i=R.length-1;i>=0&&R[i]===r;i--)n++;return[r,n]}
+const form5=t=>T[t].g.filter(x=>x[3]!=null).slice(-5).map(x=>`<span class="fm ${x[3]>x[4]?'w':x[3]<x[4]?'l':''}" title="Week ${x[0]} ${x[2]?'vs':'@'} ${x[1]}: ${x[3]}-${x[4]}">${x[3]>x[4]?'W':x[3]<x[4]?'L':'T'}</span>`).join('');
+const wkLink=(w,on,pre='games')=>`<a href="#${pre}-${w}" class="${on?'on':''}">${w}</a>`;
+
+let gWeek=null;
+function gamesPage(w){const cw=curWeek();w=w||cw;gWeek=w;const L=(GBY[w]||[]).slice(),me=myTeam();
+  if(me)L.sort((x,y)=>((y.a===me||y.h===me)-(x.a===me||x.h===me)));
+  const weeks=Object.keys(GBY).map(Number).sort((a,b)=>a-b);
+  const play=new Set(L.flatMap(g=>[g.a,g.h])),bye=TEAMS.filter(t=>!play.has(t));
+  const done=L.filter(gDone).length;
+  return`<section class="band"><div class="wrap"><h1>Week ${w} games</h1>
+  <p class="mute">${w>cw?'Upcoming.':w<cw?'Final scores.':done?`${done} of ${L.length} played.`:'This week.'} Tap a game for ${w<cw?'its win-probability chart and the plays that decided it':'the full matchup preview: scheme vs scheme, injuries, the line, playoff stakes and talking points'}.</p>
+  <nav class="wk" aria-label="Weeks">${weeks.map(x=>wkLink(x,x===w)).join('')}</nav>
+  <div class="grid g3" style="margin-top:14px">${L.map(gcard).join('')}</div>
+  ${bye.length?`<p class="sm mute" style="margin-top:14px">Bye: ${bye.map(t=>esc(T[t].nick)).join(', ')}</p>`:''}</div></section>`}
+function gcard(g){const d=gDone(g),m=market(g),me=myTeam(),big=(D.po?.big||[]).find(b=>b[0]===g.w&&b[1]===g.a&&b[2]===g.h);
+  const row=(t,s,o,p)=>`<div class="gt ${d&&s<o?'lose':''}">${tchip(t)}<span><b>${esc(T[t].nick)}</b> <span class="sm mute">${recTxt(t)}</span></span><span class="sc">${d?s:p!=null?f0(p)+'%':''}</span></div>`;
+  const a=ats(g);
+  return`<a class="card gc ${me&&(g.a===me||g.h===me)?'mine':''}" href="#g-${g.id}">${row(g.a,g.as,g.hs,m==null?null:100-m)}${row(g.h,g.hs,g.as,m)}
+  <div class="gm">${d?`<span><b>Final${g.ot?' (OT)':''}</b></span>${a?.cov?`<span>${a.cov==='push'?'Push':esc(a.cov)+' covered'} ${esc(favTxt(g))}</span>`:''}${a?.ou?`<span>${a.ou} ${g.tot}</span>`:''}`
+    :`<span>${esc(kick(g))}</span><span>${esc(favTxt(g))}${g.tot!=null?` · O/U ${g.tot}`:''}</span>`}${g.div?'<span class="tag q">Division</span>':''}${big?`<span class="tag n">Playoff swing ${f0(big[4])}</span>`:''}</div></a>`}
+
+function gamePage(id){const g=GM[id];if(!g)return`<section class="band"><div class="wrap"><p class="mute">Game not found. <a href="#games">See this week's games</a></p></div></section>`;
+  const d=gDone(g),[ca,ch]=colPair(g.a,g.h),po=D.po?.t||{};
+  const side=(t,s,c,al)=>`<div class="gs" style="background:${esc(c)};color:${onC(c)};text-align:${al}"><div class="gsn">${jersey(t,null,44)}<div><a href="#t-${t}-field" style="color:inherit;text-decoration:none"><b>${esc(T[t].n)}</b></a><div class="sm" style="opacity:.85">${recTxt(t)}${po[t]?.seed?` · #${po[t].seed} ${T[t].conf}`:''}</div></div></div>${d?`<div class="gsc">${s}</div>`:''}</div>`;
+  const head=`<section class="band ghead"><div class="wrap"><div class="sm mute" style="margin-bottom:8px"><a href="#games-${g.w}">← Week ${g.w} games</a> · ${esc(kick(g))}${g.st?' · '+esc(g.st):''}${g.roof?' · '+esc(roofTxt(g)):''}${g.div?' · Division game':''}${g.neu?' · Neutral site':''}</div>
+    <div class="gsides">${side(g.a,g.as,ca,'left')}<div class="gat">${d?`Final${g.ot?'<br>OT':''}`:'at'}</div>${side(g.h,g.hs,ch,'right')}</div></div></section>`;
+  return head+`<section class="band" style="padding-top:14px"><div class="wrap">${d?recap(g):preview(g)}</div></section>`}
+
+// ---- preview ----
+function unitRows(o,d){const po=D.pb?.[o]?.o,pd=D.pb?.[d]?.d,gp=t=>T[t].s.gp||1;
+  return[['Passing (EPA / 100 dropbacks)',po?.pepa,pbRk(o,'o','pepa'),pd?.pepa,pbRk(d,'d','pepa',1),sgn0,'passing efficiency','pass defense'],
+    ['Running (EPA / 100 runs)',po?.repa,pbRk(o,'o','repa'),pd?.repa,pbRk(d,'d','repa',1),sgn0,'rushing efficiency','run defense'],
+    ['Explosive-play rate',po?.expl,pbRk(o,'o','expl'),pd?.expl,pbRk(d,'d','expl',1),p1,'explosive plays','limiting big plays'],
+    ['3rd-down conversion rate',po?.c3,pbRk(o,'o','c3'),pd?.c3,pbRk(d,'d','c3',1),pc,'3rd-down conversions','3rd-down defense'],
+    ['Red-zone TD rate',pct(T[o].s.rztd,T[o].s.rzd),rank('rztd',o),pct(T[d].s.drztd,T[d].s.drzd),rank('drztd',d),pc,'red-zone TD rate','red-zone defense'],
+    ['Sack rate',po?.sack,pbRk(o,'o','sack',1),pd?.sack,pbRk(d,'d','sack'),p1,'pass protection (sack rate)','sack rate'],
+    ['Turnovers / takeaways per game',T[o].s.to/gp(o),rank('to',o),T[d].s.tk/gp(d),rank('tk',d),f1,'ball security','takeaways']].filter(r=>r[1]!=null&&r[3]!=null&&r[2]&&r[4])}
+const ZN={short:'short',mid:'intermediate',deep:'deep'},zname=k=>{const[a,b]=k.split('-');return`${ZN[a]} ${b}`};
+function attack(o,d){const out=[],po=D.pb?.[o]?.o,pd=D.pb?.[d]?.d,lg=D.pblg;if(!po||!pd||!lg)return out;const on=T[o].nick,dn=T[d].nick;
+  const Z=Object.keys(pd.zones||{}).map(k=>{const dz=pd.zones[k],oz=po.zones?.[k],lz=lg.zones?.[k];return dz&&oz&&dz[1]!=null&&lz?.[1]!=null?{k,os:oz[0]||0,de:dz[1]-lz[1],dz,lz}:null}).filter(Boolean);
+  const zb=Z.filter(z=>z.os>=6).sort((a,b)=>b.de-a.de)[0];
+  if(zb&&zb.de>=12)out.push(['up',`Throw: ${zname(zb.k)}`,`${dn} allow ${sgn0(zb.dz[1])} EPA per 100 throws there (NFL ${sgn0(zb.lz[1])}), and ${on} aim ${f0(zb.os)}% of their throws there.`]);
+  const zw=Z.filter(z=>z.os>=10).sort((a,b)=>a.de-b.de)[0];
+  if(zw&&zw.de<=-12)out.push(['dn',`Tough area: ${zname(zw.k)}`,`${on}' favorite target area (${f0(zw.os)}% of throws), but ${dn} hold it to ${sgn0(zw.dz[1])} EPA per 100 (NFL ${sgn0(zw.lz[1])}).`]);
+  const LN={'left end':'outside left','left tackle':'off left tackle','left guard':'inside left',middle:'up the middle','right guard':'inside right','right tackle':'off right tackle','right end':'outside right'};
+  const R=Object.keys(LN).map(k=>{const dl=pd.lanes?.[k],ol=po.lanes?.[k],ll=lg.lanes?.[k];return dl&&ol&&dl[1]!=null&&ll?.[1]!=null&&dl[0]>=4?{k,os:ol[0]||0,de:dl[1]-ll[1],dl,ll}:null}).filter(Boolean);
+  const rb=R.filter(r=>r.os>=8).sort((a,b)=>b.de-a.de)[0];
+  if(rb&&rb.de>=.6)out.push(['up',`Run: ${LN[rb.k]}`,`${dn} allow ${f1(rb.dl[1])} yards per carry there (NFL ${f1(rb.ll[1])}); ${on} run that way on ${f0(rb.os)}% of designed runs.`]);
+  const rw=R.filter(r=>r.os>=12).sort((a,b)=>a.de-b.de)[0];
+  if(rw&&rw.de<=-.6)out.push(['dn',`Walled off: ${LN[rw.k]}`,`${on}' most-used run direction (${f0(rw.os)}%), where ${dn} allow just ${f1(rw.dl[1])} yards per carry (NFL ${f1(rw.ll[1])}).`]);
+  const br=pbRk(d,'d','blitz'),ob=pbRk(o,'o','bepa');
+  if(br&&br<=10&&po.bepa!=null)out.push([ob<=12?'up':ob>=21?'dn':'',`Blitz test`,`${dn} blitz on ${pc(pd.blitz)} of dropbacks (${ord(br)}-most). Against the blitz, ${on} average ${sgn0(po.bepa)} EPA per 100 dropbacks, ${ord(ob)} of 32 offenses.`]);
+  else if(pbRk(d,'d','blitz',1)<=8)out.push(['',`Coverage first`,`${dn} rarely blitz (${pc(pd.blitz)}), so ${on} will see more defenders in coverage and need to win with patience.`]);
+  const pa=pbRk(o,'o','pa'),dpa=pbRk(d,'d','paepa',1);
+  if(pa<=10&&dpa>=20&&po.paepa!=null)out.push(['up','Play-action shot',`${on} fake a handoff on ${pc(po.pa)} of dropbacks (${ord(pa)}-most), and ${dn} rank ${ord(dpa)} against play action.`]);
+  const ks=Object.keys(po.form||{}).sort((a,b)=>(po.form[b]?.[0]||0)-(po.form[a]?.[0]||0)),k=ks[0],vf=pd.vsform?.[k],lf=lg.form?.[k];
+  if(k&&vf?.[1]!=null&&lf?.[2]!=null&&Math.abs(vf[1]-lf[2])>=8&&vf[0]>=10)out.push([vf[1]>lf[2]?'up':'dn',`Base look: ${D.pblg.forms[k]}`,`${on}' most common formation (${f0(po.form[k][0])}% of snaps). ${dn} allow ${sgn0(vf[1])} EPA per 100 against it (NFL ${sgn0(lf[2])}).`]);
+  return out}
+function unitCard(o,d){const R=unitRows(o,d),A=attack(o,d),pd=D.pb?.[d]?.d;
+  const rows=R.map(([l,ov,or,dv,dr,fmt])=>{const e=dr-or,ed=e>=8?`<span class="edge" style="background:${esc(T[o].c1)};color:${onC(T[o].c1)}">${o} edge</span>`:e<=-8?`<span class="edge" style="background:${esc(T[d].c1)};color:${onC(T[d].c1)}">${d} edge</span>`:'<span class="edge mute">even</span>';
+    return`<div class="mx"><div class="mo">${fmt(ov)}<small class="${rkCls(or)}">${ord(or)}</small></div><div class="ml">${l}<br>${ed}</div><div class="md">${fmt(dv)}<small class="${rkCls(dr)}">${ord(dr)}</small></div></div>`}).join('');
+  const front=pd?`<h3 style="margin-top:16px">How the ${esc(T[d].nick)} defense lines up</h3><div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(96px,1fr))">${[[f1(pd.box),'Avg in the box'],[pc(pd.stack),'Stacked box (8+)'],[pc(pd.b12),'Blitz, 1st–2nd down'],[pc(pd.b3),'Blitz, 3rd down'],[f1(pd.rush),'Avg pass rushers']].filter(x=>!/NaN|undefined|null/.test(x[0])).map(([v,l])=>`<div class="kpi"><div class="v" style="font-size:24px">${v}</div><div class="l">${l}</div></div>`).join('')}</div>`:'';
+  return`<div class="card"><h3>When the ${esc(T[o].nick)} have the ball</h3><div class="mx mxh"><div class="mo">${tchip(o)} offense</div><div class="ml">NFL rank</div><div class="md">${d} defense ${tchip(d)}</div></div>${rows}
+  ${A.length?`<h3 style="margin-top:16px">Where to attack</h3><div class="ladder">${A.map(([c,h,w])=>`<div class="rung ${c==='up'?'next':''}" style="display:block"><b class="${c}">${esc(h)}</b><div class="sm">${esc(w)}</div></div>`).join('')}</div>`:''}
+  ${front}<h3 style="margin-top:16px">Predict the ${esc(T[o].nick)} call</h3>${sitTable(o,['1-10','2-long','2-short','3-long','3-short','rz','gl'])}${tellsHtml(o)}</div>`}
+const callOf=v=>v==null?'–':v>=60?'Pass':v<=40?'Run':'Toss-up';
+function sitTable(t,keys){const x=D.pb?.[t]?.o?.sit,lg=D.pblg?.sit,S=D.pblg?.sits,F=D.pblg?.forms||{};if(!x||!S)return'<p class="mute sm">Not enough charted plays yet.</p>';keys=keys||Object.keys(S);
+  return`<div class="scroll"><table class="sit"><thead><tr><th>Situation</th><th>Call</th><th>Pass rate</th><th style="text-align:left">Most likely play</th></tr></thead><tbody>${keys.map(k=>{const r=x[k]||[],l=lg?.[k]||[];if(!r[0])return'';const thin=r[0]<12;
+    return`<tr><td>${esc(S[k])}<div class="sm mute">${r[0]} plays</div></td><td><b class="cl ${callOf(r[1]).replace(/\W/g,'')}">${thin?'–':callOf(r[1])}</b></td><td>${r[1]!=null?f0(r[1])+'%':'–'} <span class="sm mute">NFL ${l[1]!=null?f0(l[1]):'–'}%</span></td><td style="text-align:left;white-space:normal">${r[4]?esc(r[4]):'–'}${r[5]!=null?` <span class="sm mute">${f0(r[5])}%</span>`:''}${r[2]?`<div class="sm mute">${esc(F[r[2]]||r[2])} ${f0(r[3])}%</div>`:''}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="sm mute">Competitive game situations (win probability 5–95%). "Call" is Pass at 60%+ pass rate, Run at 40% or less.</p>`}
+function tells(t){const x=D.pb?.[t]?.o,out=[];if(!x?.form)return out;const F=D.pblg.forms;
+  Object.entries(x.form).forEach(([k,r])=>{if(!r||r[0]==null||r[1]==null)return;const n=r[0]*x.n/100;if(r[0]<5||n<25)return;const dv=r[1]-x.passr;
+    if(Math.abs(dv)>=20)out.push([Math.abs(dv),`<b>${esc(F[k])}</b> → ${r[1]>=50?`pass ${f0(r[1])}%`:`run ${f0(100-r[1])}%`} of the time <span class="sm mute">(${f0(r[0])}% of snaps; ${f0(x.passr)}% pass overall)</span>`])});
+  if(x.pmo!=null&&x.pnomo!=null&&Math.abs(x.pmo-x.pnomo)>=10)out.push([Math.abs(x.pmo-x.pnomo),`<b>Motion</b> → pass ${f0(x.pmo)}% with pre-snap motion, ${f0(x.pnomo)}% without`]);
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,4).map(z=>z[1])}
+const tellsHtml=t=>{const L=tells(t);return L.length?`<h3 style="margin-top:14px">Tells</h3><ul class="learn">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''};
+
+const SEV=s=>/IR|Out/.test(s)?0:/Doubtful/.test(s)?1:2;
+function keyInj(t){const out=[],seen=new Set();
+  ['off','def'].forEach(key=>{const g=D.dc[t]?.[key];if(!g)return;g.s.forEach(([ab,lst])=>{const st=lst[0];if(!st||!st[0]||seen.has(st[0]))return;const i=injOf(st[0]);if(!i)return;seen.add(st[0]);
+    out.push({ab,id:st[0],n:st[1],i,nx:lst.slice(1).find(p=>p[0]&&!isOut(p[0]))})})});
+  Object.entries(tps(t)).filter(([id])=>OFFPOS.has(P[id].pos)&&P[id].t===t).sort((a,b)=>b[1].pg-a[1].pg).slice(0,6).forEach(([id])=>{if(seen.has(id))return;const i=injOf(id);if(i){seen.add(id);out.push({ab:P[id].pos,id,n:P[id].n,i,nx:null})}});
+  return out.sort((a,b)=>SEV(a.i[0])-SEV(b.i[0]))}
+function injCard(t){const L=keyInj(t);
+  return`<div class="card"><h3>${esc(T[t].nick)}: key injuries and next man up</h3>${L.length?`<div class="ladder">${L.slice(0,8).map(x=>`<div class="rung ${SEV(x.i[0])===0?'out':''}" style="opacity:1"><span class="rk">${esc(x.ab)}</span><div style="flex:1"><button class="lnk" data-p="${esc(x.id)}"><b>${esc(x.n)}</b></button> ${injTag(x.id)} <span class="sm mute">${esc(x.i[1]||'')}</span><div class="sm mute">${esc(statLine(x.id))}</div>
+    ${x.nx?`<div class="sm"><span class="tag n">Next up</span> <button class="lnk" ${x.nx[0]?`data-p="${esc(x.nx[0])}"`:''}>${esc(x.nx[1])}</button> <span class="mute">${esc(statLine(x.nx[0]))}</span></div>`:''}</div></div>`).join('')}</div>`:'<p class="mute">No starters on the injury report.</p>'}</div>`}
+function injNote(w){const wk=Math.max(0,...Object.values(D.inj).map(x=>x[2]||0));return wk&&wk<w?`<p class="sm mute">Injury statuses are from the Week ${wk} reports (IR is current). This week's reports come out Wednesday to Friday; the app refreshes Tuesday, Friday night and Sunday morning.</p>`:''}
+
+// ---- fantasy matchups ----
+const FPOS=['QB','RB','WR','TE'];
+function fpaAvg(t,pi,last){let r=D.fpa?.[t]||[];if(last)r=r.slice(-last);return r.length?r.reduce((a,x)=>a+x[pi+1],0)/r.length:null}
+function dstAllowed(t,last){let G=T[t].g.filter(x=>x[3]!=null);if(last)G=G.slice(-last);const v=G.map(([w,o])=>T[o].wk.find(r=>r[0]===w)).filter(Boolean).map(dstPts);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+const FPC={};
+function fpaRank(t,pos,last=0){const key=pos+last;if(!FPC[key]){const fn=pos==='DST'?x=>dstAllowed(x,last):x=>fpaAvg(x,FPOS.indexOf(pos),last);
+  const v=TEAMS.map(x=>[x,fn(x)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);FPC[key]=Object.fromEntries(v.map(([x,val],i)=>[x,[i+1,val]]))}return FPC[key][t]||[null,null]}
+const GR=[[4,'A','Great','#1d7f37'],[10,'B','Good','#5f9e3a'],[22,'C','Neutral','#7d7d7d'],[28,'D','Tough','#d9822b'],[32,'F','Avoid','#c62828']];
+const grade=r=>GR.find(g=>r<=g[0])||GR[2];
+const gchip=r=>{if(!r)return'';const g=grade(r);return`<span class="gr" style="background:${g[3]}" title="${g[2]} matchup: ${ord(r)}-most fantasy points allowed">${g[1]}</span>`};
+const FMIN={QB:12,RB:7,WR:7,TE:5};
+function fPlayers(t,pos){return Object.entries(tps(t)).filter(([id,a])=>{const p=P[id];return p.t===t&&(pos==='RB'?['RB','FB'].includes(p.pos):p.pos===pos)&&a.g>=2&&!isOut(id)}).sort((a,b)=>b[1].pg-a[1].pg)}
+function fLens(t,d){const pick=[['QB',1],['RB',2],['WR',3],['TE',1]].flatMap(([pos,n])=>fPlayers(t,pos).slice(0,n).filter(([,a])=>a.pg>=3).map(([id,a])=>({id,a,pos})));
+  return`<div class="card"><h3>Fantasy lens: ${esc(T[t].nick)} vs the ${esc(T[d].nick)} defense</h3>${pick.length?pick.map(({id,a,pos})=>{const[r,v]=fpaRank(d,pos);return`<div class="fl"><span>${gchip(r)}</span><div style="flex:1"><button class="lnk" data-p="${esc(id)}"><b>${esc(P[id].n)}</b></button> ${injTag(id)} <span class="sm mute">${pos} · ${f1(a.pg)} PPR/g</span><div class="sm mute">${r?`${T[d].nick} allow the ${r===1?'most':ord(r)+'-most'} PPR points to ${pos}s (${f1(v)} a game)`:''}</div></div></div>`}).join(''):'<p class="mute">No fantasy-relevant players yet.</p>'}</div>`}
+
+// ---- talking points ----
+function talk(g){const a=g.a,h=g.h,out=[],N=t=>T[t].nick,po=D.po?.t||{},im=implied(g);
+  if(g.sp!=null&&g.sp!==0){const fav=g.sp>0?h:a,dog=fav===h?a:h;out.push(`The ${N(fav)} are ${f1(Math.abs(g.sp))}-point favorites${g.tot!=null?` with a ${g.tot}-point total`:''}${im?`. That implies a final around ${N(fav)} ${f0(fav===h?im.h:im.a)}, ${N(dog)} ${f0(fav===h?im.a:im.h)}`:''}.`);
+    const rs=rateSpread(g),df=rs-g.sp;if(Math.abs(df)>=3)out.push(`Our power rating sees it differently: ${rs>=0?N(h):N(a)} by ${f1(Math.abs(rs))}. That's a ${f1(Math.abs(df))}-point gap from the line, in the ${df>0?N(h):N(a)}' favor.`)}
+  [a,h].forEach(t=>{const n=po[t]?.nx;if(n&&n[3]===g.w&&n[0]===(t===a?h:a)&&!po[t].cl){const sw=n[4]-n[5];if(sw>=12)out.push(`Big stakes for the ${N(t)}: their playoff odds go to ${oddsTxt(n[4],'')} with a win and ${oddsTxt(n[5],'')} with a loss (${oddsTxt(po[t].p,'')} now).`)}});
+  const U=[...unitRows(a,h).map(r=>[a,h,r]),...unitRows(h,a).map(r=>[h,a,r])].map(([o,d,r])=>({o,d,r,e:r[4]-r[2]})).sort((x,y)=>Math.abs(y.e)-Math.abs(x.e))[0];
+  if(U&&Math.abs(U.e)>=12){const[on,dn]=[U.r[6],U.r[7]];out.push(U.e>0?`Biggest mismatch: the ${N(U.o)} offense ranks ${ord(U.r[2])} in ${on}, and the ${N(U.d)} rank ${ord(U.r[4])} in ${dn}.`:`Biggest mismatch favors the ${N(U.d)} defense: ${ord(U.r[4])} in ${dn}, against a ${N(U.o)} offense that ranks ${ord(U.r[2])} in ${on}.`)}
+  [a,h].forEach(t=>{const at=attack(t,t===a?h:a).find(x=>x[0]==='up');if(at)out.push(`${N(t)} game plan, "${at[1]}": ${at[2]}`)});
+  [a,h].forEach(t=>{const s=streak(t);if(s&&s[1]>=3&&s[0]!=='T')out.push(`The ${N(t)} have ${s[0]==='W'?'won':'lost'} ${s[1]} straight.`)});
+  const prev=(D.games||[]).filter(x=>gDone(x)&&x.id!==g.id&&((x.a===a&&x.h===h)||(x.a===h&&x.h===a))).pop();
+  if(prev){const wn=prev.hs>prev.as?prev.h:prev.a,ln=wn===prev.h?prev.a:prev.h;out.push(`Rematch: the ${N(wn)} beat the ${N(ln)} ${Math.max(prev.hs,prev.as)}-${Math.min(prev.hs,prev.as)} in Week ${prev.w}.`)}
+  if(g.ar!=null&&g.hr!=null&&Math.abs(g.ar-g.hr)>=3){const more=g.ar>g.hr?a:h;out.push(`Rest edge: the ${N(more)} have ${Math.max(g.ar,g.hr)} days since their last game; the ${N(more===a?h:a)} have ${Math.min(g.ar,g.hr)}.`)}
+  [a,h].forEach(t=>{const L=keyInj(t).filter(x=>SEV(x.i[0])===0&&D.dc[t]).slice(0,3);if(L.length)out.push(`The ${N(t)} are without ${L.map(x=>`${x.n} (${x.ab})`).join(', ')}${L[0].nx?`; ${L[0].nx[1]} steps in for ${lastN(L[0].n)}`:''}.`)});
+  const so=(o,d)=>{const r1=pbRk(o,'o','proe',1),r2=pbRk(d,'d','repa',1);if(r1&&r2&&r1<=6&&r2<=6)out.push(`Strength vs strength: the ${N(o)} are one of the most run-heavy teams (${ord(r1)}-lowest pass rate over expected), and the ${N(d)} have the ${ord(r2)}-best run defense by EPA.`)};so(a,h);so(h,a);
+  return out.slice(0,8)}
+
+function preview(g){const a=g.a,h=g.h,m=market(g),im=implied(g),rs=rateSpread(g),po=D.po?.t||{};
+  const k=(v,l,sub)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${sub?`<div class="r mute">${sub}</div>`:''}</div>`;
+  const tp=talk(g);
+  const line=`<div class="card"><h3>The line</h3><div class="kpis">${k(esc(favTxt(g)),'Point spread')}${k(g.tot!=null?g.tot:'–','Over/under')}${im?k(`${f0(im.a)}–${f0(im.h)}`,'Implied score',`${a}–${h}`):''}${m!=null?k(f0(100-m)+'%',`${a} win chance`):''}${m!=null?k(f0(m)+'%',`${h} win chance`):''}${k(`${rs>=0?h:a} ${f1(Math.abs(rs))}`,'Power-rating spread')}</div>
+    <p class="sm mute">Lines from nflverse as of the last data refresh. Win chances come from the moneylines with the bookmaker's margin removed. The power-rating spread is our own number, from point margin adjusted for schedule.</p></div>`;
+  const st=t=>{const x=po[t];if(!x)return'';const n=x.nx,mt=n&&n[3]===g.w;return`<div class="mu">${tchip(t)}<span>${esc(T[t].nick)}${x.seed?` <span class="sm mute">#${x.seed} seed</span>`:''}</span><span class="sw">${x.cl?clTag(t):`now <b>${oddsTxt(x.p,'')}</b>${mt?` · win <b class="up">${oddsTxt(n[4],'')}</b> · lose <b class="dn">${oddsTxt(n[5],'')}</b>`:''}`}</span></div>`};
+  const stakes=`<div class="card"><h3>Playoff stakes</h3>${st(a)}${st(h)}<p class="sm mute">Playoff odds now, and in the simulations where each team wins or loses this game.</p></div>`;
+  const tape=(()=>{const M=[['Record',t=>{const r=T[t].rec;return(r[0]+r[2]/2)/Math.max(1,r[0]+r[1]+r[2])},v=>'',0],['Points / game',t=>TK.pfg[1](t),f1,'pfg'],['Allowed / game',t=>-TK.pag[1](t),v=>f1(-v),'pag'],['Off. EPA / 100',t=>T[t].s.oepa,f1,'oepa'],['Def. EPA / 100 allowed',t=>-T[t].s.depa,v=>f1(-v),'depa'],['Turnover margin',t=>T[t].s.tk-T[t].s.to,v=>(v>0?'+':'')+v,0],['Power rating',t=>D.po?.rating?.[t]??0,v=>(v>0?'+':'')+f1(v),0]];
+    return M.map(([l,fn,fmt,rk])=>{const va=fn(a),vh=fn(h),mx=Math.max(Math.abs(va),Math.abs(vh),1e-9),ca=T[a].c1,ch=T[h].c1;const lab=l==='Record'?[recTxt(a),recTxt(h)]:[fmt(va),fmt(vh)];
+      return`<div class="vs"><div class="a ${va>vh?'win':''}">${lab[0]}${rk?`<span class="sm mute" style="font-family:Sora">${ord(rank(rk,a))}</span>`:''}<span class="m"><i style="width:${Math.abs(va)/mx*100}%;background:${esc(ca)}"></i></span></div><div class="l">${l}</div><div class="b ${vh>va?'win':''}">${lab[1]}${rk?`<span class="sm mute" style="font-family:Sora">${ord(rank(rk,h))}</span>`:''}<span class="m"><i style="width:${Math.abs(vh)/mx*100}%;background:${esc(ch)}"></i></span></div></div>`}).join('')})();
+  return`${tp.length?`<div class="card tpc"><h3>Talking points</h3><ul class="learn tp">${tp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="grid g2" style="margin-top:14px">${line}${stakes}</div>
+  <div class="card" style="margin-top:14px"><h3>Tale of the tape</h3><div class="vs" style="border:0"><div class="a">${tchip(a)} ${esc(T[a].nick)}</div><div class="l"></div><div class="b">${tchip(h)} ${esc(T[h].nick)}</div></div><div class="vs"><div class="a"><span class="f5">${form5(a)}</span></div><div class="l">Last 5 games</div><div class="b"><span class="f5">${form5(h)}</span></div></div>${tape}</div>
+  <div class="grid g2" style="margin-top:14px">${unitCard(a,h)}${unitCard(h,a)}</div>
+  <div class="grid g2" style="margin-top:14px">${injCard(a)}${injCard(h)}</div>${injNote(g.w)}
+  <div class="grid g2" style="margin-top:14px">${fLens(a,h)}${fLens(h,a)}</div>
+  ${g.aq||g.ac?`<p class="sm mute" style="margin-top:14px">Listed starting QBs: ${esc(g.aq||'–')} (${a}), ${esc(g.hq||'–')} (${h}). Head coaches: ${esc(g.ac||'–')}, ${esc(g.hc||'–')}.${g.ar!=null?` Rest: ${a} ${g.ar} days, ${h} ${g.hr} days.`:''}</p>`:''}`}
+
+// ---- recap ----
+let WP=null,wpLoad=null,wpRO=null;
+const loadWP=()=>WP?Promise.resolve(WP):(wpLoad=wpLoad||fetch('wp.json').then(r=>{if(!r.ok)throw new Error('wp '+r.status);return r.json()}).then(j=>WP=j).catch(e=>{wpLoad=null;throw e}));
+const cleanDesc=s=>String(s).replace(/\b\d{1,2}-(?=[A-Z])/g,'').replace(/\s*\[[^\]]*\]/g,'');
+function clockAt(t){if(t>=3600){const s=Math.max(0,600-(t-3600));return`OT ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}const q=Math.min(4,Math.floor(t/900)+1),s=900-(t-(q-1)*900);return`Q${q} ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+const scoreAt=(w,t)=>{let s=[0,0];for(const x of w.s){if(x[0]<=t)s=[x[1],x[2]];else break}return s};
+function wpStats(g,w){const p=w.p,hw=g.hs>g.as,aw=g.as>g.hs;let low=1000;for(let i=0;i<p.length-2;i+=2){const v=hw?p[i+1]:1000-p[i+1];if(v<low)low=v}
+  let lead=0,ch=0;w.s.forEach(([,hs,as])=>{const l=Math.sign(hs-as);if(l&&lead&&l!==lead)ch++;if(l)lead=l});return{low:(hw||aw)?low/10:null,ch}}
+function recap(g){const a=ats(g),win=g.hs>g.as?g.h:g.as>g.hs?g.a:null,lose=win===g.h?g.a:win===g.a?g.h:null;
+  const wkRow=t=>T[t].wk.find(r=>r[0]===g.w);
+  const st=[['Total yards',r=>r[1]],['Off. EPA / 100 plays',r=>r[3]!=null?f1(r[3]):'–'],['Pass attempts / carries',r=>r[5]+' / '+r[6]],['Sacks',r=>r[7]],['Takeaways',r=>r[8]]];
+  const ra=wkRow(g.a),rh=wkRow(g.h);
+  const perf=t=>{const L=Object.keys(P).map(id=>[id,P[id].w.find(r=>r[F.wk]===g.w&&r[F.tm]===t)]).filter(x=>x[1]);
+    const off=L.filter(([id])=>OFFPOS.has(P[id].pos)).sort((x,y)=>y[1][F.ppr]-x[1][F.ppr]).slice(0,3),df=L.filter(([id])=>!OFFPOS.has(P[id].pos)).sort((x,y)=>(y[1][F.tkl]+y[1][F.sck]*4+y[1][F.dint]*6+y[1][F.pd]*2)-(x[1][F.tkl]+x[1][F.sck]*4+x[1][F.dint]*6+x[1][F.pd]*2)).slice(0,1);
+    const ln=(id,r)=>{const pos=P[id].pos;if(pos==='QB')return`${r[F.cmp]}/${r[F.att]}, ${r[F.pyd]} yds, ${r[F.ptd]} TD, ${r[F.int]} INT${r[F.ryd]?` · ${r[F.ryd]} rush yds`:''}`;if(!OFFPOS.has(pos))return`${r[F.tkl]} tkl${r[F.sck]?`, ${r[F.sck]} sck`:''}${r[F.dint]?`, ${r[F.dint]} INT`:''}${r[F.pd]?`, ${r[F.pd]} PD`:''}`;
+      const td=r[F.rtd]+r[F.rectd];return[r[F.car]?`${r[F.car]}-${r[F.ryd]} rushing`:'',r[F.tgt]?`${r[F.rec]}-${r[F.recyd]} receiving (${r[F.tgt]} tgt)`:'',td?`${td} TD`:''].filter(Boolean).join(', ')};
+    return`<div class="card"><h3>${esc(T[t].nick)} standouts</h3>${[...off,...df].map(([id,r])=>`<div class="fl"><span class="chip" style="background:${esc(T[t].c1)};color:${onC(T[t].c1)}">${esc(P[id].pos)}</span><div style="flex:1"><button class="lnk" data-p="${esc(id)}"><b>${esc(P[id].n)}</b></button><div class="sm mute">${esc(ln(id,r))}</div></div>${OFFPOS.has(P[id].pos)?`<span class="cond" style="font-size:18px">${f1(r[F.ppr])} <span class="sm mute">PPR</span></span>`:''}</div>`).join('')}</div>`};
+  return`<div class="card"><h3>Win probability</h3><div class="wpsum sm" id="wpsum">${win?`<b>${esc(T[win].nick)} win ${Math.max(g.hs,g.as)}-${Math.min(g.hs,g.as)}${g.ot?' in overtime':''}.</b>`:`<b>Tie, ${g.hs}-${g.as}.</b>`} ${a?.cov?`${a.cov==='push'?'Push against the spread':esc(T[a.cov].nick)+' covered'} (${esc(favTxt(g))}).`:''} ${a?.ou?`Total ${g.hs+g.as}: ${a.ou.toLowerCase()} ${g.tot}.`:''}</div>
+    <div class="fig wpfig" id="wpfig" data-g="${esc(g.id)}"><svg role="img" aria-label="Win probability chart"></svg><div class="loading sm" style="padding:30px">Loading the play-by-play…</div></div>
+    <p class="sm mute">${esc(T[g.h].nick)}' chance to win after every play (the line's position above or below 50%). Drag or hover for the score and clock. The model is nflfastR's, which starts from the pregame spread.</p></div>
+  <div class="card" style="margin-top:14px"><h3>Key plays</h3><div id="wpkeys"><p class="mute sm">Loading…</p></div></div>
+  ${ra&&rh?`<div class="card" style="margin-top:14px"><h3>Team stats</h3><div class="vs" style="border:0"><div class="a">${tchip(g.a)}</div><div class="l"></div><div class="b">${tchip(g.h)}</div></div>${st.map(([l,fn])=>{const x=fn(ra),y=fn(rh);return`<div class="vs"><div class="a">${x}</div><div class="l">${l}</div><div class="b">${y}</div></div>`}).join('')}</div>`:''}
+  <div class="grid g2" style="margin-top:14px">${perf(g.a)}${perf(g.h)}</div>`}
+function afterGame(id){const g=GM[id];if(!g||!gDone(g))return;loadWP().then(()=>{if(location.hash.slice(1)!=='g-'+id)return;const w=WP[id],fig=$('#wpfig');if(!fig)return;
+    fig.querySelector('.loading')?.remove();if(!w){fig.innerHTML='<p class="mute">No play-by-play for this game yet.</p>';$('#wpkeys').innerHTML='';return}
+    const s=wpStats(g,w),win=g.hs>g.as?g.h:g.a;
+    if(s.low!=null)$('#wpsum').insertAdjacentHTML('beforeend',` <span>The ${esc(T[win].nick)}' lowest win chance was <b>${s.low<1?'under 1':f0(s.low)}%</b>${s.ch?`; the lead changed hands ${s.ch} time${s.ch>1?'s':''}`:''}.</span>`);
+    $('#wpkeys').innerHTML=w.k.map((k,i)=>{const sc=scoreAt(w,k[0]),ben=k[5]>=0?g.h:g.a;return`<div class="kp"><span class="kn">${i+1}</span><div style="flex:1"><div class="sm mute">${esc(clockAt(k[0]))} · ${esc(k[3])} ball · score after: ${g.a} ${sc[1]}, ${g.h} ${sc[0]}</div><div>${esc(cleanDesc(k[4]))}</div></div><div class="pv"><span class="cond" style="color:${esc(T[ben].c1)}">${k[5]>=0?'+':''}${f0(k[5])}%</span><span class="sm mute">${ben} win prob.</span></div></div>`}).join('')||'<p class="mute">No plays recorded.</p>';
+    wpRO&&wpRO.disconnect();wpRO=new ResizeObserver(()=>drawWP(id));wpRO.observe(fig)}).catch(()=>{const f=$('#wpfig');if(f)f.innerHTML='<p class="mute">Couldn’t load the win-probability data. Reload to try again.</p>'})}
+function drawWP(id){const fig=$('#wpfig');if(!fig||!WP?.[id])return;const g=GM[id],w=WP[id],svg=fig.querySelector('svg'),W=fig.clientWidth,H=fig.clientHeight;if(W<60)return;
+  const p=w.p,end=Math.max(3600,p[p.length-2]),pl=W<520?38:44,pr=10,pt=12,pb=24,X=t=>pl+(W-pl-pr)*t/end,Y=v=>pt+(H-pt-pb)*(1-v/1000);
+  const[ca,ch]=colPair(g.a,g.h);let d='';for(let i=0;i<p.length;i+=2)d+=(i?'L':'M')+X(p[i]).toFixed(1)+' '+Y(p[i+1]).toFixed(1);
+  const area=d+`L${X(p[p.length-2]).toFixed(1)} ${Y(500)}L${X(p[0]).toFixed(1)} ${Y(500)}Z`;
+  const qs=[900,1800,2700,3600].filter(t=>t<end||t===3600),ql=['Q1','Q2','Q3','Q4','OT'];
+  const wpAt=t=>{let v=500;for(let i=0;i<p.length;i+=2){if(p[i]<=t)v=p[i+1];else break}return v};
+  svg.innerHTML=`<defs><clipPath id="wpt"><rect x="0" y="0" width="${W}" height="${Y(500)}"/></clipPath><clipPath id="wpb"><rect x="0" y="${Y(500)}" width="${W}" height="${H}"/></clipPath></defs>
+  ${[0,250,500,750,1000].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v===500?'':'stroke-dasharray="2 4"'}/><text x="${pl-5}" y="${Y(v)+4}" text-anchor="end" font-size="${W<520?10:11}" fill="var(--mute)">${v===500?'50%':v>500?(v/10)+'%':(100-v/10)+'%'}</text>`).join('')}
+  ${qs.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)"/>`).join('')}
+  ${[0,...qs].map((t,i)=>{const t2=i<qs.length?qs[i]:end;return t2>t?`<text x="${(X(t)+X(t2))/2}" y="${H-7}" text-anchor="middle" font-size="12" fill="var(--mute)">${ql[i]}</text>`:''}).join('')}
+  <path d="${area}" fill="${esc(ch)}" opacity=".55" clip-path="url(#wpt)"/><path d="${area}" fill="${esc(ca)}" opacity=".55" clip-path="url(#wpb)"/>
+  <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="${pl+6}" y="${pt+15}" font-size="13" font-weight="700" fill="var(--ink)">${g.h} ↑</text><text x="${pl+6}" y="${H-pb-7}" font-size="13" font-weight="700" fill="var(--ink)">${g.a} ↓</text>
+  ${w.k.map((k,i)=>{const x=X(k[0]),y=Y(wpAt(k[0]));return`<g><circle cx="${x}" cy="${y}" r="9" fill="var(--yel)" stroke="#111" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#111">${i+1}</text></g>`}).join('')}
+  <g id="wph" style="display:none"><line id="wphl" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-width="1"/><circle id="wphc" r="4" fill="var(--ink)"/><text id="wpht" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke"></text></g>
+  <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" id="wphit" style="touch-action:pan-y"/>`;
+  const hit=svg.querySelector('#wphit'),hg=svg.querySelector('#wph');
+  const mv=e=>{const r=svg.getBoundingClientRect(),x=Math.min(W-pr,Math.max(pl,e.clientX-r.left)),t=(x-pl)/(W-pl-pr)*end;let j=0;for(let i=0;i<p.length;i+=2){if(p[i]<=t)j=i;else break}
+    const v=p[j+1],sc=scoreAt(w,p[j]),lead=v>=500?g.h:g.a,lp=v>=500?v/10:100-v/10;hg.style.display='';svg.querySelector('#wphl').setAttribute('x1',X(p[j]));svg.querySelector('#wphl').setAttribute('x2',X(p[j]));
+    const c=svg.querySelector('#wphc');c.setAttribute('cx',X(p[j]));c.setAttribute('cy',Y(v));const tx=svg.querySelector('#wpht');tx.textContent=`${clockAt(p[j])} · ${g.a} ${sc[1]}-${sc[0]} ${g.h} · ${lead} ${lp>=99.5?'>99':f0(lp)}%`;
+    const tw=tx.getComputedTextLength?.()||200;tx.setAttribute('x',Math.min(W-pr-tw,Math.max(pl,X(p[j])-tw/2)));tx.setAttribute('y',Math.max(pt+12,Y(v)-12))};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>hg.style.display='none')}
+
+// ---------- fantasy page ----------
+let fLast=0;
+function fantasy(){const w=curWeek(),L=(GBY[w]||[]).filter(g=>!gDone(g)),span=fLast?`last ${fLast} games`:'season';
+  const best=pos=>{const rows=[];L.forEach(g=>[[g.a,g.h],[g.h,g.a]].forEach(([t,d])=>{const[r,v]=fpaRank(d,pos,fLast);fPlayers(t,pos).slice(0,pos==='WR'?3:pos==='RB'?2:1).forEach(([id,a])=>{if(a.pg>=FMIN[pos])rows.push({id,a,t,d,r,v})})}));return rows};
+  const lst=(rows,h)=>rows.length?rows.map(x=>`<div class="fl">${gchip(x.r)}<div style="flex:1"><button class="lnk" data-p="${esc(x.id)}"><b>${esc(P[x.id].n)}</b></button> ${injTag(x.id)}<div class="sm mute">${x.t} vs <a href="#g-${gameOf(x.t,w)?.id}">${esc(T[x.d].nick)}</a> · ${ord(x.r)}-most to ${h} (${f1(x.v)}/g)</div></div><span class="cond" style="font-size:18px">${f1(x.a.pg)}<span class="sm mute"> PPR/g</span></span></div>`).join(''):'<p class="mute sm">None this week.</p>';
+  const cards=FPOS.map(pos=>{const R=best(pos),good=R.filter(x=>x.r<=10).sort((a,b)=>b.a.pg-a.a.pg).slice(0,6),bad=R.filter(x=>x.r>=23).sort((a,b)=>b.a.pg-a.a.pg).slice(0,4);
+    return`<div class="card"><h3>${pos}: best matchups</h3>${lst(good,pos+'s')}<h3 style="margin-top:14px">${pos}: tough matchups</h3>${lst(bad,pos+'s')}</div>`}).join('');
+  const dst=L.flatMap(g=>[[g.h,g.a],[g.a,g.h]]).map(([d,o])=>({d,o,rk:fpaRank(o,'DST',fLast)})).filter(x=>x.rk[0]).sort((a,b)=>a.rk[0]-b.rk[0]).slice(0,6);
+  const cols=[...FPOS,'DST'];
+  const tbl=[...TEAMS].sort((x,y)=>(fpaRank(x,fSort,fLast)[0]||99)-(fpaRank(y,fSort,fLast)[0]||99)).map(t=>`<tr><td><a href="#t-${t}-playbook">${tchip(t)} ${esc(T[t].nick)}</a></td>${cols.map(c=>{const[r,v]=fpaRank(t,c,fLast);const gg=r?grade(r):null;return`<td style="${gg?`background:color-mix(in srgb,${gg[3]} 22%,transparent)`:''}">${v!=null?f1(v):'–'} <span class="sm mute">${r?ord(r):''}</span></td>`}).join('')}</tr>`).join('');
+  return`<section class="band"><div class="wrap"><h1>Fantasy matchups</h1>
+  <p class="mute">How many PPR points each defense gives up to every position, turned into a grade for Week ${w}: <b>A</b> = one of the 4 softest defenses for that position, <b>F</b> = one of the 4 toughest. Use it for start/sit calls and waiver pickups.</p>
+  <div class="seg" style="margin-bottom:14px">${[[0,'Season'],[4,'Last 4 games']].map(([v,l])=>`<button data-fl="${v}" class="${fLast===v?'on':''}">${l}</button>`).join('')}</div>
+  <div class="legend" style="margin-bottom:14px">${GR.map(g=>`<span><span class="gr" style="background:${g[3]};width:22px;height:22px;font-size:13px">${g[1]}</span> ${g[2]}</span>`).join('')}</div>
+  <div class="grid g2">${cards}</div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>D/ST streamers for Week ${w}</h3>${dst.map(x=>`<div class="fl">${gchip(x.rk[0])}<div style="flex:1">${tchip(x.d)} <b>${esc(T[x.d].nick)} D/ST</b><div class="sm mute">vs ${esc(T[x.o].nick)}: opposing defenses score ${f1(x.rk[1])} fantasy points a game against them (${ord(x.rk[0])}-most)</div></div></div>`).join('')||'<p class="mute sm">No games left this week.</p>'}</div>
+  <div class="card"><h3>How to read this</h3><ul class="learn"><li><b>Points allowed</b> add up every player at a position the defense faced, per game, in PPR scoring.</li><li><b>Season vs last 4</b>: defenses change with injuries and scheme tweaks. When the two disagree, recent form usually matters more.</li><li><b>A great matchup lifts a starter; it rarely makes a backup startable.</b> Usage (target and opportunity share) still comes first.</li><li><b>D/ST</b>: the offense matters most. Stream defenses against offenses that give up sacks and turnovers.</li></ul></div></div>
+  <div class="card" style="margin-top:14px"><h3>Fantasy points allowed per game (${span})</h3><p class="sm mute" style="margin-top:0">Sorted by ${fSort==='DST'?'points opposing D/STs score against each offense':fSort+' points allowed'}. Tap a column to sort. The D/ST column is points opposing defenses score against this team's offense.</p>
+  <div class="scroll"><table><thead><tr><th>Team</th>${cols.map(c=>`<th><button class="lnk" data-fsort="${c}" style="font-weight:${c===fSort?700:500}">${c==='DST'?'D/ST':c}${c===fSort?' ▼':''}</button></th>`).join('')}</tr></thead><tbody>${tbl}</tbody></table></div></div>
+  </div></section>`}
+let fSort='WR';
+
+// ---------- glossary page ----------
+const GCAT=[['Fantasy & usage',['ppr','opp','tgt','car','rz','snap','air','scrim','trend','dc','fpa','grade','dstm','imp','dst']],
+  ['Team efficiency',['epa','sr','rztd','passr','c3','expl','ypc','sackr','to','tk','pd','rating']],
+  ['Formations & play calling',['form','sg','uc','sg1','sg2','empty','uc1','uc2','pistol','top','motion','pa','rpo','scr','adot','deep','nohud','go4','proe','edp','zones','lanes','ident','paeff','sit','tell']],
+  ['Defense',['blitz','rush','box','bvn','dfront']],
+  ['Games & betting',['spread','total','ml','implied','wp','wpa','keyp','edge','ats','rest','talk']],
+  ['Playoffs',['seed','wc','bye','odds','tieb','stake','gb','sos','divrec','confrec','swing','dist']]];
+function glossary(focus){const used=new Set(GCAT.flatMap(c=>c[1])),other=Object.keys(GLOSS).filter(k=>!used.has(k));const cats=other.length?[...GCAT,['Other',other]]:GCAT;
+  return`<section class="band"><div class="wrap" style="max-width:900px"><h1>Glossary</h1><p class="mute">Every term behind the "?" buttons, in one place. ${Object.keys(GLOSS).length} terms.</p>
+  <input id="gq" type="search" placeholder="Search terms, e.g. EPA, blitz, spread" aria-label="Search the glossary" style="width:100%;margin:6px 0 16px" autocomplete="off">
+  <div id="gll">${cats.map(([c,ks])=>`<div class="glc"><h2>${esc(c)}</h2>${ks.filter(k=>GLOSS[k]).sort((a,b)=>GLOSS[a][0].localeCompare(GLOSS[b][0])).map(k=>`<div class="gli ${k===focus?'hl':''}" id="gl-${k}" data-s="${esc((GLOSS[k][0]+' '+GLOSS[k][1]+' '+k).toLowerCase())}"><b class="gt">${esc(GLOSS[k][0])}</b><div>${esc(GLOSS[k][1])}</div>${GLOSS[k][2]?`<div class="sm mute">${esc(GLOSS[k][2])}</div>`:''}</div>`).join('')}</div>`).join('')}</div>
+  <p class="mute" id="gnone" hidden>No terms match.</p></div></section>`}
+function bindGlossary(focus){const q=$('#gq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=0;
+  document.querySelectorAll('.gli').forEach(el=>{const on=!v||el.dataset.s.includes(v);el.hidden=!on;any+=on});document.querySelectorAll('.glc').forEach(c=>c.hidden=![...c.querySelectorAll('.gli')].some(e=>!e.hidden));$('#gnone').hidden=!!any});
+  if(focus){const el=$('#gl-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0)}}
+
 // ---------- router ----------
 let lastV='';
 function render(){const h=location.hash.slice(1)||'league';const app=$('#app');let m;
   if(h.startsWith('p-')){if(!app.dataset.v)app.innerHTML=league(),app.dataset.v='league';sheet(h.slice(2));return}
+  hideTip();
   $('#sheet').classList.remove('show');document.body.style.overflow='';
   document.documentElement.style.setProperty('--acc','#FFD100');document.documentElement.style.setProperty('--acc2','#111');
   const same=lastV===h,y=scrollY;
@@ -577,13 +874,22 @@ function render(){const h=location.hash.slice(1)||'league';const app=$('#app');l
   else if(h==='risers'){app.innerHTML=risers();app.dataset.v=h}
   else if(h==='playoffs'){app.innerHTML=playoffs();app.dataset.v=h}
   else if(h==='compare'){app.innerHTML=compare();app.dataset.v=h;bindCompare()}
+  else if((m=h.match(/^games(?:-(\d+))?$/))){app.innerHTML=gamesPage(m[1]?+m[1]:null);app.dataset.v=h}
+  else if((m=h.match(/^g-(\w+)$/))){app.innerHTML=gamePage(m[1]);app.dataset.v=h;afterGame(m[1])}
+  else if(h==='fantasy'){app.innerHTML=fantasy();app.dataset.v=h}
+  else if((m=h.match(/^glossary(?:-(\w+))?$/))){app.innerHTML=glossary(m[1]);app.dataset.v=h;bindGlossary(m[1])}
   else{app.innerHTML=league();app.dataset.v='league'}
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  wpRO&&!h.startsWith('g-')&&(wpRO.disconnect(),wpRO=null);
+  const sec=h.startsWith('g-')||h.startsWith('games')?'#games':h.startsWith('glossary')?'#glossary':'#'+h;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===sec&&a.id!=='mine'));
   lastV=app.dataset.v;window.scrollTo(0,same?y:0)}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){e.preventDefault();location.hash='p-'+p.dataset.p;return}
   const sd=e.target.closest('[data-side]');if(sd){side=sd.dataset.side;render();return}
   const pcl=e.target.closest('[data-pc]');if(pcl)poConf=pcl.dataset.pc;
   const pcf=e.target.closest('[data-pconf]');if(pcf){poConf=pcf.dataset.pconf;$('#app').innerHTML=playoffs();return}
+  const mt=e.target.closest('[data-myteam]');if(mt){const t=mt.dataset.myteam;setMyTeam(myTeam()===t?null:t);mt.outerHTML=starBtn(t);return}
+  const fl=e.target.closest('[data-fl]');if(fl){fLast=+fl.dataset.fl;$('#app').innerHTML=fantasy();return}
+  const fs=e.target.closest('[data-fsort]');if(fs){fSort=fs.dataset.fsort;$('#app').innerHTML=fantasy();return}
   const rp=e.target.closest('[data-rpos]');if(rp){rpos=rp.dataset.rpos;$('#app').innerHTML=risers();return}
   const ck=e.target.closest('[data-ck]');if(ck){if(cmp.kind!==ck.dataset.ck){cmp.kind=ck.dataset.ck;cmp.a=cmp.b=null}render();return}
   if(e.target.id==='sheet')closeSheet()});
@@ -653,8 +959,29 @@ const GLOSS={
  swing:['Playoff swing','How many percentage points of playoff odds change between the two possible results, added up for both teams.',''],
  bvn:['Blitz vs no blitz','EPA allowed per 100 dropbacks when sending a blitz and when rushing four or fewer. Shows whether the extra pressure pays off.',''],
  paeff:['Play-action effect','EPA per 100 dropbacks with a play fake and without one.',''],
- dist:['Final seed','How often the team finished at each seed (or outside the playoffs) across the simulated seasons.','']};
-const QPAT=[[/^pass rate over expected/i,'proe'],[/early-down pass/i,'edp'],[/^shotgun snaps/i,'sg'],[/^under-center snaps/i,'uc'],[/^shotgun, 1 back/i,'sg1'],[/^shotgun, 2 backs/i,'sg2'],
+ dist:['Final seed','How often the team finished at each seed (or outside the playoffs) across the simulated seasons.',''],
+ spread:['Point spread','The betting market’s expected margin. "KC −3.5" means Kansas City is expected to win by about 3.5; it has to win by 4 or more to "cover".','A spread of 3 is worth about 59% to win; 7 is about 70%.'],
+ total:['Over/under (total)','The market’s expected combined points for both teams.','A high total means sportsbooks expect a shootout; a low one, a defensive game.'],
+ ml:['Moneyline','Betting odds on who wins outright. Here they’re turned into each team’s win chance with the bookmaker’s cut removed.',''],
+ implied:['Implied score','What the spread and total predict together: favorite = (total + spread) ÷ 2, underdog = (total − spread) ÷ 2.',''],
+ wp:['Win probability','Each team’s chance to win, recalculated after every play from the score, clock, down, distance, field position, timeouts and the pregame spread (nflfastR’s model).',''],
+ wpa:['Win probability added (WPA)','How much one play moved a team’s chance of winning, in percentage points.',''],
+ keyp:['Key plays','The plays that moved win probability the most. Late plays in close games swing it hardest.',''],
+ edge:['Unit matchup edge','An offense’s NFL rank in a stat next to the defense’s rank in the same stat. A gap of 8 or more places is flagged as an edge for that side.','The rank shown for a defense is how well it stops that thing: 1st is best.'],
+ rating:['Power rating','How many points better than an average team, on a neutral field. Built from point margin and adjusted for schedule strength. Power-rating spread = home rating − away rating + 1.5 for home field.',''],
+ rest:['Rest days','Days since each team’s last game. Short weeks (a Thursday game) and extra rest after a bye can matter.',''],
+ ats:['Against the spread (ATS)','Whether a team beat the point spread. The favorite covers by winning by more than the spread; the underdog covers by losing by less, or by winning.',''],
+ fpa:['Fantasy points allowed','PPR points a defense gives up per game to all the players at one position combined (every QB, RB, WR or TE it faced).',''],
+ grade:['Matchup grade','Where the opposing defense ranks in fantasy points allowed to that position. A = 4 softest defenses, B = 5th–10th, C = 11th–22nd, D = 23rd–28th, F = 4 toughest.','Usage still matters more than matchup. A great matchup lifts a starter; it rarely makes a backup worth starting.'],
+ dstm:['D/ST matchup','Fantasy points opposing defenses score per game against this offense. Stream a defense against the offenses at the top of this list.',''],
+ sit:['Predict the call','How often the team passes in each down-and-distance situation, with its most common play and formation there. Competitive games only (win probability 5–95%).','60%+ pass rate: expect a pass. 40% or less: expect a run.'],
+ tell:['Tells','Pre-snap clues: formations or motion after which the team’s run/pass choice is much more predictable than usual. Fans and defensive coordinators watch for the same things.',''],
+ talk:['Talking points','Notes written from the numbers on the page: the line, playoff stakes, biggest mismatches, where to attack, streaks, rematches, rest and injuries.',''],
+ dfront:['How the defense lines up','What the offense sees before the snap: how many defenders are in the box, how often the defense blitzes on early downs and on 3rd down, and how many rushers it sends.','']};
+const QPAT=[[/^point spread$/i,'spread'],[/^over\/under$/i,'total'],[/win chance$/i,'ml'],[/^implied score$/i,'implied'],[/^win probability$/i,'wp'],[/^key plays$/i,'keyp'],
+ [/^power[- ]rating/i,'rating'],[/^tale of the tape$/i,'rating'],[/^when the .* have the ball$/i,'edge'],[/^nfl rank$/i,'edge'],[/^predict the/i,'sit'],[/^tells$/i,'tell'],[/^talking points$/i,'talk'],
+ [/^fantasy lens|fantasy points allowed/i,'fpa'],[/matchups$/i,'grade'],[/d\/st streamers|^d\/st$/i,'dstm'],[/^how the .* defense lines up$/i,'dfront'],[/^playoff stakes$/i,'stake'],[/key injuries/i,'dc'],[/^where to attack$/i,'edge'],[/^the line$/i,'spread'],
+ [/^pass rate over expected/i,'proe'],[/early-down pass/i,'edp'],[/^shotgun snaps/i,'sg'],[/^under-center snaps/i,'uc'],[/^shotgun, 1 back/i,'sg1'],[/^shotgun, 2 backs/i,'sg2'],
  [/^empty backfield/i,'empty'],[/^under center, 1 back/i,'uc1'],[/^under center, 2\+ backs/i,'uc2'],[/^pistol/i,'pistol'],[/^formations?$|formations faced|^formation guide|^opponent formation/i,'form'],
  [/most-run plays/i,'top'],[/pre-snap motion/i,'motion'],[/^play-action rate/i,'pa'],[/play-action effect/i,'paeff'],[/^rpo rate/i,'rpo'],[/^screen rate/i,'scr'],[/depth of target/i,'adot'],[/deep-throw/i,'deep'],
  [/no-huddle/i,'nohud'],[/4th-and-short/i,'go4'],[/3rd-down conv/i,'c3'],[/explosive/i,'expl'],[/yards per (designed run|carry allowed)/i,'ypc'],[/^sack rate/i,'sackr'],[/blitz vs no blitz/i,'bvn'],
@@ -673,10 +1000,10 @@ qObs.observe(document.body,{childList:true,subtree:true});decorate(document.body
 let tipFor=null;
 function hideTip(){const t=$('#tip');t.hidden=true;if(tipFor){tipFor.setAttribute('aria-expanded','false');tipFor=null}}
 function showTip(btn){const g=GLOSS[btn.dataset.q];if(!g)return;if(tipFor===btn){hideTip();return}hideTip();const t=$('#tip');
-  t.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}${g[2]?`<i>${esc(g[2])}</i>`:''}`;t.hidden=false;tipFor=btn;btn.setAttribute('aria-expanded','true');
+  t.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}${g[2]?`<i>${esc(g[2])}</i>`:''}<a class="tipl" href="#glossary-${btn.dataset.q}">All terms in the glossary →</a>`;t.hidden=false;tipFor=btn;btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-8);
   t.style.left=x+'px';t.style.top=y+'px'}
-document.addEventListener('click',e=>{const q=e.target.closest('.qm');if(q){e.preventDefault();e.stopPropagation();showTip(q);return}if(!e.target.closest('#tip'))hideTip()},true);
+document.addEventListener('click',e=>{const q=e.target.closest('.qm');if(q){e.preventDefault();e.stopPropagation();showTip(q);return}if(!e.target.closest('#tip')||e.target.closest('.tipl'))hideTip()},true);
 addEventListener('scroll',hideTip,{passive:true,capture:true});addEventListener('resize',hideTip);
 window.addEventListener('hashchange',render);
 
@@ -684,6 +1011,7 @@ async function load(){const el=$('#load');try{const r=await fetch('data.json');c
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;el.textContent=`Loading the 2026 season… ${(n/1048576).toFixed(1)} MB`}
   D=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));P=D.players;T=D.teams;TEAMS=Object.keys(T).sort();
   $('#foot').textContent=`Data: nflverse · through Week ${D.week} · v${APPV}`;
+  gIdx();navMine();const mt0=myTeam();if(!location.hash&&mt0)history.replaceState(null,'','#t-'+mt0+'-field');
   buildIdx();picker($('#q'),$('#qres'),null,h=>{$('#q').value='';location.hash=h.k==='t'?`t-${h.id}-field`:'p-'+h.id});render()}
   catch(err){el.textContent='Could not load the season data. Reload to try again.';console.error(err)}}
 load();

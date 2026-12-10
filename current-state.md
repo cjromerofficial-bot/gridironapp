@@ -1,49 +1,61 @@
 # Current state
 
-As of Dec 7, 2026:
-- App version `2026.12.05-8`; service-worker cache `gl-v8`.
-- Data covers the 2026 regular season through Week 13.
+As of Dec 10, 2026:
+- App version `2026.12.10-9`; service-worker cache `gl-v9`.
+- Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
-- **League:** division standings, league leaders, and the best offenses and defenses.
+- **League:** a My team card, Week games to watch, division standings, league leaders, and the best offenses and defenses.
+- **Games:**
+  - The page `#games` has a week picker. Each game card shows the line, win chances and a playoff-swing badge.
+  - **Upcoming game preview (`#g-<id>`):**
+    - talking points;
+    - the line: spread, total, implied score, moneyline win chances and the power-rating spread;
+    - playoff stakes: odds now, with a win and with a loss;
+    - tale of the tape and the last 5 games for each team.
+    - For each side:
+      - unit edges by rank;
+      - where to attack: pass zones, run lanes, the blitz test, play action, base formation;
+      - how the defense lines up;
+      - predict the call: situations plus tells.
+    - Key injuries and next man up.
+    - Fantasy lens with matchup grades.
+  - **Finished game recap:**
+    - win-probability chart that you can hover or drag;
+    - key plays;
+    - the winner's lowest win chance and the number of lead changes;
+    - against-the-spread and over/under results;
+    - team stats and standouts.
 - **Team pages (32):**
-  - **Field:** starter jerseys; tap one for the player. Injured starters are swapped for the next man up.
-  - **Playbook:**
-    - Offense: identity tags, formation mix, most-run plays, pass rate over expected, motion, play action, RPOs and screens, passing map, run gaps, formation guide.
-    - Defense: blitz, pass-rush and box rates, results vs the blitz, formations faced, and where opponents throw and run.
-  - **Shares:** target, carry and opportunity share, plus the run/pass split.
-  - **Depth & next up:** WR1/2/3 and backups.
+  - A ☆ "Make this my team" button.
+  - A "Next: … matchup preview" link.
+  - **Field.**
+  - **Playbook:** now includes the "Predict the call" table and tells.
+  - **Shares.**
+  - **Depth & next up.**
   - **Red zone.**
-  - **Defense:** individual defenders.
-  - **Games & playoffs:** odds, seed distribution, what's at stake next game, remaining schedule, game log.
-- **Playoffs:**
-  - seeds 1–7 with tiebreakers, Wild Card matchups, teams in the hunt;
-  - standings with division and conference records;
-  - playoff, division and #1-seed odds from 10,000 simulations;
-  - the week's biggest games;
-  - a "How the playoffs work" card.
-- **Risers & fallers:** QB, RB, WR, TE, DL, LB, DB and team defenses; last 3 games vs the rest of the season.
-- **Compare:** two players or two teams.
-- **Player sheets:** in team colors, with a weekly trend chart.
-- **Learning:** "?" tap-to-explain on every stat term.
-- **Install:** PWA on iPhone and Android.
+  - **Defense.**
+  - **Games & playoffs:** game log rows link to recaps and previews.
+- **Playoffs:** seeds, bracket, odds and standings. The biggest games link to their previews.
+- **Fantasy (`#fantasy`):**
+  - best and tough matchups by position for the coming week;
+  - D/ST streamers;
+  - a sortable table of points allowed for the season or the last 4 games.
+- **Glossary (`#glossary`):** every "?" term, searchable, by category. Each "?" tip links to its entry.
+- **My team:** saved in localStorage. The app opens to that team when there's no hash in the URL. A chip shows in the nav and the team is highlighted on the league page.
+- **Risers & fallers, Compare, Player sheets, PWA:** unchanged.
 
 ## Known limits
-- Personnel groupings and coverage types aren't public for 2026. Formations are defined by QB alignment plus backfield count. Add personnel and coverage when nflverse publishes `pbp_participation_2026`.
-- Tiebreakers stop at strength of schedule; anything still tied goes to a coin flip.
-- Clinch and elimination checks are conservative, so they can show up later than the NFL's announcements.
-- The weekly refresh commits as the GitHub Actions bot. Confirm Vercel deploys those commits after the first Tuesday run.
+- Personnel groupings and coverage types aren't public for 2026. Formations are defined by QB alignment plus backfield count.
+- Injury statuses come from the latest nflverse report. That is current after the Friday-night refresh; earlier in the week it's last week's report (IR is always current).
+- nflverse leaves weather empty for future games.
+- Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Nothing is live during games.
+- Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 
 ## Next up (ideas, not started)
-1. Matchup previews for every game: scheme vs scheme, injuries, betting line, playoff stakes.
-2. Win-probability chart for each game, with the biggest play.
-3. Luck meter: actual record vs expected wins from point differential.
-4. Fantasy matchup grades from points allowed by position.
+1. Live game day via a Cloudflare Worker: scores and live win probability, polled from a public scoreboard feed.
+2. "Call it" quiz: real plays from a team's season, where you guess run or pass before the snap reveal. Needs play-level data, possibly hosted on Cloudflare R2.
+3. Pick'em and prediction tracking, with Cloudflare D1 for saved picks across devices.
+4. Luck meter: actual record vs expected wins from point differential.
 5. Next Gen Stats: separation, rushing yards over expected, time to throw.
-6. Smaller ideas:
-   - a "My team" setting;
-   - a glossary page;
-   - draft order / tank watch;
-   - record-pace trackers;
-   - weather and stadium details;
-   - shareable comparison cards.
+6. Draft order / tank watch; record-pace trackers; shareable comparison cards.

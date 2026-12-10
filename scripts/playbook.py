@@ -76,6 +76,7 @@ def prepare(pbp, ftn):
     p.loc[run & (p.is_rpo == 1), "concept"] = "RPO run"
     p.loc[p.db & (p.is_play_action == 1), "concept"] = "Play-action pass"
     p.loc[p.db & (p.is_screen_pass == 1), "concept"] = "Screen"
+    p["detail"] = [_detail(a, b, x) if isinstance(a, str) else "" for a, b, x in zip(p.concept, p.lane, p.depth)]
     return p
 
 
@@ -111,18 +112,77 @@ def _forms(q):
     return out
 
 
+def _detail(con, lane, depth):
+    if con in ("Run", "RPO run"):
+        if not isinstance(lane, str): return ""
+        if lane == "middle": return "up the middle"
+        side = "inside" if lane.endswith("guard") else "outside"
+        return f"{side} {lane.split()[0]}"
+    if con == "Screen": return ""
+    return {"short": "short", "mid": "intermediate", "deep": "deep"}.get(depth, "sack or scramble")
+
+
+# Down-and-distance situations for "predict the call". Buckets can overlap (a red-zone 1st down is also 1st & 10).
+SITS = {
+    "1-10": "1st & 10",
+    "2-long": "2nd & 7+",
+    "2-mid": "2nd & 3–6",
+    "2-short": "2nd & 1–2",
+    "3-long": "3rd & 7+",
+    "3-mid": "3rd & 3–6",
+    "3-short": "3rd & 1–2",
+    "4-go": "4th down, going for it",
+    "rz": "Red zone, 1st or 2nd down",
+    "gl": "Goal to go inside the 5",
+    "2min": "Last 2 minutes of a half",
+}
+
+
+def _sit_masks(q):
+    live = q.half_seconds_remaining > 120
+    d, y = q.down, q.ydstogo
+    return {
+        "1-10": live & (d == 1) & (y == 10),
+        "2-long": live & (d == 2) & (y >= 7),
+        "2-mid": live & (d == 2) & y.between(3, 6),
+        "2-short": live & (d == 2) & (y <= 2),
+        "3-long": live & (d == 3) & (y >= 7),
+        "3-mid": live & (d == 3) & y.between(3, 6),
+        "3-short": live & (d == 3) & (y <= 2),
+        "4-go": d == 4,
+        "rz": live & d.isin([1, 2]) & (q.yardline_100 <= 20) & (q.yardline_100 > 5),
+        "gl": (q.yardline_100 <= 5) & (y >= q.yardline_100),
+        "2min": q.half_seconds_remaining <= 120,
+    }
+
+
+def _sits(q):
+    """Per situation: [plays, pass %, top formation, its share %, top play label, its share %]."""
+    q = q[q.wp.between(.05, .95)]
+    out = {}
+    for k, m in _sit_masks(q).items():
+        z = q[m.fillna(False)]
+        if not len(z):
+            out[k] = [0, None, None, None, None, None]; continue
+        row = [int(len(z)), pctm(z.db)]
+        f = z.form.dropna()
+        if len(f):
+            vc = f.value_counts(); row += [vc.index[0], r1(vc.iloc[0] / len(f) * 100)]
+        else:
+            row += [None, None]
+        c = z[z.concept.notna()]
+        if len(c):
+            lab = [f"{a} · {b}" if b else a for a, b in zip(c.concept, c["detail"])]
+            vc = pd.Series(lab).value_counts(); row += [vc.index[0], r1(vc.iloc[0] / len(c) * 100)]
+        else:
+            row += [None, None]
+        out[k] = row
+    return out
+
+
 def _top_plays(q, n=8):
     c = q[q.form.notna() & q.concept.notna()].copy()
     if not len(c): return []
-    def detail(con, lane, depth):
-        if con in ("Run", "RPO run"):
-            if not isinstance(lane, str): return ""
-            if lane == "middle": return "up the middle"
-            side = "inside" if lane.endswith("guard") else "outside"
-            return f"{side} {lane.split()[0]}"
-        if con == "Screen": return ""
-        return {"short": "short", "mid": "intermediate", "deep": "deep"}.get(depth, "sack or scramble")
-    c["detail"] = [detail(a, b, x) for a, b, x in zip(c.concept, c.lane, c.depth)]
     c["key"] = c.form + "|" + c.concept + "|" + c["detail"].astype(str)
     total = len(c)
     g = c.groupby("key").agg(n=("epa", "size"), epa=("epa", "mean"), sr=("success", "mean"), yds=("yards_gained", "mean"))
@@ -152,6 +212,7 @@ def build(pbp, ftn, teams):
         conv = lambda q: pctm((q.first_down.fillna(0) == 1) | (q.touchdown.fillna(0) == 1))
         oatt, datt = o[o.att], d[d.att]
         bl = ddb[ddb.n_pass_rushers > 0]
+        obl = odb[odb.n_pass_rushers > 0]
         off = dict(
             n=int(len(o)),
             passr=pctm(o.db), proe=r1(o.pass_oe.mean()), edp=pctm(ed.db),
@@ -167,6 +228,10 @@ def build(pbp, ftn, teams):
             sack=pctm(odb.sack), ypc=r1(o[o.lane.notna()].yards_gained.mean()),
             paepa=r1(odb[odb.is_play_action == 1].epa.mean() * 100), npaepa=r1(odb[odb.is_play_action == 0].epa.mean() * 100),
             form=_forms(o), zones=_zone_map(o), lanes=_lanes(o), top=_top_plays(o),
+            blz=pctm((obl.n_blitzers > 0).astype(float)),
+            bepa=r1(obl[obl.n_blitzers > 0].epa.mean() * 100), nbepa=r1(obl[obl.n_blitzers == 0].epa.mean() * 100),
+            pmo=pctm(o[o.is_motion == 1].db), pnomo=pctm(o[o.is_motion == 0].db),
+            sit=_sits(o),
         )
         de = dict(
             n=int(len(d)),
@@ -186,6 +251,9 @@ def build(pbp, ftn, teams):
             vsform={k: [r1(len(z) / max(1, d.form.notna().sum()) * 100), r1(z.epa.mean() * 100) if len(z) else None]
                     for k in FORMS for z in [d[d.form == k]]},
             zones=_zone_map(d), lanes=_lanes(d),
+            b3=pctm((bl[bl.down == 3].n_blitzers > 0).astype(float)),
+            b12=pctm((bl[bl.down.isin([1, 2])].n_blitzers > 0).astype(float)),
+            sit=_sits(d),
         )
         out[t] = dict(o=off, d=de)
     # league-wide formation mix and zone averages for comparison
@@ -193,5 +261,7 @@ def build(pbp, ftn, teams):
     lg["zones"] = _zone_map(p)
     lg["lanes"] = _lanes(p)
     lg["forms"] = FORMS
+    lg["sit"] = _sits(p)
+    lg["sits"] = SITS
     lg["ftn"] = bool(p.qb_location.notna().any())
     return out, lg

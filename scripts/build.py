@@ -47,9 +47,14 @@ pbp = load("pbp", usecols=["game_id", "play_id", "week", "posteam", "defteam", "
                            "fixed_drive_result", "drive_inside20", "season_type", "pass_touchdown", "rush_touchdown",
                            "pass", "pass_attempt", "complete_pass", "qb_scramble", "sack", "interception", "fumble_lost",
                            "shotgun", "air_yards", "pass_location", "run_location", "run_gap", "pass_oe", "down",
-                           "ydstogo", "wp", "half_seconds_remaining", "yards_gained", "first_down", "two_point_attempt"])
+                           "ydstogo", "wp", "half_seconds_remaining", "yards_gained", "first_down", "two_point_attempt",
+                           "qtr", "quarter_seconds_remaining", "time", "desc", "vegas_home_wp", "vegas_home_wpa",
+                           "total_home_score", "total_away_score"])
 pbp = pbp[pbp.season_type == "REG"]
-WEEK = int(stats.week.max())
+# "Through week N" = the last week whose games have all been played (a Thursday game alone doesn't count).
+_open = games[games.home_score.isna()].week
+WEEK = int(_open.min() - 1) if len(_open) else int(games.week.max())
+WEEK = max(WEEK, 1)
 try:
     ftn = load("ftn")
 except Exception as e:  # FTN charting can lag a new season; the playbook tab then shows play-by-play stats only
@@ -223,8 +228,11 @@ for t, g in depth.groupby("team"):
                                         j=None if pd.isna(r.jersey_number) else int(r.jersey_number), st=r.status)
 
 # ---------- scheme tendencies and playoff picture ----------
-import playbook, playoffs
+import playbook, playoffs, games as gamesmod
 pb, pblg = playbook.build(pbp, ftn, TEAMS)
+sched = gamesmod.schedule(games)
+fpa = gamesmod.fantasy_allowed(stats, tst)
+wp = gamesmod.winprob(pbp, games)
 po = playoffs.run(games, {t: (teams[t]["conf"], teams[t]["div"]) for t in TEAMS},
                   sims=int(os.environ.get("SIMS", 10000)))
 
@@ -237,9 +245,13 @@ def clean(o):
 
 out = dict(season=SEASON, week=WEEK, built=pd.Timestamp.now().strftime("%Y-%m-%d"),
            depthAsOf=str(depth.dt.max().date()), teams=teams, players=players, inj=inj_latest, dc=dc,
-           pb=pb, pblg=pblg, po=po)
+           pb=pb, pblg=pblg, po=po, games=sched, fpa=fpa)
 OUT = os.environ.get("OUT", os.path.join("public", "data.json"))
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 with open(OUT, "w") as f:
     json.dump(clean(out), f, separators=(",", ":"), allow_nan=False)
 print("players", len(players), "wrote", OUT, os.path.getsize(OUT))
+WPOUT = os.path.join(os.path.dirname(OUT) or ".", "wp.json")
+with open(WPOUT, "w") as f:
+    json.dump(clean(wp), f, separators=(",", ":"), allow_nan=False)
+print("win probability for", len(wp), "games, wrote", WPOUT, os.path.getsize(WPOUT))

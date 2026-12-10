@@ -5,12 +5,14 @@ NFL dashboard for fans and fantasy players: teams, starters, shares, depth, play
 Start each session by reading `current-state.md`. End it by updating `current-state.md` and `decisions.md`.
 
 ## Layout
-- `public/index.html`: the whole app (vanilla JS, SVG charts, no build step). Loads `public/data.json`.
+- `public/index.html`: the whole app (vanilla JS, SVG charts, no build step). Loads `public/data.json`; game recaps lazy-load `public/wp.json`.
+- Routes: `#league`, `#games[-N]`, `#g-<game_id>`, `#playoffs`, `#fantasy`, `#risers`, `#compare`, `#glossary[-key]`, `#t-XX-<tab>`, `#p-<id>`.
 - `public/sw.js`, `public/manifest.webmanifest`, `public/icons/`: PWA.
 - `scripts/build.py`: downloads nflverse data and writes `public/data.json`.
 - `scripts/playbook.py`: scheme tendencies (play-by-play + FTN charting).
+- `scripts/games.py`: schedule + betting lines, win probability and key plays (`public/wp.json`), fantasy points allowed.
 - `scripts/playoffs.py`: standings, NFL tiebreakers, playoff simulation.
-- `.github/workflows/refresh-data.yml`: weekly rebuild, Tuesdays 14:23 UTC.
+- `.github/workflows/refresh-data.yml`: rebuilds Tue 14:23, Fri 23:23 and Sun 14:53 UTC.
 
 ## Commands
 - Build data: `pip install -r scripts/requirements.txt && python scripts/build.py raw`. Use `SIMS=500` for a fast test run, or `SEASON=2025` for another season.
