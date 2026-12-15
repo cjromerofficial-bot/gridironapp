@@ -8,6 +8,7 @@ NFL team and player dashboard: starters on the field, target/carry/opportunity s
 - `scripts/playbook.py` — team scheme tendencies from play-by-play joined to FTN snap charting.
 - `scripts/games.py` — the schedule with betting lines, win-probability charts and key plays for finished games, and fantasy points each defense allows by position.
 - `scripts/playoffs.py` — standings with NFL tiebreakers, current seeds, and playoff odds from simulating the rest of the season (`SIMS=` sets how many; default 10,000).
+- `live/worker.js`, `live/wrangler.toml` — Cloudflare Worker `gridiron-live` that polls API-Sports for live scores and serves them at https://gridiron-live.gridironlens.workers.dev/live (status at `/health`). Needs the Worker secret `APISPORTS_KEY`. Deploy with `npx wrangler deploy` from `live/`.
 - `.github/workflows/refresh-data.yml` — runs `build.py` on Tuesdays (after Monday night), Friday nights (final injury reports) and Sunday mornings (latest lines), and commits `public/data.json` and `public/wp.json`; Vercel redeploys on that commit. Run it any time from the Actions tab ("Run workflow").
 
 ## Deploys

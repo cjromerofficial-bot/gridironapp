@@ -1,10 +1,16 @@
 # Current state
 
-As of Dec 10, 2026:
-- App version `2026.12.10-9`; service-worker cache `gl-v9`.
+As of Dec 15, 2026:
+- App version `2026.12.15-10`; service-worker cache `gl-v10`.
 - Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
+- **Live scores (new Dec 15):** game cards, the game page and the My team card show the live score, quarter and clock, with a line score by quarter.
+  - Source: the Cloudflare Worker `gridiron-live` (`live/worker.js`) at https://gridiron-live.gridironlens.workers.dev. `/live` is the feed; `/health` shows whether the key is set, the last call, calls today, quota left and any error.
+  - The Worker runs every minute but only calls API-Sports when it needs to: once each new day, then every `POLL_SECONDS` (default 450 s, which fits the free plan's 100 requests a day) while a game is live or about to kick off.
+  - The result is stored in the KV namespace `gridiron-live` (id `306c5de41fd5413f815bd058c895fcd7`), so many app users cost no extra API calls.
+  - The app checks `/live` every minute, but only while the tab is visible and a game is in its window (15 minutes before kickoff to 5 hours after).
+  - **Needs the secret `APISPORTS_KEY`**, which the user adds in the Cloudflare dashboard. Until then `/health` reports it missing and the app shows no live scores.
 - **League:** a My team card, Week games to watch, division standings, league leaders, and the best offenses and defenses.
 - **Games:**
   - The page `#games` has a week picker. Each game card shows the line, win chances and a playoff-swing badge.
@@ -49,11 +55,12 @@ As of Dec 10, 2026:
 - Personnel groupings and coverage types aren't public for 2026. Formations are defined by QB alignment plus backfield count.
 - Injury statuses come from the latest nflverse report. That is current after the Friday-night refresh; earlier in the week it's last week's report (IR is always current).
 - nflverse leaves weather empty for future games.
-- Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Nothing is live during games.
+- Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Only scores are live; win probability, key plays and stats arrive with the next nflverse refresh.
+- The API-Sports response format in `live/worker.js` was written from the documented shape without a test call (the docs site blocks automated reads). Check `/health` after adding the key, on a game day.
 - Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 
 ## Next up (ideas, not started)
-1. Live game day via a Cloudflare Worker: scores and live win probability, polled from a public scoreboard feed.
+1. Live win probability during games (would need a play-by-play feed; API-Sports doesn't have one).
 2. "Call it" quiz: real plays from a team's season, where you guess run or pass before the snap reveal. Needs play-level data, possibly hosted on Cloudflare R2.
 3. Pick'em and prediction tracking, with Cloudflare D1 for saved picks across devices.
 4. Luck meter: actual record vs expected wins from point differential.

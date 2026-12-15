@@ -12,6 +12,7 @@ Start each session by reading `current-state.md`. End it by updating `current-st
 - `scripts/playbook.py`: scheme tendencies (play-by-play + FTN charting).
 - `scripts/games.py`: schedule + betting lines, win probability and key plays (`public/wp.json`), fantasy points allowed.
 - `scripts/playoffs.py`: standings, NFL tiebreakers, playoff simulation.
+- `live/worker.js`: Cloudflare Worker `gridiron-live` (live scores from API-Sports, cached in KV). App reads https://gridiron-live.gridironlens.workers.dev/live; status at `/health`. The `APISPORTS_KEY` secret is set by the user in the Cloudflare dashboard.
 - `.github/workflows/refresh-data.yml`: rebuilds Tue 14:23, Fri 23:23 and Sun 14:53 UTC.
 
 ## Commands

@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 15, 2026 · Live scores come from API-Sports through a Cloudflare Worker (`gridiron-live`), never straight from the browser.** Why: the API key would be visible in the app's code, and every visitor would spend the 100-a-day free quota. The Worker polls once, caches in KV and serves everyone.
+- **Dec 15, 2026 · The Worker polls every 7.5 minutes during games by default (`POLL_SECONDS=450`).** Why: a full Sunday then fits the free plan (about 70 calls). On a paid plan set `POLL_SECONDS=30`.
+- **Dec 15, 2026 · The API key is a Worker secret that the user adds in the Cloudflare dashboard.** Why: keys are never pasted into chat or committed.
+- **Dec 15, 2026 · Live games match API-Sports to nflverse by team pair and week.** Why: the two sources use different game ids.
+
 - **Dec 10, 2026 · Win probability lives in its own file, `wp.json` (about 450 KB), loaded only when a finished game is opened.** Why: keeps the first load at roughly 1.6 MB.
 - **Dec 10, 2026 · Win probability uses nflfastR's Vegas-adjusted model (`vegas_home_wp`).** Why: it's already in the play-by-play and starts from the pregame line, as TV broadcasts do.
 - **Dec 10, 2026 · Fantasy matchup grades come from rank in PPR points allowed per position: A is 1st–4th most allowed, B 5th–10th, C 11th–22nd, D 23rd–28th, F 29th–32nd.** Why: simple, and readers can check it. Not adjusted for the opponents each defense has faced.

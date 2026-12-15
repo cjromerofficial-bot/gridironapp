@@ -178,6 +178,8 @@ table.sit td{vertical-align:top}
 .wpfig{min-height:280px;touch-action:pan-y}@media(max-width:600px){.wpfig{min-height:220px}}
 .kp{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.kn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--yel);color:#111;font:700 13px Oswald;flex:none}
 .glc h2{margin-top:22px}.gli{padding:10px 12px;border-left:4px solid var(--line);background:var(--card);border-radius:3px;margin-bottom:8px;scroll-margin-top:120px}.gli .gt{font:600 18px Oswald;text-transform:uppercase;display:block;padding:0}.gli.hl{border-left-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+@keyframes lpulse{0%,100%{opacity:1}50%{opacity:.3}}.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e53935;margin-right:6px;vertical-align:0;animation:lpulse 1.6s infinite}
+.gc.live{box-shadow:inset 0 0 0 2px #e53935}.gm .lv{color:var(--ink)}.livec{border-top-color:#e53935}.gat .ldot{margin:0 0 4px}
 #tip .tipl{display:block;margin-top:8px;color:var(--yel);font-size:13px}
 @media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}.mx .mo,.mx .md{font-size:16px}}
 </style>
@@ -196,7 +198,7 @@ table.sit td{vertical-align:top}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.10-9';
+const APPV='2026.12.15-10';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -278,7 +280,7 @@ function homeTop(){const w=curWeek(),L=(GBY[w]||[]).filter(g=>!gDone(g)),me=myTe
   const big=(D.po?.big||[]).map(b=>gameOf(b[1],b[0])).filter(g=>g&&!gDone(g)).slice(0,3);
   const mg=me?nextGame(me):null,po=me?D.po?.t?.[me]:null;
   const mine=me?`<div class="card myc" style="border-top-color:${esc(T[me].c1)}"><h3>My team</h3><a class="trow" href="#t-${me}-field">${tchip(me)}<span><b>${esc(T[me].n)}</b><span class="sm mute" style="display:block">${po?(po.cl?clTag(me):(po.seed?`#${po.seed} ${T[me].conf} seed · `:'')+oddsTxt(po.p,'')+' playoff odds'):''}</span></span><span class="rec">${recTxt(me)}</span></a>
-    ${mg?`<a class="trow" href="#g-${mg.id}"><span class="sm">Next: <b>${mg.h===me?'vs':'@'} ${esc(T[mg.h===me?mg.a:mg.h].nick)}</b> · ${esc(kick(mg))}</span><span class="rec sm" style="font-family:Sora">Preview →</span></a>`:''}</div>`
+    ${mg&&(isLive(mg)||liveFinal(mg))?(()=>{const x=liveOf(mg);return`<a class="trow" href="#g-${mg.id}"><span class="sm"><span class="ldot"></span><b>${esc(liveTxt(x))}</b>: ${mg.a} ${x.as??0}, ${mg.h} ${x.hs??0}</span><span class="rec sm" style="font-family:Sora">Live →</span></a>`})():mg?`<a class="trow" href="#g-${mg.id}"><span class="sm">Next: <b>${mg.h===me?'vs':'@'} ${esc(T[mg.h===me?mg.a:mg.h].nick)}</b> · ${esc(kick(mg))}</span><span class="rec sm" style="font-family:Sora">Preview →</span></a>`:''}</div>`
     :`<div class="card myc"><h3>Pick your team</h3><p class="sm mute" style="margin-top:0">Open any team and tap <b>☆ Make this my team</b>. The app will open straight to them, with their next game one tap away.</p></div>`;
   const wk=`<div class="card"><h3>Week ${w}: games to watch</h3>${big.length?big.map(g=>`<a class="trow" href="#g-${g.id}">${tchip(g.a)}<span class="mute sm">at</span>${tchip(g.h)}<span class="sm">${esc(kick(g))}</span><span class="rec sm" style="font-family:Sora">${esc(favTxt(g))}</span></a>`).join(''):L.slice(0,3).map(g=>`<a class="trow" href="#g-${g.id}">${tchip(g.a)}<span class="mute sm">at</span>${tchip(g.h)}<span class="sm">${esc(kick(g))}</span></a>`).join('')}
     <p class="sm" style="margin:8px 0 0"><a href="#games">All ${L.length||(GBY[w]||[]).length} Week ${w} matchups →</a> · <a href="#fantasy">Fantasy grades →</a></p></div>`;
@@ -614,6 +616,31 @@ function setMyTeam(t){try{if(t)localStorage.setItem(MYK,t);else localStorage.rem
 function navMine(){const m=myTeam(),el=$('#mine');if(!el)return;el.hidden=!m;if(m){el.href=`#t-${m}-field`;el.innerHTML=`${tchip(m)}<span class="mn">My team</span>`;el.setAttribute('aria-label','My team: '+T[m].n)}}
 const starBtn=t=>{const on=myTeam()===t;return`<button class="star" data-myteam="${t}" aria-pressed="${on}">${on?'★ My team':'☆ Make this my team'}</button>`};
 
+
+// ---------- live scores (Cloudflare Worker in front of API-Sports; see live/) ----------
+const LIVE_URL='https://gridiron-live.gridironlens.workers.dev/live';
+let LV={games:[],updated:null,error:null},lvTimer=null,lvSig='';
+function kickMs(g){if(!g.d||!g.t)return null;const guess=Date.parse(`${g.d}T${g.t}:00Z`)+5*3600e3;
+  const hh=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(guess));return hh===+g.t.split(':')[0]?guess:guess-3600e3}
+const liveWindow=()=>{const n=Date.now();return(D.games||[]).some(g=>{const k=kickMs(g);return k&&n>k-15*60e3&&n<k+5*3600e3&&!gDone(g)})};
+const liveOf=g=>LV.games.find(x=>x.a===g.a&&x.h===g.h&&(x.wk==null||x.wk===g.w));
+const LIVEST=new Set(['Q1','Q2','HT','Q3','Q4','OT','BT']),FINST=new Set(['FT','AOT']);
+const isLive=g=>{const x=liveOf(g);return!!x&&LIVEST.has(x.st)};
+const liveFinal=g=>{const x=liveOf(g);return!!x&&FINST.has(x.st)&&!gDone(g)};
+function liveTxt(x){if(!x)return'';if(x.st==='HT')return'Halftime';if(x.st==='BT')return'End of quarter';if(FINST.has(x.st))return x.st==='AOT'?'Final (OT)':'Final';
+  if(LIVEST.has(x.st))return`${x.st==='OT'?'OT':x.st}${x.clock?' '+x.clock:''}`;return''}
+async function pollLive(){try{const r=await fetch(LIVE_URL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();LV=j;
+    const sig=JSON.stringify((j.games||[]).map(g=>[g.a,g.h,g.as,g.hs,g.st,g.clock]));if(sig!==lvSig){lvSig=sig;const h=location.hash.slice(1)||'league';
+      if(/^(league|games|g-|t-)/.test(h)&&!$('#sheet').classList.contains('show'))render()}}
+  catch(e){LV.error='Live scores are unavailable right now.'}}
+function startLive(){if(lvTimer)return;const tick=()=>{if(document.visibilityState==='visible'&&liveWindow())pollLive()};tick();lvTimer=setInterval(tick,60e3);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()})}
+function liveCard(g){const x=liveOf(g);if(!x||!(LIVEST.has(x.st)||FINST.has(x.st)))return'';const q=x.q||{a:[],h:[]},cols=['1','2','3','4','OT'].filter((c,i)=>i<4||q.a[4]!=null||q.h[4]!=null);
+  const ago=LV.updated?Math.max(0,Math.round((Date.now()-LV.updated)/60e3)):null;
+  return`<div class="card livec"><h3><span class="ldot"></span>${LIVEST.has(x.st)?'Live':'Final'} · ${esc(liveTxt(x))}</h3><div class="scroll"><table><thead><tr><th>Team</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  ${[['a',g.a,x.as],['h',g.h,x.hs]].map(([s,t,tot])=>`<tr><td>${tchip(t)} ${esc(T[t].nick)}</td>${cols.map((c,i)=>`<td>${q[s]?.[i]??'–'}</td>`).join('')}<td><b>${tot??'–'}</b></td></tr>`).join('')}</tbody></table></div>
+  <p class="sm mute">Live from API-Sports${ago!=null?`, updated ${ago?ago+' min ago':'just now'}`:''}. The app checks every minute. Play-by-play, the win-probability chart and full stats arrive with the next nflverse refresh.</p></div>`}
+
 // ---------- games: schedule, previews, recaps ----------
 const GM={},GBY={};
 function gIdx(){(D.games||[]).forEach(g=>{GM[g.id]=g;(GBY[g.w]=GBY[g.w]||[]).push(g)})}
@@ -647,21 +674,25 @@ function gamesPage(w){const cw=curWeek();w=w||cw;gWeek=w;const L=(GBY[w]||[]).sl
   return`<section class="band"><div class="wrap"><h1>Week ${w} games</h1>
   <p class="mute">${w>cw?'Upcoming.':w<cw?'Final scores.':done?`${done} of ${L.length} played.`:'This week.'} Tap a game for ${w<cw?'its win-probability chart and the plays that decided it':'the full matchup preview: scheme vs scheme, injuries, the line, playoff stakes and talking points'}.</p>
   <nav class="wk" aria-label="Weeks">${weeks.map(x=>wkLink(x,x===w)).join('')}</nav>
+  ${w===cw&&liveWindow()?`<p class="sm mute" style="margin:10px 0 0">${LV.error?esc('Live scores: '+LV.error):`<span class="ldot"></span>Live scores update every minute during games.`}</p>`:''}
   <div class="grid g3" style="margin-top:14px">${L.map(gcard).join('')}</div>
   ${bye.length?`<p class="sm mute" style="margin-top:14px">Bye: ${bye.map(t=>esc(T[t].nick)).join(', ')}</p>`:''}</div></section>`}
-function gcard(g){const d=gDone(g),m=market(g),me=myTeam(),big=(D.po?.big||[]).find(b=>b[0]===g.w&&b[1]===g.a&&b[2]===g.h);
+function gcard(g){const lx=liveOf(g),lv=isLive(g)||liveFinal(g);if(lv&&!gDone(g))return gcardLive(g,lx);const d=gDone(g),m=market(g),me=myTeam(),big=(D.po?.big||[]).find(b=>b[0]===g.w&&b[1]===g.a&&b[2]===g.h);
   const row=(t,s,o,p)=>`<div class="gt ${d&&s<o?'lose':''}">${tchip(t)}<span><b>${esc(T[t].nick)}</b> <span class="sm mute">${recTxt(t)}</span></span><span class="sc">${d?s:p!=null?f0(p)+'%':''}</span></div>`;
   const a=ats(g);
   return`<a class="card gc ${me&&(g.a===me||g.h===me)?'mine':''}" href="#g-${g.id}">${row(g.a,g.as,g.hs,m==null?null:100-m)}${row(g.h,g.hs,g.as,m)}
   <div class="gm">${d?`<span><b>Final${g.ot?' (OT)':''}</b></span>${a?.cov?`<span>${a.cov==='push'?'Push':esc(a.cov)+' covered'} ${esc(favTxt(g))}</span>`:''}${a?.ou?`<span>${a.ou} ${g.tot}</span>`:''}`
     :`<span>${esc(kick(g))}</span><span>${esc(favTxt(g))}${g.tot!=null?` · O/U ${g.tot}`:''}</span>`}${g.div?'<span class="tag q">Division</span>':''}${big?`<span class="tag n">Playoff swing ${f0(big[4])}</span>`:''}</div></a>`}
 
-function gamePage(id){const g=GM[id];if(!g)return`<section class="band"><div class="wrap"><p class="mute">Game not found. <a href="#games">See this week's games</a></p></div></section>`;
-  const d=gDone(g),[ca,ch]=colPair(g.a,g.h),po=D.po?.t||{};
+function gcardLive(g,x){const row=(t,s,o)=>`<div class="gt ${FINST.has(x.st)&&s<o?'lose':''}">${tchip(t)}<span><b>${esc(T[t].nick)}</b> <span class="sm mute">${recTxt(t)}</span></span><span class="sc">${s??0}</span></div>`;
+  return`<a class="card gc live" href="#g-${g.id}">${row(g.a,x.as,x.hs)}${row(g.h,x.hs,x.as)}<div class="gm"><span class="lv">${LIVEST.has(x.st)?'<span class="ldot"></span>':''}<b>${esc(liveTxt(x))}</b></span><span>${esc(favTxt(g))}${g.tot!=null?` · O/U ${g.tot}`:''}</span></div></a>`}
+function gamePage(id){let g=GM[id];if(!g)return`<section class="band"><div class="wrap"><p class="mute">Game not found. <a href="#games">See this week's games</a></p></div></section>`;
+  const lx=liveOf(g),lvOn=!gDone(g)&&(isLive(g)||liveFinal(g));if(lvOn){g={...g,as:lx.as??0,hs:lx.hs??0}}
+  const d=gDone(g)||lvOn,[ca,ch]=colPair(g.a,g.h),po=D.po?.t||{};
   const side=(t,s,c,al)=>`<div class="gs" style="background:${esc(c)};color:${onC(c)};text-align:${al}"><div class="gsn">${jersey(t,null,44)}<div><a href="#t-${t}-field" style="color:inherit;text-decoration:none"><b>${esc(T[t].n)}</b></a><div class="sm" style="opacity:.85">${recTxt(t)}${po[t]?.seed?` · #${po[t].seed} ${T[t].conf}`:''}</div></div></div>${d?`<div class="gsc">${s}</div>`:''}</div>`;
   const head=`<section class="band ghead"><div class="wrap"><div class="sm mute" style="margin-bottom:8px"><a href="#games-${g.w}">← Week ${g.w} games</a> · ${esc(kick(g))}${g.st?' · '+esc(g.st):''}${g.roof?' · '+esc(roofTxt(g)):''}${g.div?' · Division game':''}${g.neu?' · Neutral site':''}</div>
-    <div class="gsides">${side(g.a,g.as,ca,'left')}<div class="gat">${d?`Final${g.ot?'<br>OT':''}`:'at'}</div>${side(g.h,g.hs,ch,'right')}</div></div></section>`;
-  return head+`<section class="band" style="padding-top:14px"><div class="wrap">${d?recap(g):preview(g)}</div></section>`}
+    <div class="gsides">${side(g.a,g.as,ca,'left')}<div class="gat">${lvOn?`${LIVEST.has(lx.st)?'<span class="ldot"></span>':''}${esc(liveTxt(lx))}`:d?`Final${g.ot?'<br>OT':''}`:'at'}</div>${side(g.h,g.hs,ch,'right')}</div></div></section>`;
+  return head+`<section class="band" style="padding-top:14px"><div class="wrap">${lvOn?liveCard(GM[id])+'<div style="height:14px"></div>'+preview(GM[id]):gDone(g)?recap(g):preview(g)}</div></section>`}
 
 // ---- preview ----
 function unitRows(o,d){const po=D.pb?.[o]?.o,pd=D.pb?.[d]?.d,gp=t=>T[t].s.gp||1;
@@ -795,7 +826,7 @@ function recap(g){const a=ats(g),win=g.hs>g.as?g.h:g.as>g.hs?g.a:null,lose=win==
   <div class="card" style="margin-top:14px"><h3>Key plays</h3><div id="wpkeys"><p class="mute sm">Loading…</p></div></div>
   ${ra&&rh?`<div class="card" style="margin-top:14px"><h3>Team stats</h3><div class="vs" style="border:0"><div class="a">${tchip(g.a)}</div><div class="l"></div><div class="b">${tchip(g.h)}</div></div>${st.map(([l,fn])=>{const x=fn(ra),y=fn(rh);return`<div class="vs"><div class="a">${x}</div><div class="l">${l}</div><div class="b">${y}</div></div>`}).join('')}</div>`:''}
   <div class="grid g2" style="margin-top:14px">${perf(g.a)}${perf(g.h)}</div>`}
-function afterGame(id){const g=GM[id];if(!g||!gDone(g))return;loadWP().then(()=>{if(location.hash.slice(1)!=='g-'+id)return;const w=WP[id],fig=$('#wpfig');if(!fig)return;
+function afterGame(id){const g=GM[id];if(!g||!gDone(g))return;if(wpRO&&$('#wpfig')?.querySelector('svg')?.childElementCount){drawWP(id);return}loadWP().then(()=>{if(location.hash.slice(1)!=='g-'+id)return;const w=WP[id],fig=$('#wpfig');if(!fig)return;
     fig.querySelector('.loading')?.remove();if(!w){fig.innerHTML='<p class="mute">No play-by-play for this game yet.</p>';$('#wpkeys').innerHTML='';return}
     const s=wpStats(g,w),win=g.hs>g.as?g.h:g.a;
     if(s.low!=null)$('#wpsum').insertAdjacentHTML('beforeend',` <span>The ${esc(T[win].nick)}' lowest win chance was <b>${s.low<1?'under 1':f0(s.low)}%</b>${s.ch?`; the lead changed hands ${s.ch} time${s.ch>1?'s':''}`:''}.</span>`);
@@ -1011,7 +1042,7 @@ async function load(){const el=$('#load');try{const r=await fetch('data.json');c
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;el.textContent=`Loading the 2026 season… ${(n/1048576).toFixed(1)} MB`}
   D=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));P=D.players;T=D.teams;TEAMS=Object.keys(T).sort();
   $('#foot').textContent=`Data: nflverse · through Week ${D.week} · v${APPV}`;
-  gIdx();navMine();const mt0=myTeam();if(!location.hash&&mt0)history.replaceState(null,'','#t-'+mt0+'-field');
+  gIdx();navMine();startLive();const mt0=myTeam();if(!location.hash&&mt0)history.replaceState(null,'','#t-'+mt0+'-field');
   buildIdx();picker($('#q'),$('#qres'),null,h=>{$('#q').value='';location.hash=h.k==='t'?`t-${h.id}-field`:'p-'+h.id});render()}
   catch(err){el.textContent='Could not load the season data. Reload to try again.';console.error(err)}}
 load();
