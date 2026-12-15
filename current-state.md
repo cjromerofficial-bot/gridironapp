@@ -1,7 +1,7 @@
 # Current state
 
 As of Dec 15, 2026:
-- App version `2026.12.15-11`; service-worker cache `gl-v11`.
+- App version `2026.12.15-12`; service-worker cache `gl-v12`.
 - Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
@@ -58,8 +58,8 @@ As of Dec 15, 2026:
 - Injury statuses come from the latest nflverse report. That is current after the Friday-night refresh; earlier in the week it's last week's report (IR is always current).
 - nflverse leaves weather empty for future games.
 - Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Only scores are live; win probability, key plays and stats arrive with the next nflverse refresh.
-- **API-Sports refusals (Dec 15):** calls from the Cloudflare Worker's timer were refused with "Too many requests ... per minute" about 11 times in 12, even on the Pro plan (300 a minute), most likely because API-Sports counts Cloudflare's shared addresses. Refused calls count toward the daily total. That's why polling moved to Vercel. Whether Vercel's calls get through is untested until the user adds `APISPORTS_KEY` in Vercel.
-- The API-Sports response format in `live/worker.js` was written from the documented shape without a test call (the docs site blocks automated reads). Check `/health` after adding the key, on a game day.
+- **API-Sports refusals (Dec 15):** calls from the Cloudflare Worker's timer were refused with "Too many requests ... per minute" about 11 times in 12, even on the Pro plan (300 a minute), most likely because API-Sports counts Cloudflare's shared addresses. Refused calls count toward the daily total. That's why polling moved to Vercel. Vercel's calls go through: on Dec 15 every fresh call succeeded and returned Monday night's PIT 9, JAX 27 final with quarter scores, which the app showed on desktop and iPhone.
+- The API-Sports response format is confirmed for a finished game (team names, quarter scores, `FT`, week). Live statuses (`Q1`–`OT`, `HT`) and the clock are still unseen; check `/api/live` during the next live game.
 - Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 
 ## Next up (ideas, not started)

@@ -198,7 +198,7 @@ table.sit td{vertical-align:top}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.15-11';
+const APPV='2026.12.15-12';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -640,7 +640,7 @@ function startLive(){if(lvTimer)return;const tick=()=>{if(document.visibilitySta
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()})}
 function liveCard(g){const x=liveOf(g);if(!x||!(LIVEST.has(x.st)||FINST.has(x.st)))return'';const q=x.q||{a:[],h:[]},cols=['1','2','3','4','OT'].filter((c,i)=>i<4||q.a[4]!=null||q.h[4]!=null);
   const ago=LV.updated?Math.max(0,Math.round((Date.now()-LV.updated)/60e3)):null;
-  return`<div class="card livec"><h3><span class="ldot"></span>${LIVEST.has(x.st)?'Live':'Final'} · ${esc(liveTxt(x))}</h3><div class="scroll"><table><thead><tr><th>Team</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Total</th></tr></thead><tbody>
+  return`<div class="card livec"><h3>${LIVEST.has(x.st)?`<span class="ldot"></span>Live · ${esc(liveTxt(x))}`:esc(liveTxt(x))}</h3><div class="scroll"><table><thead><tr><th>Team</th>${cols.map(c=>`<th>${c}</th>`).join('')}<th>Total</th></tr></thead><tbody>
   ${[['a',g.a,x.as],['h',g.h,x.hs]].map(([s,t,tot])=>`<tr><td>${tchip(t)} ${esc(T[t].nick)}</td>${cols.map((c,i)=>`<td>${q[s]?.[i]??'–'}</td>`).join('')}<td><b>${tot??'–'}</b></td></tr>`).join('')}</tbody></table></div>
   <p class="sm mute">Live from API-Sports${ago!=null?`, updated ${ago?ago+' min ago':'just now'}`:''}. The app checks every minute. Play-by-play, the win-probability chart and full stats arrive with the next nflverse refresh.</p></div>`}
 
