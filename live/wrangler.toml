@@ -13,3 +13,6 @@ id = "306c5de41fd5413f815bd058c895fcd7"
 
 # APISPORTS_KEY is a secret: add it in the Cloudflare dashboard (or `npx wrangler secret put APISPORTS_KEY`).
 # Optional: POLL_SECONDS (default 450) and SEASON, as plain variables.
+
+[vars]
+POLL_SECONDS = "60"   # Pro plan (7,500 requests a day). Use 450 on the free plan.

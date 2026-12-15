@@ -9,7 +9,7 @@
 // Settings (Cloudflare dashboard → Workers → gridiron-live → Settings → Variables and secrets):
 //   APISPORTS_KEY  secret: your API-Sports key (required)
 //   POLL_SECONDS   seconds between API calls while games are live (default 450, which fits the free
-//                  plan's 100 requests a day on a full Sunday; use 30 on a paid plan)
+//                  plan's 100 requests a day on a full Sunday; 60 is set for the Pro plan)
 //   SEASON         NFL season year (default: this fall's)
 const API = 'https://v1.american-football.api-sports.io';
 const LIVE = new Set(['Q1', 'Q2', 'HT', 'Q3', 'Q4', 'OT', 'BT']);
@@ -117,13 +117,17 @@ export async function poll(env, now, fetchImpl = fetch) {
     state.limits = Object.keys(rl).length ? rl : null;
     if (err) {
       state.error = err;
-      state.account = await account(env, fetchImpl);
-      // API-Sports resets daily quotas at 00:00 UTC; per-minute limits clear sooner.
+      state.fails = (state.fails || 0) + 1;
+      state.errorsToday = (state.errorsToday || 0) + 1;
+      if (state.fails === 1) state.account = await account(env, fetchImpl);
+      // API-Sports resets daily quotas at 00:00 UTC.
       if (/day|daily/i.test(err)) state.blocked = Math.ceil((now + 1) / 864e5) * 864e5 + 60e3;
-      // Repeated limit errors back off: 10, 20, 40 minutes, then hourly.
+      // "Per minute" refusals come and go (API-Sports seems to count Cloudflare's shared addresses),
+      // so retry next minute, five times in a row, then back off: 10, 20, 40 minutes, then hourly
+      // (at most 10 minutes while a game is live).
       else if (/limit|quota|requests/i.test(err) || r.status === 429) {
-        state.fails = (state.fails || 0) + 1;
-        state.blocked = now + Math.min(60, 10 * 2 ** (state.fails - 1)) * 60e3;
+        const n = state.fails - 5, cap = (state.games || []).some(g => LIVE.has(g.st)) ? 10 : 60;
+        state.blocked = now + (n <= 0 ? 50e3 : Math.min(cap, 10 * 2 ** (n - 1)) * 60e3);
       }
     } else {
       state.error = null;
@@ -161,7 +165,7 @@ export default {
     if (pathname === '/health') {
       return json({ ok: !s.error, keySet: !!env.APISPORTS_KEY, date: s.date || null, lastCall: s.polled ? new Date(s.polled).toISOString() : null,
         lastUpdate: s.updated ? new Date(s.updated).toISOString() : null, reason: s.why || null, callsToday: s.calls || 0,
-        quotaLeft: s.quotaLeft ?? null, gamesToday: (s.games || []).length, error: s.error || null,
+        quotaLeft: s.quotaLeft ?? null, refusedToday: s.errorsToday || 0, gamesToday: (s.games || []).length, error: s.error || null,
         blockedUntil: s.blocked && s.blocked > Date.now() ? new Date(s.blocked).toISOString() : null,
         httpStatus: s.http ?? null, limits: s.limits || null, account: s.account || null,
         pollSeconds: Number(env.POLL_SECONDS) || 450 }, 0);

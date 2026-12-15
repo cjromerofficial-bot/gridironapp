@@ -2,6 +2,8 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 15, 2026 · The user moved to API-Sports Pro (7,500 requests a day); the Worker polls every 60 seconds during games (`POLL_SECONDS=60`, set in `wrangler.toml`).** Why: the free plan's 7.5-minute updates are too slow to follow a game.
+- **Dec 15, 2026 · "Per minute" refusals are retried the next minute instead of waiting 10 minutes.** Why: they come and go regardless of how often the Worker calls.
 - **Dec 15, 2026 · Live scores come from API-Sports through a Cloudflare Worker (`gridiron-live`), never straight from the browser.** Why: the API key would be visible in the app's code, and every visitor would spend the 100-a-day free quota. The Worker polls once, caches in KV and serves everyone.
 - **Dec 15, 2026 · The Worker polls every 7.5 minutes during games by default (`POLL_SECONDS=450`).** Why: a full Sunday then fits the free plan (about 70 calls). On a paid plan set `POLL_SECONDS=30`.
 - **Dec 15, 2026 · The API key is a Worker secret that the user adds in the Cloudflare dashboard.** Why: keys are never pasted into chat or committed.
