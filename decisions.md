@@ -2,6 +2,7 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 15, 2026 · Cloudflare Worker switched off; Vercel is the only live-score source.** Why: API-Sports refused most Worker calls, and the refusals still counted toward the daily quota. The user asked to turn it off.
 - **Dec 15, 2026 · Live scores come from a Vercel function (`/api/live`) cached 30 seconds at the CDN; the Cloudflare Worker stays as a backup.** Why: API-Sports refused almost every call from the Worker's timer. Vercel calls only when someone is watching, from a different network, and needs no extra service.
 - **Dec 15, 2026 · The user moved to API-Sports Pro (7,500 requests a day); the Worker polls every 60 seconds during games (`POLL_SECONDS=60`, set in `wrangler.toml`).** Why: the free plan's 7.5-minute updates are too slow to follow a game.
 - **Dec 15, 2026 · "Per minute" refusals are retried the next minute instead of waiting 10 minutes.** Why: they come and go regardless of how often the Worker calls.

@@ -1,13 +1,13 @@
 # Current state
 
 As of Dec 15, 2026:
-- App version `2026.12.15-12`; service-worker cache `gl-v12`.
+- App version `2026.12.15-13`; service-worker cache `gl-v13`.
 - Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
 - **Live scores (new Dec 15):** game cards, the game page and the My team card show the live score, quarter and clock, with a line score by quarter.
   - **Primary source: the Vercel function `api/live.mjs`** at https://gridironapp-lake.vercel.app/api/live. It calls API-Sports on request with the Vercel environment variable `APISPORTS_KEY`; Vercel's CDN caches each answer for 30 seconds, so viewers cost about two calls a minute and nothing when nobody is watching. Query strings are refused so the cache can't be bypassed. The service worker never caches `/api/`.
-  - **Backup: the Cloudflare Worker** `gridiron-live` (`live/worker.js`). The app tries Vercel first and uses the Worker only if Vercel has no scores. Both share the parsing code in `live/worker.js`.
+  - **The Cloudflare Worker `gridiron-live` is switched off (Dec 15, at the user's request):** no cron schedule, workers.dev address disabled, and the app no longer calls it. The script, its KV namespace and the `APISPORTS_KEY` secret are still in Cloudflare. `live/worker.js` stays in the repo because `api/live.mjs` imports its parsing code. To turn the Worker back on: re-add the `* * * * *` schedule and enable its workers.dev route.
   - Worker details: at https://gridiron-live.gridironlens.workers.dev. `/live` is the feed; `/health` shows whether the key is set, the last call, calls today, quota left and any error.
   - The Worker runs every minute but only calls API-Sports when it needs to: once each new day, then every `POLL_SECONDS` (set to 60 for the user's Pro plan, 7,500 requests a day; the default of 450 fits the free plan's 100) while a game is live or about to kick off.
   - The result is stored in the KV namespace `gridiron-live` (id `306c5de41fd5413f815bd058c895fcd7`), so many app users cost no extra API calls.

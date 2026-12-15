@@ -198,7 +198,7 @@ table.sit td{vertical-align:top}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.15-12';
+const APPV='2026.12.15-13';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -618,8 +618,8 @@ const starBtn=t=>{const on=myTeam()===t;return`<button class="star" data-myteam=
 
 
 // ---------- live scores (Cloudflare Worker in front of API-Sports; see live/) ----------
-// Live scores: the Vercel function first, the Cloudflare Worker as a backup (different networks).
-const LIVE_URLS=['https://gridironapp-lake.vercel.app/api/live','https://gridiron-live.gridironlens.workers.dev/live'];
+// Live scores: the Vercel function (api/live.mjs). The Cloudflare Worker in live/ is switched off.
+const LIVE_URLS=['https://gridironapp-lake.vercel.app/api/live'];
 let LV={games:[],updated:null,error:null},lvTimer=null,lvSig='';
 function kickMs(g){if(!g.d||!g.t)return null;const guess=Date.parse(`${g.d}T${g.t}:00Z`)+5*3600e3;
   const hh=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(guess));return hh===+g.t.split(':')[0]?guess:guess-3600e3}
