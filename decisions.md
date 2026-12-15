@@ -2,6 +2,7 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 15, 2026 · Finished games keep their live-feed score for up to 48 hours, until nflverse has them.** Why: Monday night's PIT–JAX showed no score overnight because the app stopped checking 5 hours after kickoff, and the data refresh is Tuesday morning.
 - **Dec 15, 2026 · Cloudflare Worker switched off; Vercel is the only live-score source.** Why: API-Sports refused most Worker calls, and the refusals still counted toward the daily quota. The user asked to turn it off.
 - **Dec 15, 2026 · Live scores come from a Vercel function (`/api/live`) cached 30 seconds at the CDN; the Cloudflare Worker stays as a backup.** Why: API-Sports refused almost every call from the Worker's timer. Vercel calls only when someone is watching, from a different network, and needs no extra service.
 - **Dec 15, 2026 · The user moved to API-Sports Pro (7,500 requests a day); the Worker polls every 60 seconds during games (`POLL_SECONDS=60`, set in `wrangler.toml`).** Why: the free plan's 7.5-minute updates are too slow to follow a game.

@@ -1,6 +1,6 @@
 // Gridiron Lens service worker: the app opens offline with the last data it loaded,
 // but pages, data.json and wp.json always come from the network first when you're online.
-const VERSION = 'gl-v13';
+const VERSION = 'gl-v14';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png'];
 
 self.addEventListener('install', e => {

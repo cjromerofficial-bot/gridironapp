@@ -198,7 +198,7 @@ table.sit td{vertical-align:top}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.15-13';
+const APPV='2026.12.15-14';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -617,26 +617,33 @@ function navMine(){const m=myTeam(),el=$('#mine');if(!el)return;el.hidden=!m;if(
 const starBtn=t=>{const on=myTeam()===t;return`<button class="star" data-myteam="${t}" aria-pressed="${on}">${on?'★ My team':'☆ Make this my team'}</button>`};
 
 
-// ---------- live scores (Cloudflare Worker in front of API-Sports; see live/) ----------
-// Live scores: the Vercel function (api/live.mjs). The Cloudflare Worker in live/ is switched off.
-const LIVE_URLS=['https://gridironapp-lake.vercel.app/api/live'];
-let LV={games:[],updated:null,error:null},lvTimer=null,lvSig='';
+// ---------- live scores (Vercel function api/live.mjs in front of API-Sports) ----------
+const LIVE_URL='https://gridironapp-lake.vercel.app/api/live';
+let LV={games:[],updated:null,error:null},lvTimer=null,lvSig='',lvLast=0;
 function kickMs(g){if(!g.d||!g.t)return null;const guess=Date.parse(`${g.d}T${g.t}:00Z`)+5*3600e3;
   const hh=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(guess));return hh===+g.t.split(':')[0]?guess:guess-3600e3}
-const liveWindow=()=>{const n=Date.now();return(D.games||[]).some(g=>{const k=kickMs(g);return k&&n>k-15*60e3&&n<k+5*3600e3&&!gDone(g)})};
+// Games that have kicked off in the last two days but aren't in the nflverse data yet: in progress,
+// or finished and waiting for the next refresh. Their scores come from the live feed.
+const livePending=()=>{const n=Date.now();return(D.games||[]).filter(g=>{const k=kickMs(g);return k&&n>k-15*60e3&&n<k+48*3600e3&&!gDone(g)})};
+const liveWindow=()=>{const n=Date.now();return livePending().some(g=>n<kickMs(g)+5*3600e3)};
 const liveOf=g=>LV.games.find(x=>x.a===g.a&&x.h===g.h&&(x.wk==null||x.wk===g.w));
 const LIVEST=new Set(['Q1','Q2','HT','Q3','Q4','OT','BT']),FINST=new Set(['FT','AOT']);
 const isLive=g=>{const x=liveOf(g);return!!x&&LIVEST.has(x.st)};
 const liveFinal=g=>{const x=liveOf(g);return!!x&&FINST.has(x.st)&&!gDone(g)};
 function liveTxt(x){if(!x)return'';if(x.st==='HT')return'Halftime';if(x.st==='BT')return'End of quarter';if(FINST.has(x.st))return x.st==='AOT'?'Final (OT)':'Final';
   if(LIVEST.has(x.st))return`${x.st==='OT'?'OT':x.st}${x.clock?' '+x.clock:''}`;return''}
-async function liveFetch(){let last=null;for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j.error&&j.updated)return j;last=last||j}catch(e){}}
-  if(last)return last;throw new Error('unreachable')}
-async function pollLive(){try{const j=await liveFetch();LV=j;
+// One request per Eastern game date that has pending games (Vercel caches each for 30 s, or 10 min once it's over).
+async function liveFetch(){const days=[...new Set(livePending().map(g=>g.d))];if(!days.length)return null;
+  const rs=await Promise.all(days.map(d=>fetch(`${LIVE_URL}?date=${d}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
+  const ok=rs.filter(j=>j&&!j.error&&j.updated);if(!ok.length)throw new Error((rs.find(j=>j&&j.error)||{}).error||'unreachable');
+  return{games:ok.flatMap(j=>j.games||[]),updated:Math.max(...ok.map(j=>j.updated)),error:null}}
+async function pollLive(){lvLast=Date.now();try{const j=await liveFetch();if(!j)return;LV=j;
     const sig=JSON.stringify((j.games||[]).map(g=>[g.a,g.h,g.as,g.hs,g.st,g.clock]));if(sig!==lvSig){lvSig=sig;const h=location.hash.slice(1)||'league';
       if(/^(league|games|g-|t-)/.test(h)&&!$('#sheet').classList.contains('show'))render()}}
   catch(e){LV.error='Live scores are unavailable right now.'}}
-function startLive(){if(lvTimer)return;const tick=()=>{if(document.visibilityState==='visible'&&liveWindow())pollLive()};tick();lvTimer=setInterval(tick,60e3);
+// Every minute while a game could be on; every 10 minutes for finished games awaiting the data refresh.
+function startLive(){if(lvTimer)return;const tick=()=>{if(document.visibilityState!=='visible'||!livePending().length)return;
+    if(liveWindow()||Date.now()-lvLast>=10*60e3)pollLive()};tick();lvTimer=setInterval(tick,60e3);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()})}
 function liveCard(g){const x=liveOf(g);if(!x||!(LIVEST.has(x.st)||FINST.has(x.st)))return'';const q=x.q||{a:[],h:[]},cols=['1','2','3','4','OT'].filter((c,i)=>i<4||q.a[4]!=null||q.h[4]!=null);
   const ago=LV.updated?Math.max(0,Math.round((Date.now()-LV.updated)/60e3)):null;

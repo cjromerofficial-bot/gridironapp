@@ -1,7 +1,7 @@
 # Current state
 
 As of Dec 15, 2026:
-- App version `2026.12.15-13`; service-worker cache `gl-v13`.
+- App version `2026.12.15-14`; service-worker cache `gl-v14`.
 - Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
@@ -11,7 +11,7 @@ As of Dec 15, 2026:
   - Worker details: at https://gridiron-live.gridironlens.workers.dev. `/live` is the feed; `/health` shows whether the key is set, the last call, calls today, quota left and any error.
   - The Worker runs every minute but only calls API-Sports when it needs to: once each new day, then every `POLL_SECONDS` (set to 60 for the user's Pro plan, 7,500 requests a day; the default of 450 fits the free plan's 100) while a game is live or about to kick off.
   - The result is stored in the KV namespace `gridiron-live` (id `306c5de41fd5413f815bd058c895fcd7`), so many app users cost no extra API calls.
-  - The app checks `/live` every minute, but only while the tab is visible and a game is in its window (15 minutes before kickoff to 5 hours after).
+  - The app asks `/api/live?date=<Eastern date>` for each date with games that have kicked off in the last 48 hours but aren't in the nflverse data yet: every minute from 15 minutes before kickoff to 5 hours after, then every 10 minutes until the data refresh includes the game (so Monday night's final stays on screen Tuesday morning). Only while the tab is visible. The function accepts only today or the two days before, and caches a finished or past day for 10 minutes.
   - **Needs the secret `APISPORTS_KEY`**, which the user adds in the Cloudflare dashboard. Until then `/health` reports it missing and the app shows no live scores.
 - **League:** a My team card, Week games to watch, division standings, league leaders, and the best offenses and defenses.
 - **Games:**
