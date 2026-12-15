@@ -56,6 +56,7 @@ As of Dec 15, 2026:
 - Injury statuses come from the latest nflverse report. That is current after the Friday-night refresh; earlier in the week it's last week's report (IR is always current).
 - nflverse leaves weather empty for future games.
 - Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Only scores are live; win probability, key plays and stats arrive with the next nflverse refresh.
+- **Open issue (Dec 15):** the key is set, but every API-Sports call, including `/status`, answers "Too many requests ... per minute" with no rate-limit headers, so the account is refusing calls before counting them. Waiting on the user to check the API-Sports dashboard (American Football subscription active, request count, live tester). `/health` now shows `httpStatus`, `limits`, `account` and `blockedUntil`; repeated limit errors back off 10, 20, 40 minutes, then hourly.
 - The API-Sports response format in `live/worker.js` was written from the documented shape without a test call (the docs site blocks automated reads). Check `/health` after adding the key, on a game day.
 - Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 

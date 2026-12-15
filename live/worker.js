@@ -68,12 +68,25 @@ export function shouldPoll(state, now, env) {
   if (!state || (state.date !== today && !live)) return 'new day';
   if (state.blocked && now < state.blocked) return null;  // the daily quota ran out: wait
   const since = now - (state.polled || 0);
-  if (state.error && since >= 15 * 60e3) return 'retry';   // e.g. the key was just added
+  if (state.error && since >= (state.blocked ? 0 : 15 * 60e3)) return 'retry';   // e.g. the key was just added
   const games = state.games || [];
   const soon = games.some(g => g.st === 'NS' && g.ts && g.ts - now < 10 * 60e3 && now - g.ts < 5 * 3600e3);
   if ((live || soon) && since >= poll) return live ? 'live' : 'kickoff';
   if (!live && !soon && games.some(g => !DONE.has(g.st)) && since >= 4 * 3600e3) return 'refresh';
   return null;
+}
+
+// The account's plan and usage from API-Sports' /status endpoint (which doesn't count against the
+// quota), kept to help explain errors. Personal details in that response are dropped.
+async function account(env, fetchImpl) {
+  try {
+    const r = await fetchImpl(`${API}/status`, { headers: { 'x-apisports-key': env.APISPORTS_KEY } });
+    const j = await r.json();
+    const res = Array.isArray(j?.response) ? j.response[0] : j?.response;
+    return { http: r.status, errors: errText(j?.errors), plan: res?.subscription?.plan ?? null,
+      active: res?.subscription?.active ?? null, ends: res?.subscription?.end ?? null,
+      requestsToday: res?.requests?.current ?? null, dailyLimit: res?.requests?.limit_day ?? null };
+  } catch (e) { return { error: String(e && e.message || e).slice(0, 120) }; }
 }
 
 export async function poll(env, now, fetchImpl = fetch) {
@@ -98,14 +111,25 @@ export async function poll(env, now, fetchImpl = fetch) {
     if (left != null) state.quotaLeft = Number(left);
     const json = await r.json().catch(() => null);
     const err = !r.ok ? `API-Sports returned HTTP ${r.status}` : errText(json?.errors);
+    state.http = r.status;
+    const rl = {};
+    for (const [k, v] of r.headers) if (/ratelimit/i.test(k)) rl[k.toLowerCase()] = v;
+    state.limits = Object.keys(rl).length ? rl : null;
     if (err) {
       state.error = err;
+      state.account = await account(env, fetchImpl);
       // API-Sports resets daily quotas at 00:00 UTC; per-minute limits clear sooner.
       if (/day|daily/i.test(err)) state.blocked = Math.ceil((now + 1) / 864e5) * 864e5 + 60e3;
-      else if (/limit|quota|requests/i.test(err) || r.status === 429) state.blocked = now + 10 * 60e3;
+      // Repeated limit errors back off: 10, 20, 40 minutes, then hourly.
+      else if (/limit|quota|requests/i.test(err) || r.status === 429) {
+        state.fails = (state.fails || 0) + 1;
+        state.blocked = now + Math.min(60, 10 * 2 ** (state.fails - 1)) * 60e3;
+      }
     } else {
       state.error = null;
       state.blocked = null;
+      state.account = null;
+      state.fails = 0;
       state.games = simplify(json);
       state.updated = now;
     }
@@ -138,6 +162,8 @@ export default {
       return json({ ok: !s.error, keySet: !!env.APISPORTS_KEY, date: s.date || null, lastCall: s.polled ? new Date(s.polled).toISOString() : null,
         lastUpdate: s.updated ? new Date(s.updated).toISOString() : null, reason: s.why || null, callsToday: s.calls || 0,
         quotaLeft: s.quotaLeft ?? null, gamesToday: (s.games || []).length, error: s.error || null,
+        blockedUntil: s.blocked && s.blocked > Date.now() ? new Date(s.blocked).toISOString() : null,
+        httpStatus: s.http ?? null, limits: s.limits || null, account: s.account || null,
         pollSeconds: Number(env.POLL_SECONDS) || 450 }, 0);
     }
     return new Response('Gridiron Lens live scores. Try /live or /health.', { headers: { 'Content-Type': 'text/plain', ...cors } });
