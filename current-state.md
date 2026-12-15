@@ -1,12 +1,14 @@
 # Current state
 
 As of Dec 15, 2026:
-- App version `2026.12.15-10`; service-worker cache `gl-v10`.
+- App version `2026.12.15-11`; service-worker cache `gl-v11`.
 - Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
 
 ## Live
 - **Live scores (new Dec 15):** game cards, the game page and the My team card show the live score, quarter and clock, with a line score by quarter.
-  - Source: the Cloudflare Worker `gridiron-live` (`live/worker.js`) at https://gridiron-live.gridironlens.workers.dev. `/live` is the feed; `/health` shows whether the key is set, the last call, calls today, quota left and any error.
+  - **Primary source: the Vercel function `api/live.mjs`** at https://gridironapp-lake.vercel.app/api/live. It calls API-Sports on request with the Vercel environment variable `APISPORTS_KEY`; Vercel's CDN caches each answer for 30 seconds, so viewers cost about two calls a minute and nothing when nobody is watching. Query strings are refused so the cache can't be bypassed. The service worker never caches `/api/`.
+  - **Backup: the Cloudflare Worker** `gridiron-live` (`live/worker.js`). The app tries Vercel first and uses the Worker only if Vercel has no scores. Both share the parsing code in `live/worker.js`.
+  - Worker details: at https://gridiron-live.gridironlens.workers.dev. `/live` is the feed; `/health` shows whether the key is set, the last call, calls today, quota left and any error.
   - The Worker runs every minute but only calls API-Sports when it needs to: once each new day, then every `POLL_SECONDS` (set to 60 for the user's Pro plan, 7,500 requests a day; the default of 450 fits the free plan's 100) while a game is live or about to kick off.
   - The result is stored in the KV namespace `gridiron-live` (id `306c5de41fd5413f815bd058c895fcd7`), so many app users cost no extra API calls.
   - The app checks `/live` every minute, but only while the tab is visible and a game is in its window (15 minutes before kickoff to 5 hours after).
@@ -56,7 +58,7 @@ As of Dec 15, 2026:
 - Injury statuses come from the latest nflverse report. That is current after the Friday-night refresh; earlier in the week it's last week's report (IR is always current).
 - nflverse leaves weather empty for future games.
 - Win probability is nflfastR's Vegas-adjusted model, from play-by-play that updates nightly. Only scores are live; win probability, key plays and stats arrive with the next nflverse refresh.
-- **API-Sports quirk (Dec 15):** calls from the Worker are sometimes refused with "Too many requests ... per minute" even on the Pro plan (300 a minute), most likely because API-Sports counts Cloudflare's shared addresses. Refused calls still count toward the daily total. The Worker retries each minute five times, then backs off (at most 10 minutes during live games). `/health` shows `refusedToday`, `httpStatus`, `limits` and `account`. If refusals keep games from updating, move polling to a Vercel function.
+- **API-Sports refusals (Dec 15):** calls from the Cloudflare Worker's timer were refused with "Too many requests ... per minute" about 11 times in 12, even on the Pro plan (300 a minute), most likely because API-Sports counts Cloudflare's shared addresses. Refused calls count toward the daily total. That's why polling moved to Vercel. Whether Vercel's calls get through is untested until the user adds `APISPORTS_KEY` in Vercel.
 - The API-Sports response format in `live/worker.js` was written from the documented shape without a test call (the docs site blocks automated reads). Check `/health` after adding the key, on a game day.
 - Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 

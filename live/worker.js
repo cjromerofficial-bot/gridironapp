@@ -136,6 +136,10 @@ export async function poll(env, now, fetchImpl = fetch) {
       state.fails = 0;
       state.games = simplify(json);
       state.updated = now;
+      // For /health: how many games API-Sports sent, and any team names that didn't match.
+      const raw = Array.isArray(json?.response) ? json.response : [];
+      state.rawGames = raw.length;
+      state.unmatched = [...new Set(raw.flatMap(g => [g?.teams?.away?.name, g?.teams?.home?.name]).filter(n => n && !abbr(n)))].slice(0, 10);
     }
   } catch (e) {
     state.error = 'Could not reach API-Sports: ' + String(e && e.message || e).slice(0, 200);
@@ -165,7 +169,7 @@ export default {
     if (pathname === '/health') {
       return json({ ok: !s.error, keySet: !!env.APISPORTS_KEY, date: s.date || null, lastCall: s.polled ? new Date(s.polled).toISOString() : null,
         lastUpdate: s.updated ? new Date(s.updated).toISOString() : null, reason: s.why || null, callsToday: s.calls || 0,
-        quotaLeft: s.quotaLeft ?? null, refusedToday: s.errorsToday || 0, gamesToday: (s.games || []).length, error: s.error || null,
+        quotaLeft: s.quotaLeft ?? null, refusedToday: s.errorsToday || 0, gamesToday: (s.games || []).length, apiGames: s.rawGames ?? null, unmatchedTeams: s.unmatched || [], error: s.error || null,
         blockedUntil: s.blocked && s.blocked > Date.now() ? new Date(s.blocked).toISOString() : null,
         httpStatus: s.http ?? null, limits: s.limits || null, account: s.account || null,
         pollSeconds: Number(env.POLL_SECONDS) || 450 }, 0);

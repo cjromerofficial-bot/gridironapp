@@ -198,7 +198,7 @@ table.sit td{vertical-align:top}
 <script>
 {
 // weekly row fields from build.py
-const APPV='2026.12.15-10';
+const APPV='2026.12.15-11';
 const F={wk:0,opp:1,snap:2,cmp:3,att:4,pyd:5,ptd:6,int:7,car:8,ryd:9,rtd:10,tgt:11,rec:12,recyd:13,rectd:14,rzT:15,rzC:16,rzTD:17,ppr:18,tkl:19,sck:20,dint:21,pd:22,tPA:23,tCar:24,tRzP:25,tRzR:26,air:27,epa:28,tm:29};
 const SUM=['cmp','att','pyd','ptd','int','car','ryd','rtd','tgt','rec','recyd','rectd','rzT','rzC','rzTD','ppr','tkl','sck','dint','pd','tPA','tCar','tRzP','tRzR','air','epa'];
 let D,P,T,TEAMS;const $=s=>document.querySelector(s);
@@ -618,7 +618,8 @@ const starBtn=t=>{const on=myTeam()===t;return`<button class="star" data-myteam=
 
 
 // ---------- live scores (Cloudflare Worker in front of API-Sports; see live/) ----------
-const LIVE_URL='https://gridiron-live.gridironlens.workers.dev/live';
+// Live scores: the Vercel function first, the Cloudflare Worker as a backup (different networks).
+const LIVE_URLS=['https://gridironapp-lake.vercel.app/api/live','https://gridiron-live.gridironlens.workers.dev/live'];
 let LV={games:[],updated:null,error:null},lvTimer=null,lvSig='';
 function kickMs(g){if(!g.d||!g.t)return null;const guess=Date.parse(`${g.d}T${g.t}:00Z`)+5*3600e3;
   const hh=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(guess));return hh===+g.t.split(':')[0]?guess:guess-3600e3}
@@ -629,7 +630,9 @@ const isLive=g=>{const x=liveOf(g);return!!x&&LIVEST.has(x.st)};
 const liveFinal=g=>{const x=liveOf(g);return!!x&&FINST.has(x.st)&&!gDone(g)};
 function liveTxt(x){if(!x)return'';if(x.st==='HT')return'Halftime';if(x.st==='BT')return'End of quarter';if(FINST.has(x.st))return x.st==='AOT'?'Final (OT)':'Final';
   if(LIVEST.has(x.st))return`${x.st==='OT'?'OT':x.st}${x.clock?' '+x.clock:''}`;return''}
-async function pollLive(){try{const r=await fetch(LIVE_URL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();LV=j;
+async function liveFetch(){let last=null;for(const u of LIVE_URLS){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();if(!j.error&&j.updated)return j;last=last||j}catch(e){}}
+  if(last)return last;throw new Error('unreachable')}
+async function pollLive(){try{const j=await liveFetch();LV=j;
     const sig=JSON.stringify((j.games||[]).map(g=>[g.a,g.h,g.as,g.hs,g.st,g.clock]));if(sig!==lvSig){lvSig=sig;const h=location.hash.slice(1)||'league';
       if(/^(league|games|g-|t-)/.test(h)&&!$('#sheet').classList.contains('show'))render()}}
   catch(e){LV.error='Live scores are unavailable right now.'}}
