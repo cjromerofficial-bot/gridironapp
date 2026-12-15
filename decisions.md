@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date · decision · why.
 
+- **Dec 15, 2026 · Dropped EPA; efficiency is shown in yards (per play, per dropback, per run, per throw).** Why: the user found EPA hard to remember and interpret. Yards are intuitive and still rank teams well.
+- **Dec 15, 2026 · Long pages become swipe-card decks with a chart on each card.** Why: the user said the app was too text-heavy and wanted cards or swipes instead of everything on one page, plus more chart variety. Decks use CSS scroll snap (no library); the track height follows the visible cards so short cards leave no gap.
+- **Dec 15, 2026 · Chart colors: the team in `--viz` (ink / forge yellow), everyone else gray; categorical hues from the validated palette in a fixed order; pass always blue, run always orange.** Why: one highlight color keeps charts readable on the brand's black-and-yellow look, and the palette passed the color-blind checks on the app's card surfaces (light mode needs direct labels, which every chart has).
 - **Dec 15, 2026 · Finished games keep their live-feed score for up to 48 hours, until nflverse has them.** Why: Monday night's PIT–JAX showed no score overnight because the app stopped checking 5 hours after kickoff, and the data refresh is Tuesday morning.
 - **Dec 15, 2026 · Cloudflare Worker switched off; Vercel is the only live-score source.** Why: API-Sports refused most Worker calls, and the refusals still counted toward the daily quota. The user asked to turn it off.
 - **Dec 15, 2026 · Live scores come from a Vercel function (`/api/live`) cached 30 seconds at the CDN; the Cloudflare Worker stays as a backup.** Why: API-Sports refused almost every call from the Worker's timer. Vercel calls only when someone is watching, from a different network, and needs no extra service.

@@ -106,14 +106,14 @@ for t in TEAMS:
         sk=int(ts.def_sacks.sum()), dint=int(ts.def_interceptions.sum()),
         tk=int(opp.passing_interceptions.sum() + opp.fumbles_lost_total.sum()),
         ypa=int(opp.passing_yards.sum()), yra=int(opp.rushing_yards.sum()),
-        oepa=r1(o.epa.mean() * 100), depa=r1(d.epa.mean() * 100),
+        oypp=r1(o.yards_gained.fillna(0).mean()), dypp=r1(d.yards_gained.fillna(0).mean()),
         osr=r1(o.success.mean() * 100), dsr=r1(d.success.mean() * 100),
         passr=r1((o.play_type == "pass").mean() * 100),
         rzp=int(len(rz)), rzpassr=r1((rz.play_type == "pass").mean() * 100) if len(rz) else None,
         rzd=int(len(rzd)), rztd=int((rzd.res == "Touchdown").sum()),
         drzd=int(len(drzd)), drztd=int((drzd.res == "Touchdown").sum()),
     )
-    # weekly team results with off/def yards and epa
+    # weekly team results with off/def yards and yards per play
     wk = []
     for _, x in ts.sort_values("week").iterrows():
         op = tst[(tst.game_id == x.game_id) & (tst.team == x.opponent_team)]
@@ -122,9 +122,9 @@ for t in TEAMS:
         ow = o[o.game_id == x.game_id]; dw = d[d.game_id == x.game_id]
         pa_ = next((gg[4] for gg in teams[t]["g"] if gg[0] == int(x.week)), None)
         tk_ = int(op.passing_interceptions.sum() + op.fumbles_lost_total.sum())
-        # [week, off yds, def yds allowed, off EPA/100, def EPA/100 allowed, pass att, carries,
+        # [week, off yds, def yds allowed, off yards/play, def yards/play allowed, pass att, carries,
         #  sacks, takeaways, def+ST TDs, safeties, points allowed]
-        wk.append([int(x.week), oy, dy, r1(ow.epa.mean() * 100), r1(dw.epa.mean() * 100),
+        wk.append([int(x.week), oy, dy, r1(ow.yards_gained.fillna(0).mean()), r1(dw.yards_gained.fillna(0).mean()),
                    int(x.attempts), int(x.carries), r1(x.def_sacks) or 0, tk_,
                    i0(x.def_tds) + i0(x.special_teams_tds), i0(x.def_safeties), pa_])
     teams[t]["wk"] = wk
@@ -149,7 +149,7 @@ for _, x in snaps.dropna(subset=["gid"]).iterrows():
 # ---------- players ----------
 # weekly row fields (documented in index.html as F):
 # wk, opp, snap%, cmp, att, pyd, ptd, int, car, ryd, rtd, tgt, rec, recyd, rectd,
-# rzTgt, rzCar, rzTD, ppr, tkl, sck, dint, pd, teamPassAtt, teamCarries, teamRzPass, teamRzRun, air, epa
+# rzTgt, rzCar, rzTD, ppr, tkl, sck, dint, pd, teamPassAtt, teamCarries, teamRzPass, teamRzRun, air, (unused, 0)
 team_wk = tst.set_index(["team", "week"])
 players = {}
 for pid, grp in stats.groupby("player_id"):
@@ -161,7 +161,6 @@ for pid, grp in stats.groupby("player_id"):
         def trz(pt):
             k = (tm, wk, pt)
             return int(team_rz[k]) if k in team_rz.index else 0
-        epa = sum(0 if pd.isna(x[c]) else x[c] for c in ["passing_epa", "rushing_epa", "receiving_epa"])
         rows.append([
             wk, x.opponent_team, snap_map.get((pid, wk)),
             i0(x.completions), i0(x.attempts), i0(x.passing_yards), i0(x.passing_tds), i0(x.passing_interceptions),
@@ -172,7 +171,7 @@ for pid, grp in stats.groupby("player_id"):
             i0(x.def_tackles_solo) + i0(x.def_tackle_assists), r1(x.def_sacks) or 0, i0(x.def_interceptions),
             i0(x.def_pass_defended),
             int(tw.attempts) if tw is not None else 0, int(tw.carries) if tw is not None else 0,
-            trz("pass"), trz("run"), i0(x.receiving_air_yards), r1(epa) or 0, tm,
+            trz("pass"), trz("run"), i0(x.receiving_air_yards), 0, tm,
         ])
     players[pid] = dict(n=last.player_display_name, pos=last.position, t=last.team, w=rows)
 

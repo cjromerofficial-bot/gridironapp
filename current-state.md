@@ -1,8 +1,10 @@
 # Current state
 
 As of Dec 15, 2026:
-- App version `2026.12.15-14`; service-worker cache `gl-v14`.
-- Data covers the 2026 regular season through Week 13. Week 14 is upcoming; Thursday night is MIN at NE.
+- App version `2026.12.15-15`; service-worker cache `gl-v15`.
+- Data covers the 2026 regular season through Week 14 (rebuilt Dec 15). Week 15 is upcoming.
+- **No EPA anywhere (Dec 15, at the user's request).** Efficiency is plain yards: yards per play (team), yards per dropback (`pypd`, sacks count as lost yards), yards per run (`rypc`), yards per throw by zone, yards per play by formation and play. Data fields renamed: team `oypp`/`dypp`; playbook `pypd`, `rypc`, `paypd`/`npaypd`, `bypd`/`nbypd`; zones `[share, yds/att, comp%]`; formations `[share, pass%, yds/play, success%]`; top plays `[form, concept, detail, share, yds/play, success%]`. Player row slot 28 (old EPA) is always 0.
+- **Swipe-card decks and charts (Dec 15).** The user found the app too text-heavy and wanted more chart types and cards instead of one long page. A deck (`deck(cards)` in `index.html`) is a row of cards with title chips, swipe or arrow navigation, dots and a counter; its height follows the cards in view. Chart kit: `donut`, `radar` (NFL percentiles, dashed league-average ring), `strips` (strip/dot plot of all 32 teams), `cols` (grouped columns), `hbars` (bars with NFL reference ticks), `callBars` (run/pass split bars), `picto` (footballs out of 10), `stack3`, the throw heatmap `zmap` and run `lanes`, plus `scatterOD`, `ratingBars` (diverging) and `ptsBars` (butterfly) on the League page. Colors: `--viz` (ink in light mode, forge yellow in dark) for the team, `--vgray` for others/NFL, `--v1`…`--v6` from the validated categorical palette (pass = blue `--v1`, run = orange `--v2`).
 
 ## Live
 - **Live scores (new Dec 15):** game cards, the game page and the My team card show the live score, quarter and clock, with a line score by quarter.
@@ -13,19 +15,18 @@ As of Dec 15, 2026:
   - The result is stored in the KV namespace `gridiron-live` (id `306c5de41fd5413f815bd058c895fcd7`), so many app users cost no extra API calls.
   - The app asks `/api/live?date=<Eastern date>` for each date with games that have kicked off in the last 48 hours but aren't in the nflverse data yet: every minute from 15 minutes before kickoff to 5 hours after, then every 10 minutes until the data refresh includes the game (so Monday night's final stays on screen Tuesday morning). Only while the tab is visible. The function accepts only today or the two days before, and caches a finished or past day for 10 minutes.
   - **Needs the secret `APISPORTS_KEY`**, which the user adds in the Cloudflare dashboard. Until then `/health` reports it missing and the app shows no live scores.
-- **League:** a My team card, Week games to watch, division standings, league leaders, and the best offenses and defenses.
+- **League:** a My team card, Week games to watch, division standings, then two decks: "The league at a glance" (offense vs defense scatter, power-rating bars, points scored vs allowed) and League leaders (one card per category).
 - **Games:**
   - The page `#games` has a week picker. Each game card shows the line, win chances and a playoff-swing badge.
-  - **Upcoming game preview (`#g-<id>`):**
+  - **Upcoming game preview (`#g-<id>`)** is one deck of cards:
     - talking points;
-    - the line: spread, total, implied score, moneyline win chances and the power-rating spread;
-    - playoff stakes: odds now, with a win and with a loss;
+    - the line: win-chance bar in team colors, spread, total, implied score and the power-rating spread;
+    - playoff stakes: a dot plot of odds now, with a win and with a loss;
     - tale of the tape and the last 5 games for each team.
     - For each side:
-      - unit edges by rank;
-      - where to attack: pass zones, run lanes, the blitz test, play action, base formation;
-      - how the defense lines up;
-      - predict the call: situations plus tells.
+      - "When the X have the ball": unit edges by rank;
+      - "Where to attack": pass zones, run lanes, the blitz test, play action, base formation, and how the defense lines up;
+      - "Predict the call": run/pass split bars plus tells.
     - Key injuries and next man up.
     - Fantasy lens with matchup grades.
   - **Finished game recap:**
@@ -38,7 +39,7 @@ As of Dec 15, 2026:
   - A ☆ "Make this my team" button.
   - A "Next: … matchup preview" link.
   - **Field.**
-  - **Playbook:** now includes the "Predict the call" table and tells.
+  - **Playbook:** a swipe deck. Offense: identity, strengths radar, predict the call (downs; big moments), tells, pass rate by down, style dial, formations donut + yards per play, most-run plays, throw heatmap, run lanes, play-action effect, 3rd down & red zone pictographs, formation guide, all the numbers. Defense: identity, strengths radar, style dial, blitz vs no blitz, defenders in the box, opponent throw heatmap and run lanes, formations faced, 3rd-down and red-zone pictographs, all the numbers.
   - **Shares.**
   - **Depth & next up.**
   - **Red zone.**
@@ -63,6 +64,7 @@ As of Dec 15, 2026:
 - Tiebreakers stop at strength of schedule. Clinch and elimination checks are conservative.
 
 ## Next up (ideas, not started)
+0. More of the chart redesign the user asked for: Shares tab as a treemap/Pareto, player sheets with line charts and sparklines, fantasy box plots/histograms, a waterfall for how a game's score was built, Depth and Red zone tabs as decks.
 1. Live win probability during games (would need a play-by-play feed; API-Sports doesn't have one).
 2. "Call it" quiz: real plays from a team's season, where you guess run or pass before the snap reveal. Needs play-level data, possibly hosted on Cloudflare R2.
 3. Pick'em and prediction tracking, with Cloudflare D1 for saved picks across devices.

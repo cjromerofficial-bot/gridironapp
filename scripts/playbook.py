@@ -81,14 +81,14 @@ def prepare(pbp, ftn):
 
 
 def _zone_map(q):
-    """9 passing zones (depth x direction): [share of attempts %, EPA/100, completion %]."""
+    """9 passing zones (depth x direction): [share of attempts %, yards per attempt, completion %]."""
     a = q[q.att & q.depth.notna() & q.dir.notna()]
     n = len(a) or 1
     out = {}
     for d in DEPTHS:
         for r in DIRS:
             z = a[(a.depth == d) & (a.dir == r)]
-            out[f"{d}-{r}"] = [r1(len(z) / n * 100), r1(z.epa.mean() * 100) if len(z) else None,
+            out[f"{d}-{r}"] = [r1(len(z) / n * 100), r1(z.yards_gained.fillna(0).mean()) if len(z) else None,
                                r1(z.complete_pass.mean() * 100) if len(z) else None]
     return out
 
@@ -102,13 +102,13 @@ def _lanes(q):
 
 
 def _forms(q):
-    """Formation families: [share %, pass rate %, EPA/100, success %]."""
+    """Formation families: [share %, pass rate %, yards per play, success %]."""
     c = q[q.form.notna()]
     n = len(c) or 1
     out = {}
     for k in FORMS:
         z = c[c.form == k]
-        out[k] = [r1(len(z) / n * 100), pctm(z.db), r1(z.epa.mean() * 100) if len(z) else None, pctm(z.success)]
+        out[k] = [r1(len(z) / n * 100), pctm(z.db), r1(z.yards_gained.fillna(0).mean()) if len(z) else None, pctm(z.success)]
     return out
 
 
@@ -185,13 +185,18 @@ def _top_plays(q, n=8):
     if not len(c): return []
     c["key"] = c.form + "|" + c.concept + "|" + c["detail"].astype(str)
     total = len(c)
-    g = c.groupby("key").agg(n=("epa", "size"), epa=("epa", "mean"), sr=("success", "mean"), yds=("yards_gained", "mean"))
+    g = c.groupby("key").agg(n=("success", "size"), sr=("success", "mean"), yds=("yards_gained", "mean"))
     g = g.sort_values("n", ascending=False).head(n)
     out = []
     for k, x in g.iterrows():
         fm, con, det = k.split("|")
-        out.append([fm, con, det, r1(x.n / total * 100), r1(x.epa * 100), r1(x.sr * 100), r1(x.yds)])
+        out.append([fm, con, det, r1(x.n / total * 100), r1(x.yds), r1(x.sr * 100)])
     return out
+
+
+def _ypp(q):
+    """Yards per play (sacks count as negative yards)."""
+    return r1(q.yards_gained.fillna(0).mean()) if len(q) else None
 
 
 def build(pbp, ftn, teams):
@@ -224,12 +229,12 @@ def build(pbp, ftn, teams):
             oop=pctm(odb.is_qb_out_of_pocket), scrm=pctm(odb.qb_scramble),
             go4=pctm(go) if len(fourth) >= 3 else None,
             c3=conv(third_o), expl=pctm(o.expl.astype(float)),
-            pepa=r1(odb.epa.mean() * 100), repa=r1(o[o.play_type == "run"].epa.mean() * 100),
+            pypd=_ypp(odb), rypc=_ypp(o[o.play_type == "run"]),
             sack=pctm(odb.sack), ypc=r1(o[o.lane.notna()].yards_gained.mean()),
-            paepa=r1(odb[odb.is_play_action == 1].epa.mean() * 100), npaepa=r1(odb[odb.is_play_action == 0].epa.mean() * 100),
+            paypd=_ypp(odb[odb.is_play_action == 1]), npaypd=_ypp(odb[odb.is_play_action == 0]),
             form=_forms(o), zones=_zone_map(o), lanes=_lanes(o), top=_top_plays(o),
             blz=pctm((obl.n_blitzers > 0).astype(float)),
-            bepa=r1(obl[obl.n_blitzers > 0].epa.mean() * 100), nbepa=r1(obl[obl.n_blitzers == 0].epa.mean() * 100),
+            bypd=_ypp(obl[obl.n_blitzers > 0]), nbypd=_ypp(obl[obl.n_blitzers == 0]),
             pmo=pctm(o[o.is_motion == 1].db), pnomo=pctm(o[o.is_motion == 0].db),
             sit=_sits(o),
         )
@@ -241,14 +246,14 @@ def build(pbp, ftn, teams):
             stack=pctm((d[d.n_defense_box > 0].n_defense_box >= 8).astype(float)),
             light=pctm((d[d.n_defense_box > 0].n_defense_box <= 6).astype(float)),
             sack=pctm(ddb.sack), oop=pctm(ddb.is_qb_out_of_pocket),
-            pepa=r1(ddb.epa.mean() * 100), repa=r1(d[d.play_type == "run"].epa.mean() * 100),
+            pypd=_ypp(ddb), rypc=_ypp(d[d.play_type == "run"]),
             psr=pctm(ddb.success), rsr=pctm(d[d.play_type == "run"].success),
-            bepa=r1(bl[bl.n_blitzers > 0].epa.mean() * 100), nbepa=r1(bl[bl.n_blitzers == 0].epa.mean() * 100),
-            paepa=r1(ddb[ddb.is_play_action == 1].epa.mean() * 100),
+            bypd=_ypp(bl[bl.n_blitzers > 0]), nbypd=_ypp(bl[bl.n_blitzers == 0]),
+            paypd=_ypp(ddb[ddb.is_play_action == 1]),
             c3=conv(third_d), expl=pctm(d.expl.astype(float)), adot=r1(datt.air_yards.mean()),
             ypc=r1(d[d.lane.notna()].yards_gained.mean()),
             to=pctm(((d.interception.fillna(0) == 1) | (d.fumble_lost.fillna(0) == 1)).astype(float)),
-            vsform={k: [r1(len(z) / max(1, d.form.notna().sum()) * 100), r1(z.epa.mean() * 100) if len(z) else None]
+            vsform={k: [r1(len(z) / max(1, d.form.notna().sum()) * 100), _ypp(z)]
                     for k in FORMS for z in [d[d.form == k]]},
             zones=_zone_map(d), lanes=_lanes(d),
             b3=pctm((bl[bl.down == 3].n_blitzers > 0).astype(float)),
